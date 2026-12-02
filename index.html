@@ -39,6 +39,15 @@
 .card em{font-style:normal;align-self:flex-start;margin-bottom:auto;font-size:11px;font-weight:700;letter-spacing:.1em;padding:3px 8px;border-radius:5px;background:var(--em2);color:#052e22}
 .card.dev{min-height:124px}.card.dev em{background:#000a;color:#d6d3ee}
 h3{margin:1.6em 0 .3em}
+
+.hero{transition:background-image .2s}
+.hero .slide{transition:opacity .35s}.hero.fade .slide{opacity:0}
+.stitle{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(44px,8vw,96px);letter-spacing:.02em;margin:0;color:#fff;text-shadow:0 4px 24px #000,0 2px 0 #000}
+.harr{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid #ffffff40;background:#0008;color:#fff;font-size:34px;line-height:1;cursor:pointer;backdrop-filter:blur(4px)}
+.harr:hover{background:var(--em2);color:#052e22}.harr.l{left:18px}.harr.r{right:18px}
+.hdots{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:9px}
+.hdots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:#ffffff55;cursor:pointer}.hdots button.on{background:var(--em);width:26px;border-radius:6px}
+@media (max-width:700px){.harr{width:40px;height:40px;font-size:26px}.harr.l{left:8px}.harr.r{right:8px}}
 </style>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7968209842874023" crossorigin="anonymous"></script>
@@ -47,11 +56,13 @@ h3{margin:1.6em 0 .3em}
 <header><a href="index.html"><img src="zotixsoft.png" alt="ZotixSoft"></a>
 <nav><a href="index.html">Emerald Burst</a><a href="library/games/death-warrant.html">DEATH WARRANT</a><a href="library/games/fleeced.html">FLEECED!</a><a href="watch.html">Watch</a><a href="library/">Library</a><a href="idrifty.html">iDrifty</a><a href="hellscan.html">Hellscan</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="eula.html">EULA</a></nav></header>
 
-<section class="hero"><div>
-<h1 class="sr">Emerald Burst</h1>
+<section class="hero" id="hero"><div class="slide">
+<h1 class="sr">Emerald Burst</h1><h2 class="stitle" hidden></h2>
 <p>A delivery boy swallows a celestial reactor and wakes up glowing. Fight Glitches, unlock the Burst, and chase the man who broke the world across a shattered sky of floating islands.</p>
 <a class="btn" href="https://store.epicgames.com/p/emerald-burst-c1a6cc">Out now on the Epic Games Store</a>
-</div></section>
+</div>
+<button class="harr l" aria-label="Previous game">&#8249;</button><button class="harr r" aria-label="Next game">&#8250;</button>
+<div class="hdots" role="tablist"></div></section>
 
 <main>
 <div class="headrow"><h2 id="watch">Now showing</h2><a class="more" href="watch.html">Open the theater →</a></div>
@@ -121,5 +132,23 @@ ZT.list.slice(1,13).forEach(function(f){var b=document.createElement('button');b
  b.innerHTML='<span class="ph'+(f.v?' v':'')+'" style="background-image:url('+f.poster+')"><i>'+f.len+'</i></span><b></b><small></small>';
  b.querySelector('b').textContent=f.t;b.querySelector('small').textContent=f.k;rail.appendChild(b)});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-film]');if(b)ZT.play(b.dataset.film)});})();
+</script>
+<script>
+(function(){var h=document.getElementById('hero');if(!h)return;var sl=h.querySelector('.slide'),t=sl.querySelector('.stitle'),p=sl.querySelector('p'),b=sl.querySelector('.btn'),dots=h.querySelector('.hdots');
+var S=[{img:null,title:null,text:p.textContent,href:b.getAttribute('href'),cta:b.textContent},
+ {img:'library/art/shots/death-warrant-slow-motion-dive.jpg',title:'DEATH WARRANT',text:'A lock-on action shooter with a very good dog. Dive in slow motion, grab human shields and cross six names off a death warrant.',href:'library/games/death-warrant.html',cta:'Play free · DEATH WARRANT'},
+ {img:'library/art/fleeced.jpg',title:'FLEECED!',text:'A cartoon sheep-heist stealth game. Slick the fox steals sheep from under the beaks of goose guards across seven timed heists.',href:'library/games/fleeced.html',cta:'See FLEECED!'},
+ {img:'library/art/sigilfall.jpg',title:'SIGILFALL',text:'A golden-age card duel game. Eight voiced rivals who talk trash every turn, 62 painted cards and a vault of foil packs.',href:'https://zotixsoft.itch.io/sigilfall',cta:'Play free on itch.io'},
+ {img:'library/art/maskbound.jpg',title:'Maskbound',text:'Swap masks to repaint the world. N64 soul, modern speed.',href:'library/games/maskbound.html',cta:'See Maskbound'}];
+var i=0,tm;S.forEach(function(_,k){var d=document.createElement('button');d.setAttribute('aria-label','Show game '+(k+1));d.onclick=function(){go(k)};dots.appendChild(d)});
+function show(k){var s=S[k];h.style.backgroundImage=s.img?'linear-gradient(180deg,rgba(18,15,43,.25),var(--bg)),url('+s.img+')':'';h.style.backgroundPosition=s.img?'center':'';h.style.backgroundSize=s.img?'cover':'';
+ t.hidden=!s.title;t.textContent=s.title||'';p.textContent=s.text;b.href=s.href;b.textContent=s.cta;var ext=/^https?:/.test(s.href);b.target=ext?'_blank':'';b.rel=ext?'noopener':'';
+ [].forEach.call(dots.children,function(d,j){d.className=j===k?'on':''})}
+function go(k){i=(k+S.length)%S.length;h.classList.add('fade');setTimeout(function(){show(i);h.classList.remove('fade')},180);arm()}
+function arm(){clearInterval(tm);tm=setInterval(function(){go(i+1)},7000)}
+h.querySelector('.harr.l').onclick=function(){go(i-1)};h.querySelector('.harr.r').onclick=function(){go(i+1)};
+h.addEventListener('mouseenter',function(){clearInterval(tm)});h.addEventListener('mouseleave',arm);
+var x0=null;h.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});h.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
+S.slice(1).forEach(function(s){new Image().src=s.img});show(0);arm()})();
 </script>
 </body></html>
