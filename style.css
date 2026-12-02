@@ -4,7 +4,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 syst
 a { color: var(--em); }
 header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 24px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 header img { height: 40px; display: block; }
-nav a { color: var(--dim); text-decoration: none; margin-left: 20px; font-size: 15px; }
+nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 20px; }
+nav a { color: var(--dim); text-decoration: none; font-size: 15px; }
 nav a:hover { color: var(--em); }
 .hero { position: relative; min-height: 62vh; display: grid; place-items: center; text-align: center; padding: max(220px, 26vw) 16px 48px;
         background: linear-gradient(180deg, rgba(18,15,43,.15), var(--bg)), url(hero.jpg) left top/cover no-repeat var(--bg); }
