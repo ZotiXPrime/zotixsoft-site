@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prismwake — Elemental Shapeshifter Action Adventure for PC | ZotixSoft</title>
+<meta name="description" content="Prismwake is a colorful 3D action adventure for PC from ZotixSoft. Shift between four elemental Wakes, crack a transforming whip, restore color to eight drained realms and dethrone the Prism King. Coming soon to the Epic Games Store.">
+<link rel="canonical" href="https://zotixsoft.com/prismwake.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ZotixSoft"><meta property="og:url" content="https://zotixsoft.com/prismwake.html">
+<meta property="og:title" content="Prismwake — Four Wakes, One Vale"><meta property="og:description" content="Shift between four elemental Wakes, crack a transforming whip and bring the color back to eight drained realms. Coming soon to the Epic Games Store.">
+<meta property="og:image" content="https://zotixsoft.com/prismwake/key.jpg"><meta property="og:image:alt" content="Prismwake key art: Wren stands in a ring of light under a spiked purple star, with the rainbow Prismwake logo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png"><link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Prismwake","url":"https://zotixsoft.com/prismwake.html","description":"Prismwake is a colorful single-player 3D action adventure for PC. Shift between four elemental Wakes, crack a transforming whip, restore color to eight drained realms and dethrone the Prism King.","genre":["Action-adventure","Platformer","Action RPG"],"image":"https://zotixsoft.com/prismwake/key.jpg","gamePlatform":"PC","operatingSystem":"Windows","applicationCategory":"Game","playMode":"SinglePlayer","inLanguage":"en","keywords":"Prismwake, Prismwake game, elemental shapeshifter game, colorful action adventure PC, whip combat game, 3D platformer action game, indie Unreal Engine 5 game, Epic Games Store indie, ZotixSoft, Arvin Setareh","author":{"@type":"Person","name":"Arvin Setareh","url":"https://zotixsoft.com/arvin-setareh"},"publisher":{"@type":"Organization","name":"ZotixSoft","url":"https://zotixsoft.com/"},"screenshot":["https://zotixsoft.com/prismwake/vale-meadow-frostwake.jpg","https://zotixsoft.com/prismwake/shatterdeep-hushglass-smash.jpg","https://zotixsoft.com/prismwake/lumen-circuit-rail-grind.jpg","https://zotixsoft.com/prismwake/king-aurelion-prism-throne.jpg","https://zotixsoft.com/prismwake/prism-tide-surf.jpg"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ZotixSoft","item":"https://zotixsoft.com/"},{"@type":"ListItem","position":2,"name":"Prismwake","item":"https://zotixsoft.com/prismwake.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is Prismwake?","acceptedAnswer":{"@type":"Answer","text":"Prismwake is a single-player 3D action adventure for PC. You play Wren, warden of the Prism Vale, who shifts between four elemental forms called Wakes to fight, platform and solve puzzles across eight realms that have been drained of color."}},
+{"@type":"Question","name":"When does Prismwake come out and where can I get it?","acceptedAnswer":{"@type":"Answer","text":"Prismwake is in development and is coming soon to the Epic Games Store. There is no release date yet."}},
+{"@type":"Question","name":"What platforms is Prismwake on?","acceptedAnswer":{"@type":"Answer","text":"Prismwake is being made for Windows PC."}},
+{"@type":"Question","name":"Is Prismwake single-player?","acceptedAnswer":{"@type":"Answer","text":"Yes. Prismwake is a single-player adventure with a story mode and three extra modes: Endless Waves, Prism Tide and Prism Rush."}},
+{"@type":"Question","name":"Does Prismwake support controllers?","acceptedAnswer":{"@type":"Answer","text":"Yes. It plays with a gamepad, with rumble, or with keyboard and mouse."}},
+{"@type":"Question","name":"How hard is Prismwake?","acceptedAnswer":{"@type":"Answer","text":"There are three difficulties. Story lowers incoming damage for players who want to explore, Warden is the standard setting, and Hushbreaker raises incoming damage for players who want a fight."}},
+{"@type":"Question","name":"What engine is Prismwake made in?","acceptedAnswer":{"@type":"Answer","text":"Prismwake is built in Unreal Engine 5 and written in C++. Its sound effects and music are synthesized by the game's own code."}},
+{"@type":"Question","name":"Who makes Prismwake?","acceptedAnswer":{"@type":"Answer","text":"Prismwake is made by Arvin Setareh at ZotixSoft, the studio behind Emerald Burst."}}]}</script>
+<style>
+:root{--r1:#ff5a4d;--r2:#ffb02e;--r3:#ffe45c;--r4:#5fe08a;--r5:#3fd0ff;--r6:#8f7bff;--r7:#ff6fd8;
+ --rain:linear-gradient(90deg,var(--r1),var(--r2),var(--r3),var(--r4),var(--r5),var(--r6),var(--r7))}
+html{scroll-behavior:smooth}
+a{color:var(--r5)}a:hover{color:#fff}
+nav a:hover{color:var(--r5)}
+.phero{position:relative;min-height:min(78vh,760px);display:flex;align-items:flex-end;background:#07051a url(prismwake/key.jpg) center/cover no-repeat}
+.phero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 2%,#120f2bcc 30%,transparent 62%)}
+.phero .in{position:relative;z-index:1;max-width:1080px;width:100%;margin:0 auto;padding:40px 20px 34px}
+.kick{font-size:13px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--r3);margin:0}
+.phero h1{margin:.1em 0 .15em;font-size:clamp(46px,9vw,104px);font-weight:900;letter-spacing:.01em;line-height:1;background:var(--rain);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px #000a)}
+.phero p.tag{max-width:680px;font-size:clamp(17px,2.1vw,21px);margin:0 0 22px;text-shadow:0 2px 12px #000}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.pbtn{display:inline-block;padding:12px 24px;border-radius:10px;font-weight:800;text-decoration:none;color:#14092e;background:var(--rain)}
+.pbtn:hover{color:#14092e;filter:brightness(1.12)}
+.pbtn.ghost{background:#0008;color:#fff;border:1px solid #fff5;backdrop-filter:blur(4px)}
+.pbtn.ghost:hover{color:#fff;border-color:#fff}
+.bar{height:3px;background:var(--rain)}
+main h2{color:#fff;font-size:clamp(24px,3.4vw,34px);margin:2.2em 0 .5em;padding-top:.3em;scroll-margin-top:16px}
+main h2::after{content:"";display:block;width:72px;height:4px;border-radius:3px;margin-top:10px;background:var(--rain)}
+main h3{margin:1.5em 0 .3em;font-size:20px;color:#fff}
+main p,main li{color:#d9d6ee}
+.lede{font-size:20px;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0 8px;padding:0;list-style:none}
+.facts li{padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.facts b{display:block;font-size:28px;line-height:1.1;color:#fff}
+.facts span{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.toc a{display:block;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.toc a:hover{border-color:var(--r5);color:#fff}
+.wakes{display:grid;grid-template-columns:repeat(auto-fit,minmax(236px,1fr));gap:14px;margin-top:18px}
+.wake{padding:18px 18px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);border-top:4px solid var(--c)}
+.wake h3{margin:0 0 2px;color:var(--c);font-size:22px}
+.wake small{display:block;color:var(--dim);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.wake p{margin:0 0 8px;font-size:15px;line-height:1.55}
+.wake dl{margin:8px 0 0;font-size:14px;line-height:1.5}
+.wake dt{float:left;clear:left;width:74px;color:var(--dim)}
+.wake dd{margin:0 0 4px 78px;color:var(--ink)}
+.realm{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:center;margin:26px 0;padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+.realm:nth-of-type(even) img{order:2}
+.realm img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block;cursor:zoom-in}
+.realm h3{margin:0 0 4px;font-size:24px}
+.realm .no{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--c,var(--r3))}
+.realm p{margin:.5em 0;font-size:16px}
+.realm .boss{font-size:15px;border-left:3px solid var(--c,var(--r3));padding-left:12px;color:var(--ink)}
+@media (max-width:760px){.realm{grid-template-columns:1fr}.realm:nth-of-type(even) img{order:0}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
+.box{padding:16px 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.box h3{margin:0 0 6px;font-size:18px;color:var(--r3)}
+.box p{margin:0;font-size:15px;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+td:first-child{color:#fff;font-weight:600;white-space:nowrap}
+.tw{overflow-x:auto}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:16px}
+.shots img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;cursor:zoom-in;transition:transform .18s,border-color .18s}
+.shots img:hover{transform:scale(1.02);border-color:var(--r5)}
+.faq details{border-bottom:1px solid var(--line);padding:13px 0}
+.faq summary{cursor:pointer;font-weight:700;color:#fff}
+.faq details p{margin:8px 0 0}
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:14px}
+.more a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:128px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel) center/cover;color:#fff;text-decoration:none;overflow:hidden;transition:transform .18s,border-color .18s}
+.more a::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b0920f2 10%,#0b092055 75%)}
+.more a>*{position:relative}.more a:hover{transform:translateY(-3px);border-color:var(--r5)}
+.more b{font-size:17px}.more span{font-size:13px;color:#d6d3ee}
+.links{columns:2 280px;padding-left:20px}
+.links li{margin-bottom:6px;break-inside:avoid}
+.cta{margin:44px 0 0;padding:28px 24px;border-radius:16px;text-align:center;border:1px solid var(--line);background:linear-gradient(135deg,#2a1466,#0d2b4a)}
+.cta h2{margin:0 0 6px}.cta h2::after{margin:10px auto 0}
+.cta .btns{justify-content:center;margin-top:16px}
+#lb{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+#lb img{max-width:94vw;max-height:90vh;border-radius:8px}
+</style>
+</head>
+<body>
+<header><a href="index.html"><img src="zotixsoft.png" alt="ZotixSoft"></a>
+<nav><a href="index.html">Emerald Burst</a><a href="library/games/death-warrant.html">DEATH WARRANT</a><a href="library/games/fleeced.html">FLEECED!</a><a href="prismwake.html" aria-current="page" style="color:#fff">Prismwake</a><a href="watch.html">Watch</a><a href="library/">Library</a><a href="idrifty.html">iDrifty</a><a href="hellscan.html">Hellscan</a><a href="devlog/">Devlog</a><a href="about.html">About</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="eula.html">EULA</a></nav></header>
+
+<section class="phero"><div class="in">
+<p class="kick">Action adventure · PC · Coming soon</p>
+<h1>PRISMWAKE</h1>
+<p class="tag">Four Wakes, one Vale. Shift between fire, frost, thorn and storm, crack a whip that changes shape with you, and bring the color back to a world that lost it.</p>
+<div class="btns"><a class="pbtn" href="#about">Read about the game</a><a class="pbtn ghost" href="#gallery">See screenshots</a><a class="pbtn ghost" href="https://store.epicgames.com/p/emerald-burst-c1a6cc" target="_blank" rel="noopener">Play Emerald Burst while you wait</a></div>
+</div></section>
+<div class="bar"></div>
+
+<main>
+<p class="lede" id="about">Prismwake is a single-player 3D action adventure from <a href="index.html">ZotixSoft</a>. You play Wren, warden of the Prism Vale, on the morning after the Prism Lotus shattered and the color drained out of everything. Wren carries four elemental forms called Wakes and can swap between them at any moment, in the middle of a combo or halfway through a jump. Every realm starts grey and silent. By the time you leave, it is the brightest place you have been.</p>
+<p>It is built for people who miss the era when action games were loud with color: saturated skies, spell effects that fill the screen, and a move set that keeps growing until the last hour. It is in development now and is coming soon to the Epic Games Store, alongside <a href="library/games/emerald-burst.html">Emerald Burst</a>.</p>
+
+<ul class="facts">
+<li><b>4</b><span>Elemental Wakes</span></li>
+<li><b>8</b><span>Story realms</span></li>
+<li><b>10</b><span>Boss fights</span></li>
+<li><b>104</b><span>Lotus petals</span></li>
+<li><b>4</b><span>Game modes</span></li>
+<li><b>20+</b><span>Wardrobe skins</span></li>
+</ul>
+
+<ul class="toc" aria-label="On this page">
+<li><a href="#story">Story</a></li><li><a href="#wakes">The four Wakes</a></li><li><a href="#lash">The Prism Lash</a></li><li><a href="#combat">Combat</a></li><li><a href="#movement">Movement</a></li><li><a href="#realms">The realms</a></li><li><a href="#side">Side realms</a></li><li><a href="#enemies">The Hush</a></li><li><a href="#progression">Progression</a></li><li><a href="#modes">Modes</a></li><li><a href="#controls">Controls</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#making">How it is made</a></li><li><a href="#faq">FAQ</a></li><li><a href="#more">More games</a></li>
+</ul>
+
+<h2 id="story">The story</h2>
+<p>The Prism Vale sat under a crystal lotus the size of a mountain, and the lotus is what gave the world its color. On the night the game opens, the sky eclipses, a dead star falls out of it, and the lotus breaks into more than a hundred petals that scatter across the realms like comets. Color drains out of the Vale one field at a time.</p>
+<p>What moves in afterward is the Hush: ink-dark creatures called Hushlings that pour out of rifts and keep the world quiet and grey. Wren, the Vale's warden, calls four Wakes out of the prism heart she guards and goes after the petals. Each realm she crosses has a guardian the Hush has hollowed out, and each one she frees pushes the color a little further back into the world.</p>
+<p>The trail leads through pearl islands, a crystal canyon, a blood-moon kingdom, the wreck of the star itself and a neon city, and it ends at a palace above the clouds, where King Aurelion wears a crown cut from the lotus and has his own ideas about who color belongs to. Dethroning him rolls the credits. Finding every petal regrows the lotus and earns a second, fuller ending.</p>
+<p>Along the way you meet Margarethe the Witch, who keeps a locked hut on a plateau and an hourglass she should not have, Mango the Pirate, whose sky-ship circles the Pale Reach, and the Chromefolk, small people frozen grey who wake up when you paint the ground under their feet.</p>
+
+<h2 id="wakes">The four Wakes</h2>
+<p>A Wake is a whole way of playing. Each one has its own casts, its own heavy attack, its own way of moving through the air and its own crown of light on Wren's body. Swapping is instant, and every swap sets off a blast that knocks back whatever is standing too close. Puzzles, enemy shields and boss phases all ask for particular Wakes, so you are never parked in one for long.</p>
+<div class="wakes">
+<div class="wake" style="--c:#ff9a3d"><h3>Emberwake</h3><small>Fire · burns and lights</small><p>The opener. Fast bolts, a wide nova and a whip that leaves the ground burning behind it.</p><dl><dt>Cast</dt><dd>Sunfire Bolt, Solar Nova</dd><dt>Lash</dt><dd>Cinder Chain, drops fire patches</dd><dt>Air</dt><dd>Flare Burst</dd><dt>Surge</dt><dd>Sunfall: hurl a sun</dd><dt>World</dt><dd>Burns bramble, lights braziers, turns sun mirrors</dd></dl></div>
+<div class="wake" style="--c:#6fd8ff"><h3>Frostwake</h3><small>Ice · freezes and glides</small><p>Control and reach. A channelled beam freezes what it touches, and frozen enemies shatter.</p><dl><dt>Cast</dt><dd>Rime Lance, Glacier Crown</dd><dt>Lash</dt><dd>Rime Chain, shatters the frozen</dd><dt>Air</dt><dd>Rime Step, glide, Ice Surf</dd><dt>Surge</dt><dd>Absolute Zero: an ice cathedral, then the shatter</dd><dt>World</dt><dd>Freezes waterfalls into stairs and tides into floors</dd></dl></div>
+<div class="wake" style="--c:#7fe36b"><h3>Thornwake</h3><small>Bloom · roots and heals</small><p>The sustain form. It regenerates, its petals home in, and flowers grow in its footsteps.</p><dl><dt>Cast</dt><dd>Petal Swarm, Verdant Bloom</dd><dt>Lash</dt><dd>Rose Lash, yanks enemies in</dd><dt>Air</dt><dd>Vine Haul to a far ledge</dd><dt>Surge</dt><dd>World Blossom: a giant tree that pulls, heals and bursts</dd><dt>World</dt><dd>Grows seed pods into vine stairs</dd></dl></div>
+<div class="wake" style="--c:#b79bff"><h3>Stormwake</h3><small>Lightning · chains and leaps</small><p>The mobile form, with a double jump, an air dash and lightning that hops between targets.</p><dl><dt>Cast</dt><dd>Arc Chain, Thunderhead</dd><dt>Lash</dt><dd>Arc Cord, sparks a mini chain</dd><dt>Air</dt><dd>Storm Jump, Bolt Step</dd><dt>Surge</dt><dd>Stormcrown: seventeen aimed bolts and a discharge</dd><dt>World</dt><dd>Charges conduits, power nodes and gale vents</dd></dl></div>
+</div>
+<p>Stormwake also owns the <strong>Skybreaker</strong>. Wren leaps into the sky while a sigil burns on the ground and a thundercloud gathers, time slows at the top, and she comes down inside a pillar of lightning that cracks the floor and leaves a storm standing where she landed.</p>
+<p>Use a Wake and it grows. Each has five ranks, each rank adds damage, rank three hands over that Wake's signature art, and rank five is marked Awakened.</p>
+
+<h2 id="lash">The Prism Lash</h2>
+<p>Wren's weapon is a whip made of light, and it rebuilds itself every time she changes Wake: a chain of cinders, a chain of rime, a rose vine or a live wire. It reaches further than it looks, bends toward wherever you steer it mid-swing and pulls taut with a twang when it connects.</p>
+<ul>
+<li><strong>Three-hit combo</strong> with a fourth-hit Prism Finale once you learn it.</li>
+<li><strong>Whiplash.</strong> Catch an enemy with only the tip of the whip for extra damage and a sharper crack.</li>
+<li><strong>Prism Cancel.</strong> Swap Wake in the middle of a combo to open a short window of boosted damage.</li>
+<li><strong>Swing.</strong> Hook pillar crystals and gold rings to swing across gaps. Tethers stay free even with enemies around, so you can always choose to leave a fight.</li>
+<li><strong>Prism Hammer.</strong> Hold the heavy button and the whip becomes a hammer. Wren spins it up and brings it down in a circle.</li>
+<li><strong>Techniques</strong> bought at shrines: Whirlwind, Skyfall, Serpent Strike, Lash Parry and Grapple Pull.</li>
+</ul>
+
+<h2 id="combat">Combat</h2>
+<p>Fights are quick and readable. You have stamina for rolls and heavy hits, a lock-on, three healing Prism Tears, and a Light meter that pays for casts and refills when you land whip hits. Enemy attacks are telegraphed with rings and fans on the ground. Getting hit never throws Wren across the room.</p>
+<div class="cols">
+<div class="box"><h3>Elemental reactions</h3><p>Statuses combine. Fire on a frozen enemy is a Steam Burst, lightning on one is Superconduct, bloom on one is a Crystal Bloom. Burning plus storm is Overload, rooted plus fire is Wildfire. There are seven in all.</p></div>
+<div class="box"><h3>Prism Cascade</h3><p>Every enemy Wren kills detonates a beat later in a nova of the next color. Kill quickly and the blasts chain through the room, climbing the spectrum up to a Spectrum Storm.</p></div>
+<div class="box"><h3>Prism Chain</h3><p>Hits build a scored chain. Its multiplier rises with every Wake you use in it, and using all four earns Full Spectrum. Ranks run from Nice to Prismatic.</p></div>
+<div class="box"><h3>The Quiet</h3><p>Fill the gauge and call a dome that drains the color from the world. Enemies slow, their shots hang in the air, and every hit you land is held as an echo. When color returns, the echoes all land again at once.</p></div>
+<div class="box"><h3>Prism Surge</h3><p>Dealing damage fills a meter for each Wake's ultimate: Sunfall, Absolute Zero, World Blossom and Stormcrown.</p></div>
+<div class="box"><h3>Attuned Hushlings</h3><p>Many enemies carry an element. They shrug off their own and take extra from its opposite, so ember beats frost, frost beats ember, and thorn and storm trade the same way.</p></div>
+<div class="box"><h3>Smashing</h3><p>Hushglass walls crack and fly apart under heavy blows. Some only break to one Wake. Tall spires can be toppled to make a bridge across a chasm.</p></div>
+<div class="box"><h3>Goo and the Jello Fist</h3><p>Hushlings leave wobbling lime goo behind. Soak up enough and Wren can lob one enormous jello fist that splats, sticks small enemies to the floor and leaves a puddle.</p></div>
+<div class="box"><h3>Hush Cards</h3><p>Defeated Hushlings sometimes drop a card. Play one from your hand to call that creature's spirit in to fight for you.</p></div>
+</div>
+
+<h2 id="movement">Movement</h2>
+<p>Half of Prismwake is getting from one place to another and enjoying it. The realms are built as much for traversal as for fighting, and combat can often be skipped by anyone who would rather keep moving.</p>
+<ul>
+<li><strong>Wall run, wall cling and wall kick.</strong> Hit a wall at speed and Wren keeps going.</li>
+<li><strong>Triple jump and long leap.</strong> Land and jump again in rhythm, or jump out of a roll for distance.</li>
+<li><strong>One air move per Wake.</strong> Swapping in the air gives you a fresh one, so four Wakes means four more moves before you touch the ground.</li>
+<li><strong>Prism Dive.</strong> Drop from height onto an enemy or a bounce bloom and get thrown back up.</li>
+<li><strong>Rail grinding</strong> on light-rails in the later realms.</li>
+<li><strong>Flow.</strong> Chain moves without touching the ground and each link plays the next note of a scale and thickens the ribbon of color behind you. Landing pays it off in a ring of flowers.</li>
+<li><strong>Forgiving edges.</strong> Jump buffering, coyote time and a ledge catch that vaults Wren onto a lip she nearly missed. Falling off costs a little health and puts you back on solid ground.</li>
+</ul>
+
+<h2 id="realms">The realms</h2>
+<p>Every realm has its own palette, its own sky, its own music and a rule that makes it play differently. Each arrives drained and comes back zone by zone as you work through it.</p>
+
+<div class="realm" style="--c:#7fe36b"><img src="prismwake/vale-meadow-frostwake.jpg" alt="Wren in Frostwake form fires a beam across the drained meadow of the Prism Vale, mushroom trees in the dusk behind her" loading="lazy"><div>
+<span class="no">Realm 1</span><h3>The Prism Vale</h3>
+<p>Home, and the first place to lose its color. A withered meadow, a chasm crossed on lash rings, a bramble gate to burn, a waterfall to freeze into stairs and a storm engine with three conduits to charge.</p>
+<p class="boss"><strong>Boss: the Hush Warden.</strong> A gaunt horned hunter behind four elemental seals. Below half health the sky turns blood red for the Crimson Eclipse.</p></div></div>
+
+<div class="realm" style="--c:#ffe45c"><img src="prismwake/hush-warden-eclipse.jpg" alt="A boss wrapped in a red shell under an eclipsed crimson sky" loading="lazy"><div>
+<span class="no">Realm 2</span><h3>The Pale Reach</h3>
+<p>Pearl, gold and mint islands at dawn. Turn sun mirrors to cast a bridge of light, grow a vine stair up the Rose Spires, freeze a tide of Hush and ride a gale vent to the heights.</p>
+<p class="boss"><strong>Boss: the Hollow Seraph.</strong> An eye in golden rings with six wings, hovering out of whip reach until spells break its poise. Its last phase puts out the sun.</p></div></div>
+
+<div class="realm" style="--c:#c77dff"><img src="prismwake/shatterdeep-hushglass-smash.jpg" alt="Wren smashes through a wall of glowing hushglass blocks in the Shatterdeep crystal canyon" loading="lazy"><div>
+<span class="no">Realm 3</span><h3>The Shatterdeep</h3>
+<p>A neon crystal canyon at night, under a moon and an aurora. This is the smashing realm: break hushglass walls, open four tuned locks, topple a spire into a bridge and bring down a rampart.</p>
+<p class="boss"><strong>Boss: the Obsidian Colossus.</strong> Five armor plates that only heavy blows knock loose. Bait its charge into a pillar and it reels.</p></div></div>
+
+<div class="realm" style="--c:#ff5a6e"><img src="prismwake/crimson-veil-world-blossom.jpg" alt="Thornwake's World Blossom opens a giant pink flower over a green-lit arena in the Crimson Veil" loading="lazy"><div>
+<span class="no">Realm 4</span><h3>The Crimson Veil</h3>
+<p>A blood-moon kingdom of black lilies and falling ash. Cross the Weeping Bridge over a red abyss, wake four moon altars and climb the Eclipse Stair.</p>
+<p class="boss"><strong>Boss: the Hushmother.</strong> A slender figure in an ink gown and a white mask. Four veils, each answering to one Wake, and then the red moon falls.</p></div></div>
+
+<div class="realm" style="--c:#8f7bff"><img src="prismwake/hollow-star-boss.jpg" alt="The Hollow Star, a spiked purple sphere ringed by colored moons, hangs in the dark of the Starfall Orrery" loading="lazy"><div>
+<span class="no">Realm 5</span><h3>The Starfall Orrery</h3>
+<p>Space. Gravity is less than half strength, islands are joined by bridges of starlight, and a comet will give you a lift. Light a dead constellation to raise the way forward.</p>
+<p class="boss"><strong>Boss: the Hollow Star.</strong> The thing that broke the lotus. Four orbiting moons, solar flares to jump, a gravity collapse and a supernova ring.</p></div></div>
+
+<div class="realm" style="--c:#3fd0ff"><img src="prismwake/lumen-circuit-rail-grind.jpg" alt="Wren, moth wings spread, grinds a light-rail through the blue and pink glow of the Lumen Circuit" loading="lazy"><div>
+<span class="no">Realm 6</span><h3>The Lumen Circuit</h3>
+<p>A cyber city in blue and pink. Rooftops are joined by light-rails to grind and walkways of shining glass. Power three nodes to raise a data bridge and get through four firewalls and their sweeping lasers.</p>
+<p class="boss"><strong>Boss: the Twin Signal.</strong> It flips between pink and cyan polarity, and only half your Wakes hurt each one. Then it splits in two.</p></div></div>
+
+<div class="realm" style="--c:#ff6f8f"><img src="prismwake/crimson-lotus-temple.jpg" alt="A sunken temple on a still blue lake with pink lotus pads, under a red lotus in the sky" loading="lazy"><div>
+<span class="no">Realm 7</span><h3>The Crimson Lotus</h3>
+<p>A sunken temple on a black lake with a lotus where the sun should be. Cross folding bloom pads, jump the turning blades of the Mirror Hall and climb a spiral stair of glass where every step rings a note.</p>
+<p class="boss"><strong>Boss: the Vermilion Blade.</strong> A duelist that learns whichever Wake is hurting it and turns it back on you, so you rotate. Knock its lotus orb back at it to break its guard.</p></div></div>
+
+<div class="realm" style="--c:#ffd36b"><img src="prismwake/king-aurelion-prism-throne.jpg" alt="King Aurelion, a pale crowned figure, rises from his throne in a burst of colored confetti" loading="lazy"><div>
+<span class="no">Realm 8 · Finale</span><h3>The Prism Throne</h3>
+<p>A crystal palace over a sea of clouds, lit by a prism in the sky. Light the four Wake prisms in the Hall of Refraction, grind the Rainbow Rails and climb the Crown Stair.</p>
+<p class="boss"><strong>Final boss: King Aurelion.</strong> His crown holds four gems and one shines at a time. Only the matching Wake cracks it. Break all four and he fights crownless.</p></div></div>
+
+<h2 id="side">Side realms and secrets</h2>
+<div class="cols">
+<div class="box"><h3>The Null Grid</h3><p>A glitching realm of blocks, reached through a crack in the Meadow. Tiles flicker in and out on a beat, a floor is invisible except for stray pixels, and the Null Sovereign deletes rows of its own arena. There is a developer room if you find the magenta tile.</p></div>
+<div class="box"><h3>The Vigil of Two</h3><p>Two kneeling stone colossi face each other over a sealed well. Wake the rune seals on each with the right element and their beams of light twist together and open the way down to the Vigil Keeper.</p></div>
+<div class="box"><h3>Hushed Pockets</h3><p>Small islands with the color wiped clean off the screen. Everything you do paints it back: attacks, blasts, even footsteps. Ink wells spawn creatures that erase your work, and the Chromefolk wake as the paint reaches them.</p></div>
+<div class="box"><h3>The Wakes' Walk</h3><p>A Prism Trial of pure platforming that tests each Wake's air move in turn and ends with a dive from a great height onto a seal.</p></div>
+<div class="box"><h3>Prism stairs</h3><p>Spiral stairs of spectrum glass hide off the main path. Each step chimes the next note of a scale, and a cache of Hue waits at the top.</p></div>
+<div class="box"><h3>Relics</h3><p>Bosses and secrets give up relics you can equip: the Comet Heart, the Gale Crown, the Stoneglass Eye that turns enemies to stone, and the Witch's Hourglass that slows time.</p></div>
+</div>
+
+<h2 id="enemies">The Hush</h2>
+<p>Hushlings come in more than a dozen kinds, and the mix changes from realm to realm.</p>
+<div class="tw"><table>
+<tr><th>Hushling</th><th>What it does</th></tr>
+<tr><td>Murk</td><td>A hopping biter. The warded kind has to be frozen and shattered.</td></tr>
+<tr><td>Gazer</td><td>A floating eye that keeps its distance and fires orbs.</td></tr>
+<tr><td>Hulk</td><td>Lean and tall, with a slow slam you can see coming.</td></tr>
+<tr><td>Darter</td><td>Small and quick, in and out before you turn around.</td></tr>
+<tr><td>Bulwark</td><td>Armored from the front. Go around or break it.</td></tr>
+<tr><td>Bloater</td><td>Swells up and bursts. Best dealt with at whip's length.</td></tr>
+<tr><td>Shrike</td><td>Attacks from the air.</td></tr>
+<tr><td>Hexer</td><td>A caster that hangs back behind the others.</td></tr>
+<tr><td>Glitchling</td><td>Found in the Null Grid. Skips frames and splits when it dies, twice.</td></tr>
+</table></div>
+
+<h2 id="progression">Progression and collecting</h2>
+<h3>Hue and shrines</h3>
+<p>Hue is the currency, earned from kills, chains, smashing and secrets. Die and it stays where you fell until you go back for it. Prism Shrines are checkpoints: rest to refill your Tears and spend Hue on whip techniques, Wake arts and four attunements, Vitality, Endurance, Tears and Might.</p>
+<h3>Lotus petals</h3>
+<p>There are 104 petals across the eight realms, each marked by a faint pillar of light. Golden Petals sit on the hardest perches and grant permanent blessings, and every boss holds a Heart Petal. Petal milestones unlock skins and a hue-cycling Prismatic energy color. Find them all and the lotus regrows over the Vale for good.</p>
+<h3>Wardrobe</h3>
+<p>Each Wake has its own set of skins, with names like Soulfire, Black Ice, Sakura and Bloodstorm, plus a set of energy colors that can be worn on any Wake. Choose them at a shrine and they preview live on Wren before you buy.</p>
+<h3>Charms and results</h3>
+<p>Fury, Aegis and Surge charms are scattered through every realm and come back when you rest. Beating a realm shows a results card with your time, best chain, cascades, reactions, falls and petals, and a rank from C up to P.</p>
+
+<h2 id="modes">Modes</h2>
+<div class="cols">
+<div class="box"><h3>Story</h3><p>The full adventure, from the night the lotus broke to the Prism Throne, with an opening prologue, short skippable boss cinematics, two endings and a realm select once you have been somewhere.</p></div>
+<div class="box"><h3>Endless Waves</h3><p>The original island arena. Hushlings pour out of four rifts, every fifth wave is a Hush Surge, and your best wave is saved.</p></div>
+<div class="box"><h3>Prism Tide</h3><p>An endless wave of colored water under the Orrery sky. Ride a board, launch off crests, spin, flip, grab and manual for score, thread barrel tubes and collect pearls of one color in a row to wash the whole sea that color.</p></div>
+<div class="box"><h3>Prism Rush</h3><p>Three time-trial cups down a glass road with light-rails, boost strips and spark arcs. Race Wake spirits and the ghost of your own best run for medals. You cannot fall off.</p></div>
+</div>
+
+<h2 id="controls">Controls and options</h2>
+<p>Prismwake plays with a gamepad or with keyboard and mouse. These are the keyboard defaults in the current build and may change before release.</p>
+<div class="tw"><table>
+<tr><th>Input</th><th>Action</th></tr>
+<tr><td>1 2 3 4 · Mouse wheel</td><td>Swap Wake</td></tr>
+<tr><td>Left mouse</td><td>Lash combo. Aim at a ring or crystal to swing.</td></tr>
+<tr><td>Right mouse</td><td>Cast the Wake's spell</td></tr>
+<tr><td>R</td><td>Heavy slam. Hold for the Prism Hammer. In the air, Prism Dive.</td></tr>
+<tr><td>Shift</td><td>Roll on the ground, dash in the air</td></tr>
+<tr><td>Tab</td><td>Lock on</td></tr>
+<tr><td>V</td><td>Prism Surge, when the meter is full</td></tr>
+<tr><td>C</td><td>The Quiet, when the gauge is full</td></tr>
+<tr><td>G · T</td><td>Use relic · Cycle relic</td></tr>
+<tr><td>Esc</td><td>Pause</td></tr>
+</table></div>
+<p>The options menu covers master, music and effects volume, look sensitivity, inverted Y, screen shake, flash strength, rumble, damage numbers, display mode, quality and vsync. There are three difficulties: Story for exploring, Warden as the standard, and Hushbreaker for a harder fight. The game pauses itself when the window loses focus.</p>
+
+<h2 id="gallery">Gallery</h2>
+<p>Captured in the engine from the current build. Select any picture to enlarge it.</p>
+<div class="shots">
+<img src="prismwake/crimson-eclipse-prism-cancel.jpg" alt="A column of fire and sparks erupts around Wren on a glowing yellow arena under a red sky" loading="lazy">
+<img src="prismwake/shatterdeep-flow-landing.jpg" alt="A teal crystal path winds through the pink and violet canyon of the Shatterdeep" loading="lazy">
+<img src="prismwake/crimson-veil-sunfall.jpg" alt="Emberwake charges the Sunfall surge, a small sun hanging over golden pillars" loading="lazy">
+<img src="prismwake/starfall-orrery-verdant-bloom.jpg" alt="A green Verdant Bloom dome opens on a pale platform in the Starfall Orrery" loading="lazy">
+<img src="prismwake/prism-rush-glass-road.jpg" alt="Prism Rush: a glass road lined with colored lights stretching into the dark" loading="lazy">
+<img src="prismwake/prism-tide-surf.jpg" alt="Prism Tide: Wren surfs a board across a faceted wave of blue and violet water" loading="lazy">
+<img src="prismwake/lumen-circuit-rail-grind.jpg" alt="Wren grinding a light-rail in the Lumen Circuit" loading="lazy">
+<img src="prismwake/king-aurelion-prism-throne.jpg" alt="King Aurelion on the Prism Throne" loading="lazy">
+<img src="prismwake/key.jpg" alt="Prismwake key art with the rainbow logo and the line Four Wakes, One Vale" loading="lazy">
+</div>
+
+<h2 id="making">How it is made</h2>
+<p>Prismwake is built in <a href="https://www.unrealengine.com/" target="_blank" rel="noopener">Unreal Engine 5</a> and written in C++ by <a href="arvin-setareh.html">Arvin Setareh</a> at ZotixSoft. It grew out of the effects and character code written for <a href="library/games/burst-league.html">Burst League</a>, and the starting brief was one line: mage attacks and colors so gorgeous that people cannot say no.</p>
+<p>The world is assembled in code from shapes, light and glow, which is where its flat, bright, toy-like look comes from. Nothing you hear is a recording. The sound effects and every music track, one for each realm and each boss, are synthesized by the game from chords, pads, bells, plucked strings, bass and drums when it starts up.</p>
+<p>The same studio makes <a href="library/games/maskbound.html">Maskbound</a>, another game about changing form to change the world, and <a href="library/games/silver-sol.html">Silver Sol</a>, an elemental RPG. If Prismwake is your kind of thing, those are worth a look too.</p>
+
+<h2 id="faq">Prismwake FAQ</h2>
+<div class="faq">
+<details><summary>What is Prismwake?</summary><p>A single-player 3D action adventure for PC. You play Wren, warden of the Prism Vale, who shifts between four elemental forms called Wakes to fight, platform and solve puzzles across eight realms that have been drained of color.</p></details>
+<details><summary>When does it come out, and where can I get it?</summary><p>Prismwake is in development and is coming soon to the Epic Games Store. There is no release date yet. Until then, <a href="https://store.epicgames.com/p/emerald-burst-c1a6cc" target="_blank" rel="noopener">Emerald Burst</a> is out on the same store now.</p></details>
+<details><summary>What platforms is it on?</summary><p>Windows PC.</p></details>
+<details><summary>Is it single-player?</summary><p>Yes. There is a story mode and three extra modes: Endless Waves, Prism Tide and Prism Rush.</p></details>
+<details><summary>Does it support controllers?</summary><p>Yes. It plays with a gamepad, with rumble, or with keyboard and mouse.</p></details>
+<details><summary>How hard is it?</summary><p>You choose. Story difficulty lowers incoming damage for players who want to explore, Warden is the standard setting, and Hushbreaker raises incoming damage. Fights in the open can often be skipped by swinging past them.</p></details>
+<details><summary>Do I have to find every petal?</summary><p>No. The story ends when King Aurelion falls. Collecting all 104 petals is optional and unlocks a second ending in which the lotus regrows.</p></details>
+<details><summary>What engine is it made in?</summary><p>Unreal Engine 5, written in C++. Its sound effects and music are synthesized by the game's own code.</p></details>
+<details><summary>Who makes Prismwake?</summary><p><a href="arvin-setareh.html">Arvin Setareh</a> at ZotixSoft, the studio behind <a href="index.html">Emerald Burst</a>.</p></details>
+<details><summary>How do I get in touch?</summary><p>Email <a href="mailto:zotixgameshop@gmail.com">zotixgameshop@gmail.com</a> or use the <a href="support.html">support page</a>.</p></details>
+</div>
+
+<h2 id="more">More from ZotixSoft</h2>
+<div class="more">
+<a href="library/games/emerald-burst.html" style="background-image:url(library/art/emerald-burst.jpg)"><b>Emerald Burst</b><span>3D action adventure · Out now</span></a>
+<a href="library/games/maskbound.html" style="background-image:url(library/art/maskbound.jpg)"><b>Maskbound</b><span>Mask-swapping adventure</span></a>
+<a href="library/games/silver-sol.html" style="background-image:url(library/films/posters/silver-sol.jpg)"><b>Silver Sol</b><span>Elemental RPG</span></a>
+<a href="library/games/burst-league.html" style="background-image:url(library/art/burst-league.jpg)"><b>Burst League</b><span>Anime hero arena soccer</span></a>
+<a href="library/games/death-warrant.html" style="background-image:url(library/art/shots/death-warrant-slow-motion-dive.jpg)"><b>DEATH WARRANT</b><span>Lock-on action shooter · Free</span></a>
+<a href="library/games/fleeced.html" style="background-image:url(library/art/fleeced.jpg)"><b>FLEECED!</b><span>Sheep-heist stealth comedy</span></a>
+<a href="library/games/the-bender.html" style="background-image:url(library/art/bender.jpg)"><b>The Bender</b><span>Elemental puzzles</span></a>
+<a href="prism.html" style="background-image:linear-gradient(120deg,#ff3b5c,#ff8a1f,#ffd92e,#5fe04a,#2fd6ff,#7a5cff,#ff5fd2)"><b>Prism Crunch</b><span>Free browser game</span></a>
+</div>
+
+<h3>Links</h3>
+<ul class="links">
+<li><a href="index.html">ZotixSoft home</a></li>
+<li><a href="library/">The full game library</a></li>
+<li><a href="watch.html">The theater: trailers and short films</a></li>
+<li><a href="https://store.epicgames.com/p/emerald-burst-c1a6cc" target="_blank" rel="noopener">Emerald Burst on the Epic Games Store</a></li>
+<li><a href="https://zotixsoft.itch.io/" target="_blank" rel="noopener">ZotixSoft on itch.io</a></li>
+<li><a href="fangscape/">Fangscape, a free vampire RPG</a></li>
+<li><a href="ballblitz/">Ball Blitz, car soccer in your browser</a></li>
+<li><a href="library/games/gloam.html">Gloam, cave action with real-time light</a></li>
+<li><a href="library/games/hakuya-squad.html">Hakuya: Squad</a></li>
+<li><a href="library/games/god-of-pork.html">God of Pork</a></li>
+<li><a href="arvin-setareh.html">About Arvin Setareh</a></li>
+<li><a href="support.html">Support</a></li>
+</ul>
+
+<div class="cta">
+<h2>Coming soon to the Epic Games Store</h2>
+<p>Prismwake is in development. In the meantime, the studio's first Epic release is out now.</p>
+<div class="btns"><a class="pbtn" href="https://store.epicgames.com/p/emerald-burst-c1a6cc" target="_blank" rel="noopener">Get Emerald Burst</a><a class="pbtn ghost" href="library/">Browse the library</a><a class="pbtn ghost" href="#about">Back to top</a></div>
+</div>
+</main>
+<footer>&copy; 2026 ZotixSoft LLC · Made by <a href="arvin-setareh.html">Arvin Setareh</a><br><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="eula.html">EULA</a></footer>
+<div id="lb" onclick="this.style.display='none'"><img alt=""></div>
+<script>
+(function(){var lb=document.getElementById('lb'),im=lb.querySelector('img');
+document.querySelectorAll('.shots img,.realm img').forEach(function(i){i.onclick=function(){im.src=i.src;im.alt=i.alt;lb.style.display='flex'}});
+addEventListener('keydown',function(e){if(e.key==='Escape')lb.style.display='none'})})();
+</script>
+</body></html>
