@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZotixSoft Store: buy our games direct</title>
+<meta name="description" content="Buy ZotixSoft games straight from the studio. DRM-free downloads, updates included, secure checkout by card or PayPal.">
+<link rel="canonical" href="https://zotixsoft.com/store">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ZotixSoft"><meta property="og:url" content="https://zotixsoft.com/store">
+<meta property="og:title" content="ZotixSoft Store"><meta property="og:description" content="Our games, sold only here. DRM-free, updates included.">
+<meta property="og:image" content="https://zotixsoft.com/store/bg_map_highline.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png"><link rel="stylesheet" href="style.css">
+<!-- Lemon Squeezy checkout overlay (card, PayPal, Apple Pay, Google Pay) -->
+<script src="https://assets.lemonsqueezy.com/lemon.js" defer></script>
+<style>
+.store-hero { text-align: center; padding: 56px 20px 8px; }
+.store-hero h1 { font-size: clamp(34px, 6vw, 56px); margin: 0; letter-spacing: .02em; }
+.store-hero p { color: var(--dim); max-width: 640px; margin: 12px auto 0; }
+.perks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0 6px; padding: 0; list-style: none; }
+.perks li { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; font-size: 14px; color: var(--ink); }
+.product { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 32px; background: linear-gradient(160deg, #0b0a16, var(--panel));
+           border: 1px solid var(--line); border-radius: 16px; padding: 28px; margin-top: 34px; }
+.product video { width: 100%; border-radius: 12px; display: block; border: 1px solid var(--line); background: #000; aspect-ratio: 9/16; object-fit: cover; }
+.product h2 { margin: 0; color: #f2f2f7; font-size: 40px; letter-spacing: .08em; }
+.product .tag { color: #9fb4d8; text-transform: uppercase; letter-spacing: .14em; font-size: 13px; margin: 4px 0 16px; }
+.buybox { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 22px 0 8px; }
+.price { font-size: 32px; font-weight: 800; }
+.price small { font-size: 14px; color: var(--dim); font-weight: 400; display: block; }
+.btn.buy { font-size: 19px; padding: 14px 34px; }
+.btn.soon { background: var(--line); color: var(--dim); cursor: default; }
+.fine { color: var(--dim); font-size: 13px; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 22px; }
+.shots img { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; cursor: zoom-in; }
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 4px 24px; font-size: 15px; margin-top: 18px; }
+.specs b { color: var(--dim); font-weight: 600; }
+.faq details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin: 10px 0; }
+.faq summary { cursor: pointer; font-weight: 600; }
+#lb { position: fixed; inset: 0; background: rgba(0,0,0,.88); display: none; place-items: center; z-index: 50; cursor: zoom-out; }
+#lb img { max-width: 94vw; max-height: 90vh; border-radius: 8px; }
+@media (max-width: 760px) { .product { grid-template-columns: 1fr; } .product video { max-width: 320px; margin: 0 auto; } }
+</style>
+</head>
+<body>
+<header><a href="index.html"><img src="zotixsoft.png" alt="ZotixSoft"></a>
+<nav><a href="index.html">Emerald Burst</a><a href="library/games/death-warrant.html">DEATH WARRANT</a><a href="library/games/fleeced.html">FLEECED!</a><a href="store.html">Store</a><a href="prismwake.html">Prismwake</a><a href="watch.html">Watch</a><a href="library/">Library</a><a href="idrifty.html">iDrifty</a><a href="hellscan.html">Hellscan</a><a href="devlog/">Devlog</a><a href="about.html">About</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="eula.html">EULA</a></nav></header>
+
+<section class="store-hero">
+  <h1>The ZotixSoft Store</h1>
+  <p>Our games, sold straight from the studio. No middleman store and no launcher: you pay once, download, and play.</p>
+  <ul class="perks"><li>DRM-free download</li><li>Free updates</li><li>Card, PayPal, Apple Pay, Google Pay</li><li>100% goes to the studio, not a storefront</li></ul>
+</section>
+
+<main>
+  <!-- ============ BLACK GLASS ============
+       To go live: paste the Lemon Squeezy checkout link into data-checkout (Products > Share > Checkout URL)
+       and set data-price. Leave data-checkout empty and the button shows "Coming soon". -->
+  <article class="product" id="black-glass" data-checkout="" data-price="">
+    <video src="store/bg_preview.mp4" poster="store/bg_poster.jpg" autoplay muted loop playsinline></video>
+    <div>
+      <h2>BLACK GLASS</h2>
+      <div class="tag">Spy shooter &middot; Campaign &middot; Bot matches &middot; LAN</div>
+      <p>A rain-soaked, early-2000s-console-style spy shooter. As an agent of CIPHER DIVISION you hunt the Halcyon Group and the stolen EMP device they call Black Glass, from a night harbour to a mountain research station, a snowbound monastery and a runway showdown with Marek Voss.</p>
+      <p>When the missions are done, the bot match is waiting: free-for-all or team deathmatch across a stack of maps, a buy-menu economy, a huge arsenal with knives and skins, a wild Chaos mode, and LAN play with friends.</p>
+      <div class="buybox">
+        <div class="price"><span class="pval">&nbsp;</span><small>one-time purchase</small></div>
+        <a class="btn buy" href="#">Buy now</a>
+      </div>
+      <div class="fine">Windows 10/11 &middot; secure checkout by Lemon Squeezy &middot; your download link and key arrive by email</div>
+      <div class="specs">
+        <div><b>Engine</b> ArvOS (in-house C++/SDL3)</div>
+        <div><b>Graphics</b> Vulkan / Direct3D 12</div>
+        <div><b>Modes</b> Campaign, Bot Match, Chaos, LAN</div>
+        <div><b>Input</b> Mouse &amp; keyboard</div>
+      </div>
+      <div class="shots">
+        <img src="store/bg_m1.jpg" alt="Black Glass campaign mission" loading="lazy">
+        <img src="store/bg_map_highline.jpg" alt="Highline map" loading="lazy">
+        <img src="store/bg_map_sandreach.jpg" alt="Sandreach map" loading="lazy">
+        <img src="store/bg_map_verdant.jpg" alt="Verdant map" loading="lazy">
+        <img src="store/bg_map_lode.jpg" alt="Lode map" loading="lazy">
+        <img src="store/bg_hand_knife.jpg" alt="Knife viewmodel" loading="lazy">
+      </div>
+    </div>
+  </article>
+
+  <h2>More games coming to the store</h2>
+  <p>Every new ZotixSoft release lands here first. Check the <a href="library/">Library</a> and the <a href="devlog/">Devlog</a> for what's in the works.</p>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <details><summary>How do I get the game after I pay?</summary><p>Right after checkout you get an email with your receipt, a download link and a license key. You can come back to that email any time to download again.</p></details>
+    <details><summary>Who handles the payment?</summary><p>Checkout runs on Lemon Squeezy, our reseller and merchant of record. They process the card or PayPal payment and take care of sales tax and VAT, so the price you see at checkout already includes it where it applies. ZotixSoft never sees your card details.</p></details>
+    <details><summary>Do I get updates?</summary><p>Yes. When a new version ships, the download from your order email gives you the latest build.</p></details>
+    <details><summary>Is it on Steam or Epic?</summary><p>No. These games are sold only here, so the studio keeps the whole sale and can talk to players directly.</p></details>
+    <details><summary>Something went wrong with my order</summary><p>Email <a href="mailto:zotixgameshop@gmail.com">zotixgameshop@gmail.com</a> with your order number and we'll sort it out. See also <a href="support.html">Support</a> and the <a href="eula.html">EULA</a>.</p></details>
+  </section>
+</main>
+<div id="lb"><img alt=""></div>
+<footer>&copy; 2026 ZotixSoft &middot; <a href="privacy.html">Privacy</a><a href="eula.html">EULA</a><a href="support.html">Support</a></footer>
+<script>
+// Wire each product's buy button from its data-checkout / data-price.
+document.querySelectorAll('.product').forEach(function (p) {
+  var url = p.dataset.checkout, price = p.dataset.price, btn = p.querySelector('.buy'), pv = p.querySelector('.pval');
+  if (url) {
+    btn.href = url + (url.indexOf('?') < 0 ? '?' : '&') + 'embed=1';
+    btn.classList.add('lemonsqueezy-button');
+    pv.textContent = price || '';
+  } else {
+    btn.textContent = 'Coming soon'; btn.classList.add('soon'); btn.removeAttribute('href');
+    pv.textContent = price || 'Soon';
+  }
+});
+// Screenshot lightbox
+var lb = document.getElementById('lb');
+document.querySelectorAll('.shots img').forEach(function (i) { i.onclick = function () { lb.firstChild.src = i.src; lb.style.display = 'grid'; }; });
+lb.onclick = function () { lb.style.display = 'none'; };
+</script>
+</body></html>
