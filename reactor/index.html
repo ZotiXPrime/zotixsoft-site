@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reactor Core — free idle collector game | ZotixSoft</title>
-<meta name="description" content="Tap the reactor, harvest rads, crack containment capsules and collect pixel specimens grown from 64-bit seeds. A free idle collector from ZotixSoft that plays in your browser, with touch, keyboard and gamepad controls.">
+<title>Nuke Coin — free quest RPG and idle collector | ZotixSoft</title>
+<meta name="description" content="Nuke Coin is a free browser RPG from ZotixSoft. Create an operative, mine pretend Nuke Coin from a reactor, follow a 20-quest story, send pixel specimens on expeditions, beat five bosses and fill your vault. Touch, keyboard and gamepad.">
 <link rel="canonical" href="https://zotixsoft.com/reactor/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ZotixSoft"><meta property="og:url" content="https://zotixsoft.com/reactor/">
-<meta property="og:title" content="ZotixSoft Reactor Core"><meta property="og:description" content="Is it an app, a game, or a way of life? Yes. Tap the core and collect specimens nobody has seen before.">
+<meta property="og:title" content="Nuke Coin by ZotixSoft"><meta property="og:description" content="Is it an app, a game, or a way of life? Yes. Mine it, quest for it, fight for it. Worth exactly zero dollars.">
 <link rel="icon" href="../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=Chakra+Petch:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: sticky readout bar, then a two-column reactor hero (core left, thesis right),
-   then stacked lab bays: capsules, vault, modules, creed. One world, dark only. */
+/* Layout idea: a login gate, then an app shell: sticky readout bar with tabs, one view at a time
+   (Core, Quests, Expedition, Vault, Shop, Profile). One world, dark only. */
 :root{
   color-scheme:dark;
   --void:#0a0613; --slab:#140e27; --slab2:#1c1436; --line:#33276099; --edge:#3b2d70;
@@ -25,96 +25,156 @@
   --rc:#a093cf;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-padding-top:110px}
 body{margin:0;background:var(--void);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
   background-image:
     radial-gradient(900px 500px at 15% -5%,#3a0f5a55,transparent 70%),
     radial-gradient(700px 500px at 100% 20%,#0d4a5a44,transparent 70%),
     linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);
-  background-size:auto,auto,34px 34px,34px 34px;overflow-x:hidden}
+  background-size:auto,auto,34px 34px,34px 34px;overflow-x:hidden;min-height:100vh}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
   background:repeating-linear-gradient(0deg,#0000 0 2px,#0003 2px 3px);mix-blend-mode:multiply}
 body.surge{animation:surgebg 1.2s linear infinite}
 @keyframes surgebg{50%{background-color:#1a0522}}
-button{font:inherit;color:inherit;cursor:pointer}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
 :focus-visible{outline:3px solid var(--cool);outline-offset:2px}
 a{color:var(--cool)}
+[hidden]{display:none!important}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 
-/* HUD */
-.hud{position:sticky;top:0;z-index:40;background:#0a0613e8;backdrop-filter:blur(8px);border-bottom:1px solid var(--edge)}
-.hud .wrap{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+/* Gate */
+.gate{max-width:760px;margin:0 auto;padding:34px 18px 60px}
+.eyebrow{font-family:var(--mono);color:var(--cool);letter-spacing:.2em;font-size:13px;margin:0 0 10px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(44px,11vw,104px);line-height:.95;margin:0;letter-spacing:-.01em;color:var(--rad);text-shadow:4px 0 var(--hot),-4px 0 var(--cool)}
+.tag{font-family:var(--display);font-weight:800;font-size:clamp(17px,3vw,24px);margin:12px 0 10px;text-wrap:balance}
+.lede{color:var(--dim);margin:0 0 16px;max-width:62ch}
+.lede b{color:var(--ink);font-weight:600}
+.fine{border:1px solid var(--haz);background:#ffd4000d;border-radius:6px;padding:10px 12px;font-size:14px;margin:0 0 18px}
+.fine b{color:var(--haz)}
+.panel{background:var(--slab);border:1px solid var(--edge);border-radius:8px;padding:16px;margin-bottom:14px}
+.panel h2{font-family:var(--display);font-weight:800;font-size:17px;margin:0 0 10px}
+.field{display:grid;gap:4px;margin-bottom:10px}
+.field label,.lbl{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.field input,textarea{background:#05030a;border:1px solid var(--edge);border-radius:4px;padding:10px 12px;font-family:var(--mono);font-size:17px;width:100%}
+textarea{font-size:12px;min-height:74px;resize:vertical}
+.classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:6px 0 12px}
+.cls{background:#05030a;border:1px solid var(--edge);border-radius:6px;padding:10px;text-align:left}
+.cls b{display:block;font-family:var(--display);font-size:14px}
+.cls span{font-size:13px;color:var(--dim)}
+.cls[aria-pressed="true"]{border-color:var(--rad);box-shadow:inset 0 0 0 1px var(--rad)}
+.cls[aria-pressed="true"] b{color:var(--rad)}
+.profiles{display:grid;gap:8px}
+.prof{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#05030a;border:1px solid var(--edge);border-radius:6px;padding:10px 12px;text-align:left}
+.prof:hover{border-color:var(--rad)}
+.prof b{font-family:var(--display);font-size:15px}
+.err{color:var(--hot);font-family:var(--mono);font-size:14px;min-height:1.4em;margin:6px 0 0}
+
+/* Shell */
+.hud{position:sticky;top:0;z-index:40;background:#0a0613ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--edge)}
+.hud .top{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;padding-top:7px;padding-bottom:5px}
 .mark{font-family:var(--display);font-weight:900;font-size:17px;letter-spacing:.04em;background:none;border:0;padding:4px 0;color:var(--rad);text-shadow:0 0 14px #c8ff1a88}
 .mark i{font-style:normal;color:var(--hot)}
 .read{display:flex;flex-direction:column;line-height:1.1;min-width:0}
 .read small{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
-.read b{font-family:var(--mono);font-size:19px;font-weight:400;color:var(--ink)}
-.read b.big{color:var(--rad);font-size:22px}
-.hud nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
-.hud nav a,.chip{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--dim);border:1px solid var(--edge);padding:5px 9px;border-radius:3px;background:#0000}
-.hud nav a:hover,.chip:hover{color:var(--ink);border-color:var(--cool)}
+.read b{font-family:var(--mono);font-size:18px;font-weight:400}
+.read b.big{color:var(--rad);font-size:21px}
+.xp{width:120px;height:6px;background:#000;border:1px solid var(--edge);margin-top:3px}
+.xp span{display:block;height:100%;background:var(--cool);width:0}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:5px 5px 7px 0}
+.tab{position:relative;font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.04em;white-space:nowrap;color:var(--dim);border:1px solid var(--edge);padding:7px 12px;border-radius:3px;background:#0000}
+.tab[aria-current="page"]{color:#0a0613;background:var(--rad);border-color:var(--rad)}
+.tab .dot{position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:var(--hot);border:2px solid var(--void)}
+.chip{font-family:var(--mono);font-size:13px;color:var(--dim);border:1px solid var(--edge);padding:5px 9px;border-radius:3px;background:#0000}
+.chip:hover{color:var(--ink);border-color:var(--cool)}
 .chip[aria-pressed="true"]{color:var(--void);background:var(--rc,var(--rad));border-color:var(--rc,var(--rad))}
+.view{padding:22px 0 70px}
+h2.vt{font-family:var(--display);font-weight:800;font-size:clamp(22px,3.2vw,32px);margin:0 0 4px;text-wrap:balance}
+h2.vt span{color:var(--rad)}
+h3.st{font-family:var(--display);font-weight:800;font-size:16px;margin:24px 0 6px}
+.sub{color:var(--dim);margin:0 0 16px;max-width:65ch}
+.grid{display:grid;gap:12px}
 
-/* Hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:34px 0 26px}
-.corebox{position:relative;max-width:480px;width:100%;margin:0 auto}
+/* Core view */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.corebox{position:relative;max-width:440px;width:100%;margin:0 auto}
 #core{display:block;width:100%;aspect-ratio:1;padding:0;border:0;background:none;border-radius:50%;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
 #core canvas{width:100%;height:100%;display:block}
 .pop{position:absolute;pointer-events:none;font-family:var(--mono);font-size:20px;color:var(--rad);text-shadow:0 0 8px #000;animation:pop .9s ease-out forwards;white-space:nowrap}
 .pop.crit{color:var(--hot);font-size:28px}
 @keyframes pop{to{transform:translate(-50%,-90px);opacity:0}}
-.eyebrow{font-family:var(--mono);color:var(--cool);letter-spacing:.2em;font-size:13px;margin:0 0 10px}
-h1{font-family:var(--display);font-weight:900;font-size:clamp(30px,5.2vw,58px);line-height:1.02;margin:0 0 6px;text-wrap:balance;letter-spacing:-.01em}
-h1 em{font-style:normal;color:var(--rad);text-shadow:3px 0 var(--hot),-3px 0 var(--cool)}
-.yes{font-family:var(--display);font-weight:900;font-size:clamp(44px,8vw,96px);line-height:.95;color:#0000;-webkit-text-stroke:2px var(--hot);margin:0 0 14px}
-.lede{max-width:52ch;color:var(--dim);margin:0 0 18px}
-.lede b{color:var(--ink);font-weight:600}
-.gauge{border:1px solid var(--edge);background:var(--slab);padding:10px 12px;border-radius:4px}
-.gauge .row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;color:var(--dim);letter-spacing:.08em}
+.gauge{border:1px solid var(--edge);background:var(--slab);padding:10px 12px;border-radius:4px;margin-bottom:10px}
+.gauge .row{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:13px;color:var(--dim);letter-spacing:.06em}
 .bar{height:14px;margin-top:6px;background:#000;border:1px solid var(--edge);overflow:hidden}
 .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rad),var(--haz) 60%,var(--hot));transition:width .12s linear}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.bar.q span{background:var(--cool)}
+.bar.hp span{background:var(--rad);transition:width .3s}
+.bar.ehp span{background:var(--hot);transition:width .3s}
+#hype{width:100%;height:70px;display:block;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .stat{border:1px solid var(--edge);background:var(--slab);padding:8px 10px;border-radius:4px}
 .stat small{display:block;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
 .stat b{font-family:var(--mono);font-weight:400;font-size:17px;overflow-wrap:anywhere}
+.term{font-family:var(--mono);font-size:13px;background:#05030a;border:1px solid var(--edge);border-radius:6px;padding:12px;height:170px;overflow:auto;color:#9dff8a}
+.term div{padding:1px 0}.term time{color:#4c8a52;margin-right:8px}
 
-/* Sections */
-section{padding:30px 0}
-.stripe{height:10px;background:repeating-linear-gradient(-45deg,var(--haz) 0 14px,#111 14px 28px);opacity:.85}
-h2{font-family:var(--display);font-weight:800;font-size:clamp(22px,3.2vw,34px);margin:0 0 4px;text-wrap:balance}
-h2 span{color:var(--rad)}
-.sub{color:var(--dim);margin:0 0 16px;max-width:65ch}
-.grid{display:grid;gap:12px}
-.caps{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{background:var(--slab);border:1px solid var(--edge);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.card h3{font-family:var(--display);font-weight:800;font-size:16px;margin:0}
-.card p{margin:0;color:var(--dim);font-size:14px}
-.odds{font-family:var(--mono);font-size:12px;color:var(--dim);display:flex;flex-wrap:wrap;gap:2px 10px}
-.odds i{font-style:normal}
+/* Buttons and cards */
 .btn{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.03em;border:0;border-radius:3px;padding:11px 14px;background:var(--rad);color:#0a0613;box-shadow:0 0 0 1px #000,4px 4px 0 var(--hot);transition:transform .06s}
 .btn:active{transform:translate(2px,2px);box-shadow:0 0 0 1px #000,2px 2px 0 var(--hot)}
 .btn[disabled]{background:#2a2148;color:#7a6fa8;box-shadow:0 0 0 1px #000;cursor:not-allowed}
 .btn.alt{background:var(--slab2);color:var(--ink);box-shadow:0 0 0 1px var(--edge)}
 .btn.danger{background:var(--hot);color:#0a0613;box-shadow:0 0 0 1px #000,4px 4px 0 var(--haz)}
-.capart{height:74px;border-radius:4px;border:1px solid var(--edge);display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:26px;letter-spacing:.1em;color:#000a;
+.card{background:var(--slab);border:1px solid var(--edge);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{font-family:var(--display);font-weight:800;font-size:16px;margin:0}
+.card p{margin:0;color:var(--dim);font-size:14px}
+.caps{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.odds{font-family:var(--mono);font-size:12px;color:var(--dim);display:flex;flex-wrap:wrap;gap:2px 10px}
+.odds i{font-style:normal}
+.capart{height:64px;border-radius:4px;border:1px solid var(--edge);display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:24px;letter-spacing:.1em;color:#000a;
   background:repeating-linear-gradient(90deg,var(--c1) 0 12px,var(--c2) 12px 24px)}
+
+/* Quests */
+.quest{border-left:4px solid var(--cool)}
+.quest.ready{border-left-color:var(--rad);box-shadow:0 0 0 1px var(--rad)}
+.quest.done{opacity:.5}
+.quest .ch{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--hot);text-transform:uppercase}
+.quest .rw{font-family:var(--mono);font-size:13px;color:var(--haz)}
+.qrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.two{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}
+.chapters{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:14px}
+.chapters li{display:flex;gap:10px;color:var(--dim)}
+.chapters li.ok{color:var(--ink)}
+.chapters li i{font-style:normal;font-family:var(--mono);color:var(--rad);width:1.2em}
+
+/* Expedition */
+.zones{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.zone{border-top:3px solid var(--zc,var(--cool))}
+.zone.locked{opacity:.45}
+.zone .pips{display:flex;gap:4px}
+.zone .pips i{width:18px;height:8px;background:#000;border:1px solid var(--edge)}
+.zone .pips i.on{background:var(--zc);border-color:var(--zc)}
+.zone .pips i.boss{width:26px}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px}
+.slot{border:1px dashed var(--edge);border-radius:6px;min-height:130px;display:grid;place-items:center;color:var(--dim);font-size:13px;text-align:center;padding:8px}
 
 /* Vault */
 .tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
 .vault{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
 .spec{position:relative;background:var(--slab);border:1px solid var(--edge);border-top:3px solid var(--rc);border-radius:5px;padding:8px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;min-width:0;width:100%}
-.spec:hover{background:var(--slab2)}
+button.spec:hover{background:var(--slab2)}
 .spec canvas{width:84px;height:84px;image-rendering:pixelated;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--rc) 55%,transparent))}
 .spec .nm{font-weight:700;font-size:13px;line-height:1.15;overflow-wrap:anywhere}
+.spec .pw{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
 .pill{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--rc);border:1px solid var(--rc);border-radius:99px;padding:0 7px}
 .spec .lock{position:absolute;top:4px;right:6px;font-family:var(--mono);font-size:11px;color:var(--haz)}
+.spec .tm{position:absolute;top:4px;left:6px;font-family:var(--mono);font-size:11px;color:var(--cool)}
 .r0{--rc:#a093cf}.r1{--rc:#5dff9b}.r2{--rc:#27e5ff}.r3{--rc:#ffd400}.r4{--rc:#ff6a1f}.r5{--rc:#ff2bd6}
 .r5 canvas{animation:hue 3s linear infinite}
 .r4 canvas{animation:throb 1.4s ease-in-out infinite}
 @keyframes hue{to{filter:hue-rotate(360deg) drop-shadow(0 0 10px #ff2bd6)}}
 @keyframes throb{50%{transform:scale(1.07)}}
-.fuse{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:12px 0 18px}
+.fuse{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:8px 0 18px}
 .fuse button{font-family:var(--mono);font-size:13px;text-align:left;background:var(--slab);border:1px solid var(--edge);border-left:4px solid var(--rc);padding:8px 10px;border-radius:4px}
 .fuse button[disabled]{opacity:.45;cursor:not-allowed}
 .codex{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;max-width:560px}
@@ -122,7 +182,7 @@ h2 span{color:var(--rad)}
 .codex i.on{background:var(--rc);border-color:var(--rc);box-shadow:0 0 8px var(--rc)}
 .empty{border:1px dashed var(--edge);padding:18px;color:var(--dim);border-radius:6px}
 
-/* Modules */
+/* Shop */
 .mods{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .mod{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;text-align:left;background:var(--slab);border:1px solid var(--edge);border-radius:6px;padding:11px 12px;width:100%}
 .mod:not([disabled]):hover{border-color:var(--rad)}
@@ -130,9 +190,9 @@ h2 span{color:var(--rad)}
 .mod b{font-weight:700}
 .mod .n{font-family:var(--display);font-weight:900;font-size:22px;color:var(--rad);grid-row:span 2}
 .mod small{font-family:var(--mono);color:var(--dim);font-size:12.5px}
+.mod.gear .n{color:var(--cool)}
 
-/* Creed */
-.two{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}
+/* Profile */
 .creed{margin:0;padding:0;list-style:none;counter-reset:c;display:grid;gap:8px}
 .creed li{counter-increment:c;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px}
 .creed li::before{content:counter(c,decimal-leading-zero);font-family:var(--mono);color:var(--hot)}
@@ -141,139 +201,238 @@ h2 span{color:var(--rad)}
 .badge b{display:block;font-size:13.5px}
 .badge span{color:var(--dim)}
 .badge.on{opacity:1;border-color:var(--rad);box-shadow:inset 3px 0 0 var(--rad)}
-.term{font-family:var(--mono);font-size:13px;background:#05030a;border:1px solid var(--edge);border-radius:6px;padding:12px;height:230px;overflow:auto;color:#9dff8a}
-.term div{padding:1px 0}.term time{color:#4c8a52;margin-right:8px}
-.daily{border:1px solid var(--haz);border-radius:6px;padding:12px 14px;background:#ffd4000d;margin-bottom:14px}
-.daily b{font-family:var(--display);font-size:13px;color:var(--haz);letter-spacing:.06em}
-.daily p{margin:4px 0 0;font-size:18px;font-weight:600}
-footer{padding:26px 0 60px;color:var(--dim);font-size:13px;font-family:var(--mono)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-family:var(--mono);font-size:13.5px;margin:8px 0 14px}
+.kv dt{color:var(--dim)}.kv dd{margin:0;overflow-wrap:anywhere}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+footer{padding:0 0 50px;color:var(--dim);font-size:13px;font-family:var(--mono)}
 
 /* Overlays */
 .veil{position:fixed;inset:0;z-index:60;background:#05030aee;display:none;align-items:center;justify-content:center;padding:18px;overflow:auto}
 .veil.on{display:flex}
-.sheet{background:var(--slab);border:1px solid var(--edge);border-top:4px solid var(--rc,var(--rad));border-radius:8px;padding:18px;max-width:640px;width:100%;max-height:100%;overflow:auto}
+.sheet{background:var(--slab);border:1px solid var(--edge);border-top:4px solid var(--rc,var(--rad));border-radius:8px;padding:18px;max-width:660px;width:100%;max-height:100%;overflow:auto}
 .sheet h3{font-family:var(--display);font-weight:900;margin:0 0 10px;font-size:20px}
 .reveal{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px;margin:12px 0 16px}
 .reveal .spec{animation:drop .5s cubic-bezier(.2,1.6,.4,1) backwards}
 @keyframes drop{from{transform:translateY(-40px) scale(.4);opacity:0}}
 .detail{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
 .detail canvas{width:168px;height:168px;image-rendering:pixelated;background:#05030a;border:1px solid var(--edge);border-radius:6px}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-family:var(--mono);font-size:13.5px;margin:8px 0 14px}
-.kv dt{color:var(--dim)}.kv dd{margin:0;overflow-wrap:anywhere}
-.acts{display:flex;gap:10px;flex-wrap:wrap}
+.foe{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-bottom:12px}
+.foe canvas{width:128px;height:128px;image-rendering:pixelated;background:#05030a;border:1px solid var(--edge);border-radius:6px}
+.foe.hit canvas{animation:shake .25s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.bteam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.bteam .spec.ko{opacity:.3;filter:grayscale(1)}
+.bteam .spec canvas{width:64px;height:64px}
+.blog{font-family:var(--mono);font-size:13.5px;min-height:3.2em;color:#9dff8a;background:#05030a;border:1px solid var(--edge);border-radius:4px;padding:8px 10px;margin-bottom:10px}
+.blog.warn{color:var(--haz);border-color:var(--haz)}
 .toasts{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:70;display:flex;flex-direction:column;gap:6px;width:min(92vw,440px);pointer-events:none}
 .toast{background:var(--rad);color:#0a0613;font-weight:700;padding:9px 13px;border-radius:4px;box-shadow:4px 4px 0 var(--hot);animation:tin .25s ease-out}
 @keyframes tin{from{transform:translateY(20px);opacity:0}}
 
 @media (max-width:820px){
-  .hero{grid-template-columns:1fr;padding-top:18px;gap:14px}
-  .corebox{max-width:340px}
+  .hero{grid-template-columns:1fr;gap:12px}
+  .corebox{max-width:320px}
   .two{grid-template-columns:1fr}
-  .hud nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto}
-  .hud nav a,.hud nav .chip{white-space:nowrap;padding:3px 8px}
-  .hud .wrap{gap:4px 14px;padding-top:5px;padding-bottom:5px}
+  .detail,.foe{grid-template-columns:1fr;justify-items:center}
+  .hud .top{gap:4px 14px;padding-top:5px}
   .read b{font-size:16px}.read b.big{font-size:18px}
-  .detail{grid-template-columns:1fr;justify-items:center}
+  .xp{width:90px}
 }
-@media (max-width:420px){.stats{grid-template-columns:1fr 1fr}.read b.big{font-size:19px}}
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}html{scroll-behavior:auto}
-}
+@media (max-width:420px){.stats{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="hud">
-  <div class="wrap">
-    <button class="mark" id="mark" type="button" aria-label="Zotixsoft">ZOTIX<i>SOFT</i></button>
-    <div class="read"><small>Rads</small><b class="big" id="hRads">0</b></div>
-    <div class="read"><small>Per second</small><b id="hRate">0</b></div>
-    <div class="read"><small>Rank</small><b id="hRank" style="font-size:15px">Lab Rat</b></div>
-    <nav aria-label="Lab bays">
-      <a href="/">ZotixSoft home</a><a href="#capsules">Capsules</a><a href="#vault">Vault</a><a href="#modules">Modules</a><a href="#creed">Creed</a>
-      <button class="chip" id="snd" type="button" aria-pressed="true">Sound on</button>
-    </nav>
+
+<!-- ============ LOGIN GATE ============ -->
+<div class="gate" id="gate">
+  <p class="eyebrow">ZOTIXSOFT // REACTOR CORE 01 // OPERATIVE LOGIN</p>
+  <h1>NUKE COIN</h1>
+  <p class="tag">Is it an app, a game, or a way of life? Yes.</p>
+  <p class="lede"><b>Mine it from a live reactor. Quest for it. Send mutant pixel specimens to fight for it.</b> Twenty story quests, five zones, five bosses, and 18,446,744,073,709,551,616 possible collectibles.</p>
+  <p class="fine"><b>Read the label:</b> Nuke Coin is pretend. It is not a cryptocurrency, it cannot be bought, sold or withdrawn, and it is worth exactly zero dollars. That is the joke.</p>
+
+  <div class="panel">
+    <h2>The whitepaper (abridged, satirical)</h2>
+    <p class="lede" style="margin-bottom:8px">Powered by <b>Quantum AI Mechanics&trade;</b>, the leading software in the field of things we made up. Nuke Coin will revolutionize the crypto market, in the sense that it is not in the crypto market and never will be.</p>
+    <ul class="lede" style="margin:0;padding-left:20px;font-size:14.5px">
+      <li><b>Quantum:</b> your coin is both mined and not mined until you look at the number.</li>
+      <li><b>AI:</b> an intern named Al. We checked the font.</li>
+      <li><b>Mechanics:</b> a hamster wheel, a leaky barrel and vibes.</li>
+      <li><b>Tokenomics:</b> infinite supply, zero value, maximum glow.</li>
+    </ul>
   </div>
+
+  <div class="panel" id="gProfiles" hidden>
+    <h2>Operatives on this device</h2>
+    <div class="profiles" id="profList"></div>
+    <form id="loginForm" hidden style="margin-top:12px">
+      <div class="field"><label for="lpin" id="lpinLbl">PIN</label><input id="lpin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 digits"></div>
+      <button class="btn" type="submit">LOG IN</button>
+      <p class="err" id="lerr" role="alert"></p>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>New operative</h2>
+    <form id="newForm">
+      <div class="field"><label for="nname">Callsign</label><input id="nname" type="text" maxlength="14" autocomplete="off" placeholder="3 to 14 letters or numbers"></div>
+      <div class="field"><label for="npin">PIN (keeps siblings out)</label><input id="npin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 digits"></div>
+      <span class="lbl">Pick a class</span>
+      <div class="classes" id="clsPick"></div>
+      <button class="btn" type="submit">CLOCK IN</button>
+      <p class="err" id="nerr" role="alert"></p>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>Move a save from another device</h2>
+    <p class="lede" style="font-size:14px;margin-bottom:8px">Accounts live in this browser, not on a server. To carry an operative to another phone or tablet, copy the save code from Profile on the old device and paste it here.</p>
+    <form id="impForm">
+      <div class="field"><label for="imp">Save code</label><textarea id="imp" spellcheck="false"></textarea></div>
+      <button class="btn alt" type="submit">IMPORT OPERATIVE</button>
+      <p class="err" id="ierr" role="alert"></p>
+    </form>
+  </div>
+  <p class="lede" style="font-size:13px"><a href="/">Back to ZotixSoft</a></p>
+</div>
+
+<!-- ============ GAME SHELL ============ -->
+<div id="app" hidden>
+<header class="hud">
+  <div class="wrap top">
+    <button class="mark" id="mark" type="button" aria-label="Nuke Coin">NUKE<i>COIN</i></button>
+    <div class="read"><small>Nuke Coin</small><b class="big" id="hCoin">0</b></div>
+    <div class="read"><small>Per second</small><b id="hRate">0</b></div>
+    <div class="read"><small id="hLvl">Level 1</small><b id="hName" style="font-size:15px"></b><div class="xp"><span id="hXp"></span></div></div>
+  </div>
+  <div class="wrap"><nav class="tabs" id="tabs" aria-label="Game sections"></nav></div>
 </header>
 
 <main class="wrap">
-  <div class="hero" id="reactor">
-    <div class="corebox" id="corebox">
-      <button id="core" type="button" aria-label="Tap the reactor core to harvest rads"><canvas id="cv"></canvas></button>
-    </div>
-    <div>
-      <p class="eyebrow">ZOTIXSOFT // REACTOR CORE 01 // LIVE</p>
-      <h1>Is it an app, a game, or a <em>way of life</em>?</h1>
-      <p class="yes">YES.</p>
-      <p class="lede"><b>Tap the core.</b> Harvest rads. Crack containment capsules. Every specimen is grown from a 64-bit seed, so there are <b class="mono">18,446,744,073,709,551,616</b> of them and nobody has ever seen yours.</p>
-      <div class="gauge">
-        <div class="row"><span id="heatLbl">CORE HEAT</span><span id="heatPct">0%</span></div>
-        <div class="bar"><span id="heatBar"></span></div>
+  <!-- CORE -->
+  <section class="view" id="v-core">
+    <div class="hero">
+      <div class="corebox" id="corebox">
+        <button id="core" type="button" aria-label="Tap the reactor core to mine Nuke Coin"><canvas id="cv"></canvas></button>
       </div>
-      <div class="stats">
-        <div class="stat"><small>Per tap</small><b id="sTap">1</b></div>
-        <div class="stat"><small>Glow bonus</small><b id="sGlow">x1.00</b></div>
-        <div class="stat"><small>Specimens</small><b id="sSpec">0</b></div>
+      <div>
+        <div class="gauge card quest" id="track" style="padding:10px 12px"></div>
+        <div class="gauge">
+          <div class="row"><span id="heatLbl">CORE HEAT</span><span id="heatPct">0%</span></div>
+          <div class="bar"><span id="heatBar"></span></div>
+        </div>
+        <div class="gauge">
+          <div class="row"><span>NKC HYPE INDEX</span><span id="hypeV">x1.00</span></div>
+          <canvas id="hype"></canvas>
+          <div class="row" style="margin-top:4px"><span id="hypeMsg">Vibes: stable.</span><span>multiplies all mining</span></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><small>Per tap</small><b id="sTap">1</b></div>
+          <div class="stat"><small>Glow bonus</small><b id="sGlow">x1.00</b></div>
+          <div class="stat"><small>Block height</small><b id="sBlock">0</b></div>
+        </div>
+        <div class="term" id="term" aria-live="off"></div>
       </div>
     </div>
-  </div>
+  </section>
+
+  <!-- QUESTS -->
+  <section class="view" id="v-quests" hidden>
+    <h2 class="vt">Quest <span>log</span></h2>
+    <p class="sub">The story runs one quest at a time. Daily contracts reset at midnight. Clear all three for a free Cobalt capsule.</p>
+    <div class="grid two">
+      <div>
+        <h3 class="st" style="margin-top:0">Story</h3>
+        <div id="story"></div>
+        <h3 class="st">Daily contracts</h3>
+        <div class="grid" id="daily"></div>
+      </div>
+      <div class="panel">
+        <h2>Chapters</h2>
+        <ul class="chapters" id="chapters"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPEDITION -->
+  <section class="view" id="v-expedition" hidden>
+    <h2 class="vt">Expeditions <span>below the lab</span></h2>
+    <p class="sub">Send up to three specimens down. Alpha beats Beta, Beta beats Gamma, Gamma beats Alpha. Your team heals fully after every fight, win or lose.</p>
+    <h3 class="st" style="margin-top:0">Field team <span class="mono" id="teamPw" style="color:var(--rad);font-weight:400"></span></h3>
+    <div class="team" id="team"></div>
+    <div class="acts" style="margin:10px 0 4px"><button class="btn alt" id="autoTeam" type="button">AUTO-PICK STRONGEST</button></div>
+    <h3 class="st">Zones</h3>
+    <div class="grid zones" id="zones"></div>
+  </section>
+
+  <!-- VAULT -->
+  <section class="view" id="v-vault" hidden>
+    <h2 class="vt">Containment <span>capsules</span></h2>
+    <p class="sub">Spend Nuke Coin, crack a capsule, meet whatever was growing inside. Odds are printed on the lid because the lab has nothing to hide.</p>
+    <div class="grid caps" id="caps"></div>
+    <h3 class="st">Specimen vault</h3>
+    <p class="sub">Every specimen makes the core glow harder. Tap one to inspect it, add it to your field team, lock it or melt it.</p>
+    <div class="tools" id="filters"></div>
+    <div class="grid vault" id="vaultGrid"></div>
+    <div style="margin-top:10px"><button class="btn alt" id="more" type="button" hidden>Show more specimens</button></div>
+    <h3 class="st">Fusion bay</h3>
+    <p class="sub" style="margin-bottom:0">Three of a kind in, one of the next rarity out. Locked specimens and field team members are never used.</p>
+    <div class="fuse" id="fuse"></div>
+    <h3 class="st">Isotope index <span class="mono" id="codexN" style="color:var(--rad);font-weight:400"></span></h3>
+    <p class="sub" style="margin-bottom:10px">Twelve body classes across, six rarities down. A square lights up the first time you find that combination, and stays lit.</p>
+    <div class="codex" id="codex"></div>
+  </section>
+
+  <!-- SHOP -->
+  <section class="view" id="v-shop" hidden>
+    <h2 class="vt">Mining <span>rigs</span></h2>
+    <p class="sub">Machinery that mines Nuke Coin while you are busy living your life. It keeps running at half power for up to 8 hours after you close the page.</p>
+    <div class="grid mods" id="mods"></div>
+    <h3 class="st">Operative gear</h3>
+    <p class="sub">Permanent upgrades for you and your field team. Each one goes up to level 25.</p>
+    <div class="grid mods" id="gear"></div>
+  </section>
+
+  <!-- PROFILE -->
+  <section class="view" id="v-profile" hidden>
+    <h2 class="vt">Operative <span id="pName"></span></h2>
+    <p class="sub" id="pSub"></p>
+    <div class="grid two">
+      <div>
+        <dl class="kv" id="pStats"></dl>
+        <h3 class="st">Fallout badges <span class="mono" id="badgeN" style="color:var(--rad);font-weight:400"></span></h3>
+        <div class="grid badges" id="badges"></div>
+        <h3 class="st">The half-life creed</h3>
+        <ol class="creed">
+          <li>The core is patient. Tap it anyway.</li>
+          <li>A capsule unopened is a friend unmet.</li>
+          <li>Never melt what you have named. Lock it first.</li>
+          <li>Three commons walk into a fusion bay. One uncommon walks out.</li>
+          <li>The hype index goes up. The hype index goes down. You keep mining.</li>
+          <li>We do not ask how it was done. We ask how much it glows.</li>
+          <li>Come back tomorrow. The contracts are fresh.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="panel">
+          <h2>Save code</h2>
+          <p class="lede" style="font-size:14px;margin-bottom:8px">Your operative is stored in this browser. Copy this code to move to another device or keep a backup.</p>
+          <textarea id="exp" readonly spellcheck="false" aria-label="Save code"></textarea>
+          <div class="acts" style="margin-top:8px"><button class="btn alt" id="expMake" type="button">MAKE SAVE CODE</button><button class="btn alt" id="expCopy" type="button">COPY</button></div>
+        </div>
+        <div class="panel">
+          <h2>Session</h2>
+          <div class="acts"><button class="btn" id="logout" type="button">LOG OUT</button><button class="chip" id="snd" type="button" aria-pressed="true">Sound on</button><button class="btn alt" id="wipe" type="button">Delete this operative</button></div>
+          <p class="lede" style="font-size:14px;margin:12px 0 0"><b>Gamepad:</b> X or RT taps the core, Y opens the quest log, LB/RB switch tabs, D-pad moves, A selects, B closes. In a fight: X strike, Y overload, RT brace.</p>
+          <p class="lede" style="font-size:14px;margin:8px 0 0">Rumor in the lab: the wordmark does something if you bother it enough, and old cheat codes still work on keyboards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
-
-<div class="stripe"></div>
-<section id="capsules"><div class="wrap">
-  <h2>Containment <span>capsules</span></h2>
-  <p class="sub">Spend rads, crack a capsule, meet whatever was growing inside. Odds are printed on the lid because the lab has nothing to hide.</p>
-  <div class="grid caps" id="caps"></div>
-</div></section>
-
-<section id="vault"><div class="wrap">
-  <h2>Specimen <span>vault</span></h2>
-  <p class="sub">Every specimen makes the core glow harder. Tap one to inspect, lock or melt it. Feed three of a kind to the fusion bay to get one of the next rarity.</p>
-  <div class="tools" id="filters"></div>
-  <div class="grid vault" id="vaultGrid"></div>
-  <div style="margin-top:10px"><button class="btn alt" id="more" type="button" hidden>Show more specimens</button></div>
-  <h3 style="font-family:var(--display);font-size:16px;margin:24px 0 0">Fusion bay</h3>
-  <div class="fuse" id="fuse"></div>
-  <h3 style="font-family:var(--display);font-size:16px;margin:0 0 4px">Isotope index <span class="mono" id="codexN" style="color:var(--rad);font-weight:400"></span></h3>
-  <p class="sub" style="margin-bottom:10px">Twelve body classes across, six rarities down. A square lights up the first time you find that combination, and stays lit.</p>
-  <div class="codex" id="codex"></div>
-</div></section>
-
-<div class="stripe"></div>
-<section id="modules"><div class="wrap">
-  <h2>Reactor <span>modules</span></h2>
-  <p class="sub">Machinery that harvests rads while you are busy living your life. It keeps running at half power for up to 8 hours after you close the page.</p>
-  <div class="grid mods" id="mods"></div>
-</div></section>
-
-<section id="creed"><div class="wrap">
-  <h2>The half-life <span>creed</span></h2>
-  <p class="sub">Glowing since <span class="mono" id="since"></span>. Daily streak: <span class="mono" id="streak"></span>.</p>
-  <div class="grid two">
-    <div>
-      <div class="daily"><b>TODAY'S DOCTRINE</b><p id="doctrine"></p></div>
-      <ol class="creed">
-        <li>The core is patient. Tap it anyway.</li>
-        <li>A capsule unopened is a friend unmet.</li>
-        <li>Never melt what you have named. Lock it first.</li>
-        <li>Three commons walk into a fusion bay. One uncommon walks out.</li>
-        <li>Heat is just enthusiasm you can measure.</li>
-        <li>We do not ask how it was done. We ask how much it glows.</li>
-        <li>Come back tomorrow. The dose is free.</li>
-      </ol>
-      <h3 style="font-family:var(--display);font-size:16px;margin:22px 0 8px">Fallout badges <span class="mono" id="badgeN" style="color:var(--rad);font-weight:400"></span></h3>
-      <div class="grid badges" id="badges"></div>
-    </div>
-    <div>
-      <h3 style="font-family:var(--display);font-size:16px;margin:0 0 8px">Lab transmissions</h3>
-      <div class="term" id="term" aria-live="off"></div>
-      <p class="sub" style="margin-top:10px;font-size:14px">Rumor in the lab: the wordmark does something if you bother it enough, and old cheat codes still work on keyboards.</p>
-      <p class="sub" style="font-size:14px"><b style="color:var(--ink)">Gamepad:</b> X or RT taps the core, Y cracks the best capsule you can afford, D-pad moves, A selects, B closes, LB/RB jump bays, Start returns to the core.</p>
-      <button class="btn alt" id="wipe" type="button">Wipe my save</button>
-    </div>
-  </div>
-</div></section>
-
-<footer><div class="wrap"><a href="/">ZotixSoft</a> Reactor Core 01. Your progress is saved in this browser only. No actual radiation. Probably.</div></footer>
+<footer><div class="wrap"><a href="/">ZotixSoft</a> Nuke Coin. A pretend currency with no real-world value. No actual radiation. Probably.</div></footer>
+</div>
 
 <div class="veil" id="veil" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -281,16 +440,23 @@ footer{padding:26px 0 60px;color:var(--dim);font-size:13px;font-family:var(--mon
 <script>
 (function(){
 "use strict";
-var KEY="zotixsoft.core.v1";
+var STORE="nukecoin.profiles.v1",LEGACY="zotixsoft.core.v1";
 var $=function(id){return document.getElementById(id)};
 var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-/* ---------- data ---------- */
+/* ================= DATA ================= */
 var RAR=["Common","Unstable","Irradiated","Critical","Meltdown","Singularity"];
 var RCOL=["#a093cf","#5dff9b","#27e5ff","#ffd400","#ff6a1f","#ff2bd6"];
 var GLOW=[0.002,0.01,0.04,0.2,1,7];
 var MELT=[15,60,400,4000,60000,2000000];
+var RPOW=[1,1.6,2.6,4.5,8,15];
 var CLS=["Blob","Skull","Squid","Beetle","Spire","Crab","Wisp","Golem","Moth","Orbiter","Totem","Hydra"];
+var EL=["Alpha","Beta","Gamma"],ELS=["α","β","γ"];
+var JOBS=[
+ {id:"miner",name:"Miner",d:"+25% Nuke Coin per tap. Strong thumbs."},
+ {id:"scav",name:"Scavenger",d:"+3% crit taps and more specimen drops in fights."},
+ {id:"alch",name:"Alchemist",d:"Capsules cost 15% less. Knows a guy."}
+];
 var CAPS=[
  {id:"lead",name:"Lead capsule",tag:"Pb",cost:50,n:1,odds:[70,22,6.5,1.3,0.19,0.01],c1:"#6d6790",c2:"#8f88b8",blurb:"One specimen. Dented, cheap, honest."},
  {id:"cobalt",name:"Cobalt capsule",tag:"Co",cost:2500,n:3,odds:[35,38,19,6.5,1.4,0.1],c1:"#1c8fd6",c2:"#27e5ff",blurb:"Three specimens. Hums when nobody is looking."},
@@ -304,45 +470,92 @@ var MODS=[
  {id:"orchard",name:"Neutron orchard",d:"Pick them while they are ripe.",c:130000,r:260},
  {id:"toka",name:"Pocket tokamak",d:"Do not keep it in your pocket.",c:1400000,r:1400},
  {id:"dyson",name:"Dyson lampshade",d:"Wraps a small star. Tasteful.",c:20000000,r:7800},
- {id:"leak",name:"Reality leak",d:"Rads from the universe next door.",c:330000000,r:44000}
+ {id:"leak",name:"Reality leak",d:"Coin from the universe next door.",c:330000000,r:44000}
 ];
-var RANKS=[[0,"Lab Rat"],[1e3,"Glow Initiate"],[1e4,"Isotope Wrangler"],[1e5,"Reactor Whisperer"],[1e6,"Fallout Shaman"],[1e8,"Meltdown Monarch"],[1e10,"Half-Life Deity"],[1e12,"Zotix Ascendant"]];
-var DOCT=["Glow first. Ask questions never.","Today you tap with your whole heart.","Somewhere, a capsule is thinking about you.","Be the Singularity you wish to pull.","Lock your favorites. Melt your regrets.","The intern believes in you. Do not let the intern down.","Heat rises. So should you.","A streak is a promise you keep to a reactor.","Fuse boldly.","What would a Meltdown Monarch do?","Share the glow, keep the specimens.","Half a life is still a whole afternoon.","Every common was somebody's first.","Check the barrel. It is still leaking. Good."];
-var CHAT=["Intern reports the core is 'vibing'. Logging as nominal.","Reminder: the green puddle in bay 3 is load-bearing.","Someone fed the hamster wheel after midnight again.","Coolant level: enough.","Specimen in vault 7 winked at the camera.","Lab motto vote result: 'It glows, we goes.'","Do not lick the capsules. This means you.","Geiger counter requested a day off. Denied.","Unidentified humming traced to the Dyson lampshade.","Fusion bay smells like toast. Investigating toast.","The Singularity odds are real. The lab double-checked.","Barrel leak upgraded from 'drip' to 'statement'.","Core asked whether it is a game. We told it yes."];
+var GEAR=[
+ {id:"glove",name:"Tapping gloves",d:"+20% coin per tap",c:200},
+ {id:"chip",name:"Overclock chip",d:"+5% rig output",c:1000},
+ {id:"inject",name:"Isotope injector",d:"+10% team attack",c:400},
+ {id:"vest",name:"Lead vest",d:"+8% team health",c:300},
+ {id:"dos",name:"Lucky dosimeter",d:"+1% crit taps, +3% fight coin",c:500}
+];
+var GMAX=25;
+var ZONES=[
+ {n:"Sump Tunnels",boss:"The Sump King",c:"#5dff9b",pw:1,coin:1,d:"Warm, damp, and somebody left the lights off."},
+ {n:"Cooling Lake",boss:"Lady Coolant",c:"#27e5ff",pw:3,coin:8,d:"The water glows. The fish have opinions."},
+ {n:"Glass Desert",boss:"The Glass Wurm",c:"#ffd400",pw:9,coin:60,d:"Sand that got too hot once and never got over it."},
+ {n:"Dead Server Farm",boss:"Root Admin",c:"#ff6a1f",pw:27,coin:500,d:"Ten thousand fans, still spinning, mining nothing."},
+ {n:"The Core Beneath",boss:"The Core Beneath",c:"#ff2bd6",pw:70,coin:5000,d:"The reactor under the reactor. It has been waiting."}
+];
+var STAGES=5;
+/* Story quests. k = counter, n = target, rel = counted from when the quest starts. */
+var STORY=[
+ {ch:1,t:"Clock in",d:"Tap the reactor core 25 times.",k:"taps",n:25,rel:1,r:{nkc:60,xp:20}},
+ {ch:1,t:"Hire help",d:"Buy a Geiger intern in the Shop.",k:"intern",n:1,r:{nkc:40,xp:25}},
+ {ch:1,t:"Meet the neighbors",d:"Crack a capsule in the Vault.",k:"opened",n:1,rel:1,r:{nkc:50,xp:30}},
+ {ch:1,t:"Field team",d:"Put at least one specimen on your field team (Expedition tab).",k:"party",n:1,r:{xp:30,cap:1}},
+ {ch:1,t:"Sump duty",d:"Win 3 fights on expedition.",k:"wins",n:3,rel:1,r:{nkc:200,xp:60}},
+ {ch:1,t:"Drain the Sump King",d:"Beat the boss of the Sump Tunnels.",k:"boss0",n:1,r:{nkc:600,xp:120,spec:2}},
+ {ch:2,t:"Go critical",d:"Fill the heat bar and trigger a criticality surge.",k:"surges",n:1,rel:1,r:{nkc:400,xp:80}},
+ {ch:2,t:"Toast",d:"Fuse three specimens in the fusion bay.",k:"fused",n:1,rel:1,r:{nkc:500,xp:90}},
+ {ch:2,t:"Gear up",d:"Buy any piece of operative gear.",k:"gear",n:1,r:{nkc:400,xp:90}},
+ {ch:2,t:"Industrial scale",d:"Own 15 mining rigs in total.",k:"rigs",n:15,r:{nkc:2500,xp:150}},
+ {ch:2,t:"Lake patrol",d:"Win 5 fights in the Cooling Lake.",k:"zw1",n:5,rel:1,r:{nkc:4000,xp:200}},
+ {ch:2,t:"Put Lady Coolant on ice",d:"Beat the boss of the Cooling Lake.",k:"boss1",n:1,r:{nkc:12000,xp:350,spec:3}},
+ {ch:3,t:"Seasoned",d:"Reach operative level 8.",k:"level",n:8,r:{nkc:15000,xp:200}},
+ {ch:3,t:"Field guide",d:"Light 15 squares of the isotope index.",k:"codex",n:15,r:{xp:300,cap:1}},
+ {ch:3,t:"Shatter the Glass Wurm",d:"Beat the boss of the Glass Desert.",k:"boss2",n:1,r:{nkc:150000,xp:700,spec:3}},
+ {ch:3,t:"Whale status",d:"Mine 5 million Nuke Coin in total.",k:"life",n:5e6,r:{nkc:500000,xp:600}},
+ {ch:3,t:"Revoke Root Admin",d:"Beat the boss of the Dead Server Farm.",k:"boss3",n:1,r:{nkc:2e6,xp:1200,spec:4}},
+ {ch:4,t:"Heavy isotopes",d:"Find a Meltdown specimen, by capsule, fusion or drop.",k:"melt",n:1,r:{nkc:3e6,xp:900}},
+ {ch:4,t:"Veteran",d:"Reach operative level 18.",k:"level",n:18,r:{nkc:8e6,xp:1000}},
+ {ch:4,t:"The Core Beneath",d:"Go all the way down. Beat the last boss.",k:"boss4",n:1,r:{nkc:1e8,xp:5000,spec:5}}
+];
+var CHN=["","Orientation","The Hype Cycle","Glass and Static","The Core Beneath"];
+var DAILY=[
+ {t:"Finger day",d:"Tap the core {n} times.",k:"taps",n:function(){return 200}},
+ {t:"Pest control",d:"Win {n} fights.",k:"wins",n:function(){return 3}},
+ {t:"Lid lifter",d:"Crack {n} capsules.",k:"opened",n:function(){return 2}},
+ {t:"Quota",d:"Mine {n} Nuke Coin.",k:"life",n:function(){return Math.max(300,Math.round(rate()*600))}},
+ {t:"Fresh toast",d:"Fuse specimens {n} time.",k:"fused",n:function(){return 1}},
+ {t:"Too hot",d:"Trigger {n} criticality surges.",k:"surges",n:function(){return 2}}
+];
+var CHAT=["Intern reports the core is 'vibing'. Logging as nominal.","Reminder: the green puddle in bay 3 is load-bearing.","Someone fed the hamster wheel after midnight again.","Analyst upgrades Nuke Coin from 'pretend' to 'strongly pretend'.","Specimen in vault 7 winked at the camera.","Lab motto vote result: 'It glows, we goes.'","Do not lick the capsules. This means you.","Whale alert: a hamster moved 3 NKC between wheels.","Unidentified humming traced to the Dyson lampshade.","Fusion bay smells like toast. Investigating toast.","The Singularity odds are real. The lab double-checked.","Market update: number go sideways.","Core asked whether it is a game. We told it yes."];
 var BADGES=[
  ["tap1","First contact","Tap the core once",function(s){return s.taps>=1}],
- ["tap100","Itchy finger","100 taps",function(s){return s.taps>=100}],
  ["tap1k","Geiger hands","1,000 taps",function(s){return s.taps>=1000}],
  ["tap10k","Human reactor","10,000 taps",function(s){return s.taps>=10000}],
  ["surge","Went critical","Trigger a criticality surge",function(s){return s.surges>=1}],
- ["cap1","Lid lifter","Open a capsule",function(s){return s.opened>=1}],
  ["cap50","Capsule gremlin","Open 50 capsules",function(s){return s.opened>=50}],
- ["sp10","Small zoo","Hold 10 specimens",function(s){return s.specs.length>=10}],
  ["sp100","Containment problem","Hold 100 specimens",function(s){return s.specs.length>=100}],
  ["r3","Critical find","Find a Critical",function(s){return hasR(s,3)}],
- ["r4","Meltdown witness","Find a Meltdown",function(s){return hasR(s,4)}],
  ["r5","Event horizon","Find a Singularity",function(s){return hasR(s,5)}],
- ["fuse1","Three become one","Fuse specimens",function(s){return s.fused>=1}],
- ["cx12","Field guide","Light 12 index squares",function(s){return cxN(s)>=12}],
+ ["w1","First blood (green)","Win a fight",function(s){return s.wins>=1}],
+ ["w100","Exterminator","Win 100 fights",function(s){return s.wins>=100}],
+ ["b3","Boss hunter","Beat 3 bosses",function(s){return bossN(s)>=3}],
+ ["b5","Half-Life Deity","Finish the story",function(s){return s.qi>=STORY.length}],
+ ["l10","Double digits","Reach level 10",function(){return lvl().l>=10}],
  ["cx36","Half the table","Light 36 index squares",function(s){return cxN(s)>=36}],
  ["cx72","Full spectrum","Light all 72 index squares",function(s){return cxN(s)>=72}],
- ["mods","Fully plumbed","Own every module type",function(s){return MODS.every(function(m){return s.mods[m.id]>0})}],
- ["streak3","Regular glower","3 day streak",function(s){return s.streak>=3}],
+ ["mods","Fully plumbed","Own every rig type",function(s){return MODS.every(function(m){return s.rigs[m.id]>0})}],
  ["streak7","Way of life","7 day streak",function(s){return s.streak>=7}],
  ["mark","Bothered the logo","A secret",function(s){return !!s.sec.mark}],
  ["word","Said the word","A secret",function(s){return !!s.sec.word}],
  ["konami","Old school","A secret",function(s){return !!s.sec.konami}]
 ];
-function hasR(s,r){for(var k in s.codex){if(+k.split("-")[1]===r)return true}return false}
+function hasR(s,r){for(var k in s.codex){if(+k.split("-")[1]>=r)return true}return false}
 function cxN(s){return Object.keys(s.codex).length}
+function bossN(s){var n=0;for(var k in s.boss)n++;return n}
 
-/* ---------- state ---------- */
-var S;
-function fresh(){return {v:1,rads:120,life:120,taps:0,mods:{},specs:[],codex:{},badges:{},opened:0,fused:0,surges:0,first:Date.now(),last:Date.now(),sound:true,streak:0,lastDay:"",free:0,sec:{}}}
-function load(){try{var j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v===1){var f=fresh();for(var k in f)if(!(k in j))j[k]=f[k];return j}}catch(e){}return null}
-function save(){S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+/* ================= STORAGE ================= */
+var DB={cur:null,p:{}},S=null;
+function loadDB(){try{var j=JSON.parse(localStorage.getItem(STORE));if(j&&j.p)DB=j}catch(e){}}
+function saveDB(){if(S){S.last=Date.now();DB.p[S.name.toLowerCase()]=S}try{localStorage.setItem(STORE,JSON.stringify(DB))}catch(e){}}
+function fresh(name,pin,job){return {v:2,name:name,pin:pin,job:job,nkc:120,life:0,xp:0,taps:0,rigs:{},gear:{},specs:[],party:[],codex:{},badges:{},
+  opened:0,fused:0,surges:0,wins:0,zw:{},stage:{},boss:{},qi:0,qb:0,daily:{date:"",q:[],bonus:0},first:Date.now(),last:Date.now(),sound:true,streak:0,lastDay:"",free:0,sec:{},blocks:0}}
+function patch(p){var f=fresh(p.name,p.pin,p.job||"miner");for(var k in f)if(!(k in p))p[k]=f[k];return p}
 
-/* ---------- helpers ---------- */
+/* ================= HELPERS ================= */
 var SUF=["","K","M","B","T","Qa","Qi","Sx","Sp"];
 function fmt(n){if(n<1000)return n<10&&n%1?n.toFixed(1):String(Math.floor(n));var i=Math.min(SUF.length-1,Math.floor(Math.log10(n)/3));var v=n/Math.pow(1000,i);return (v<10?v.toFixed(2):v<100?v.toFixed(1):Math.floor(v))+SUF[i]}
 function xmur(str){var h=1779033703^str.length;for(var i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return (h^h>>>16)>>>0}
@@ -350,10 +563,12 @@ function mulb(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>1
 function seed(){var a=new Uint8Array(8);try{crypto.getRandomValues(a)}catch(e){for(var i=0;i<8;i++)a[i]=Math.random()*256|0}var s="";for(var j=0;j<8;j++)s+=(a[j]<16?"0":"")+a[j].toString(16);return s}
 function today(d){d=d||new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function btn(cls,txt,fn){var b=el("button",cls,txt);b.type="button";if(fn)b.addEventListener("click",fn);return b}
+function pinHash(name,pin){return String(xmur("nkc:"+name.toLowerCase()+":"+pin))}
 
-/* ---------- specimen generator ---------- */
+/* ================= SPECIMEN GENERATOR ================= */
 var H=12,HW=6,cache={};
-function shape(c,x,y,rnd){var t=(y+.5)/H,w;
+function shape(c,x,y){var t=(y+.5)/H,w;
   switch(c){
    case 0:w=Math.sin(Math.PI*t)*.98;break;
    case 1:w=y===0?.6:t<.55?.95:t<.75?.62:(x%2===0?.5:0);break;
@@ -362,7 +577,7 @@ function shape(c,x,y,rnd){var t=(y+.5)/H,w;
    case 4:w=.12+.86*t;break;
    case 5:if(t<.3)return x>=4||(x===3&&y===0);w=.95*Math.sin(Math.PI*(t-.2)/.8);break;
    case 6:w=(1-Math.abs(2*t-1))*.95+.12;break;
-   case 7:w=t<.22?.45:t<.7?.98:(x>=1&&x<=2)||(x>=4)?0:1;if(t>=.7)return x===0||x===1||x===3||x===4;break;
+   case 7:if(t>=.7)return x===0||x===1||x===3||x===4;w=t<.22?.45:.98;break;
    case 8:if(x===0)return t>.12&&t<.9;return x<6*Math.sin(Math.PI*t)*(.75+.25*Math.sin(t*9));
    case 9:var d=Math.hypot(x+.5,y+.5-H/2);return (d>=3.2&&d<=5.6)||d<1.5;
    case 10:w=(Math.floor(y/3)%2?.52:.9);break;
@@ -373,10 +588,8 @@ function shape(c,x,y,rnd){var t=(y+.5)/H,w;
 function gen(sd){
   if(cache[sd])return cache[sd];
   var rnd=mulb(xmur(sd)),c=rnd()*12|0,g=[],x,y;
-  for(y=0;y<H;y++){g.push([]);for(x=0;x<HW;x++){var f=shape(c,x,y,rnd)?1:0;g[y].push(f)}}
-  for(y=1;y<H-1;y++)for(x=1;x<HW;x++){ // ragged edges
-    var edge=g[y][x]!==g[y][x-1]||g[y][x]!==g[y-1][x];
-    if(edge&&rnd()<.16)g[y][x]=g[y][x]?0:1}
+  for(y=0;y<H;y++){g.push([]);for(x=0;x<HW;x++)g[y].push(shape(c,x,y)?1:0)}
+  for(y=1;y<H-1;y++)for(x=1;x<HW;x++){var edge=g[y][x]!==g[y][x-1]||g[y][x]!==g[y-1][x];if(edge&&rnd()<.16)g[y][x]=g[y][x]?0:1}
   var ey=3+(rnd()*3|0),ex=1+(rnd()*2|0),tall=rnd()<.5,four=rnd()<.18;
   for(y=ey-1;y<=ey+3;y++)for(x=0;x<=Math.min(HW-1,ex+1);x++)if(y>=0&&y<H)g[y][x]=g[y][x]||1;
   for(y=0;y<H;y++)for(x=0;x<HW;x++)if(g[y][x]===1){if(y>H*.6&&rnd()<.55)g[y][x]=2;else if(rnd()<.12)g[y][x]=3}
@@ -390,6 +603,7 @@ function gen(sd){
   var U=["ms","s","min","days","yr","kyr","Myr"];
   var o={c:c,g:g,name:name,iso:"Zx-"+(100+(rnd()*199|0)),half:(1+rnd()*98).toFixed(1)+" "+U[rnd()*U.length|0],
     col:["","hsl("+h+" 85% 58%)","hsl("+h+" 80% 36%)","hsl("+h2+" 95% 62%)","#ffffff","#0a0613","#0a0613"]};
+  o.atk=8+rnd()*6;o.hp=40+rnd()*30;o.el=rnd()*3|0;   // combat rolls come last so sprites never change
   cache[sd]=o;return o;
 }
 function draw(cv,sd){
@@ -399,212 +613,387 @@ function draw(cv,sd){
     if(v){x.fillStyle=o.col[v]}else if(at(i-1,j)||at(i+1,j)||at(i,j-1)||at(i,j+1)){x.fillStyle="#05030a"}else continue;
     x.fillRect((i+1)*k,(j+1)*k,k,k)}
 }
+function sAtk(sp){return gen(sp.s).atk*RPOW[sp.r]*(1+.08*(lvl().l-1))*(1+.1*(S.gear.inject||0))}
+function sHp(sp){return gen(sp.s).hp*RPOW[sp.r]*(1+.08*(lvl().l-1))*(1+.08*(S.gear.vest||0))}
+function inParty(sp){return S.party.indexOf(sp.s)>=0}
 function specCard(sp,tag){
-  var o=gen(sp.s),b=el(tag||"button","spec r"+sp.r);if(!tag||tag==="button")b.type="button";
+  var o=gen(sp.s),b=el(tag||"button","spec r"+sp.r);if(!tag)b.type="button";
   var cv=el("canvas");cv.setAttribute("aria-hidden","true");draw(cv,sp.s);b.appendChild(cv);
   b.appendChild(el("span","nm",o.name));b.appendChild(el("span","pill",RAR[sp.r]));
+  b.appendChild(el("span","pw",ELS[o.el]+" "+EL[o.el]+" · ATK "+fmt(sAtk(sp))));
   if(sp.f)b.appendChild(el("span","lock","LOCK"));
+  if(inParty(sp))b.appendChild(el("span","tm","TEAM"));
   return b;
 }
 
-/* ---------- economy ---------- */
-var surgeEnd=0,heat=0;
-function glow(){var m=1;for(var i=0;i<S.specs.length;i++)m+=GLOW[S.specs[i].r];return m}
-var glowC=1,baseC=0;
-function recalc(){glowC=glow();baseC=0;MODS.forEach(function(m){baseC+=(S.mods[m.id]||0)*m.r})}
+/* ================= ECONOMY ================= */
+var surgeEnd=0,heat=0,hype=1,hypeHist=[],glowC=1,baseC=0,LV={l:1,cur:0,need:60};
+function need(l){return Math.floor(60*Math.pow(l,1.6))}
+function lvl(){return LV}
+function calcLvl(){var x=S.xp,l=1;while(x>=need(l)){x-=need(l);l++}LV={l:l,cur:x,need:need(l)}}
+function recalc(){glowC=1;for(var i=0;i<S.specs.length;i++)glowC+=GLOW[S.specs[i].r];baseC=0;MODS.forEach(function(m){baseC+=(S.rigs[m.id]||0)*m.r});calcLvl()}
 function surging(){return Date.now()<surgeEnd}
-function rate(){return baseC*glowC*(surging()?7:1)}
-function tapVal(){return (1+baseC*.05)*glowC*(surging()?7:1)}
-function modCost(m){return Math.ceil(m.c*Math.pow(1.15,S.mods[m.id]||0))}
-function gain(n){S.rads+=n;S.life+=n}
-function rank(){var r=RANKS[0][1];for(var i=0;i<RANKS.length;i++)if(S.life>=RANKS[i][0])r=RANKS[i][1];return r}
+function mineMult(){return glowC*hype*(surging()?7:1)*(1+.02*(LV.l-1))}
+function rate(){return baseC*(1+.05*(S.gear.chip||0))*mineMult()}
+function tapVal(){return (1+baseC*.05)*(1+.2*(S.gear.glove||0))*(S.job==="miner"?1.25:1)*mineMult()}
+function critCh(){return .05+.01*(S.gear.dos||0)+(S.job==="scav"?.03:0)}
+function modCost(m){return Math.ceil(m.c*Math.pow(1.15,S.rigs[m.id]||0))}
+function gearCost(g){return Math.ceil(g.c*Math.pow(1.6,S.gear[g.id]||0))}
+function capCost(c){if(c.id==="cobalt"&&S.free>0)return 0;return Math.ceil(c.cost*(S.job==="alch"?.85:1))}
+function gain(n){S.nkc+=n;S.life+=n}
+function addXP(n){var b=LV.l;S.xp+=n;calcLvl();if(LV.l>b){toast("LEVEL UP. You are now level "+LV.l+".");log("Operative promoted to level "+LV.l+". Team attack and health up, mining +2%.");sfx(440,.5,"triangle",.08,1760)}}
 function roll(odds){var t=0,i;for(i=0;i<odds.length;i++)t+=odds[i];var r=Math.random()*t;for(i=0;i<odds.length;i++){r-=odds[i];if(r<0)return i}return 0}
 function addSpec(r){var sp={s:seed(),r:r,f:0,t:Date.now()};S.specs.push(sp);S.codex[gen(sp.s).c+"-"+r]=1;
   if(r>=3)log("CONTAINMENT ALERT: "+RAR[r].toUpperCase()+" specimen "+gen(sp.s).name+" secured.");return sp}
+function count(k){
+  switch(k){case "taps":return S.taps;case "opened":return S.opened;case "fused":return S.fused;case "wins":return S.wins;case "surges":return S.surges;case "life":return S.life;
+   case "rigs":var n=0;for(var i in S.rigs)n+=S.rigs[i];return n;case "intern":return S.rigs.intern||0;
+   case "gear":var g=0;for(var j in S.gear)g+=S.gear[j];return g;case "party":return S.party.length;case "level":return LV.l;case "codex":return cxN(S);
+   case "melt":return hasR(S,4)?1:0;}
+  if(k.slice(0,4)==="boss")return S.boss[k.slice(4)]?1:0;
+  if(k.slice(0,2)==="zw")return S.zw[k.slice(2)]||0;
+  return 0}
 
-/* ---------- audio ---------- */
+/* ================= AUDIO, TOAST, LOG ================= */
 var AC=null;
-function sfx(f,d,type,v,slide){if(!S.sound)return;try{
+function sfx(f,d,type,v,slide){if(!S||!S.sound)return;try{
   AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
   var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=type||"square";o.frequency.setValueAtTime(f,t);
   if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
   g.gain.setValueAtTime(v||.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
-
-/* ---------- UI: toasts, log ---------- */
-function toast(msg){var t=el("div","toast",msg);$("toasts").appendChild(t);setTimeout(function(){t.remove()},3600)}
+function toast(msg){var t=el("div","toast",msg),box=$("toasts");box.appendChild(t);while(box.children.length>3)box.firstChild.remove();setTimeout(function(){t.remove()},3600)}
 function log(msg){var T=$("term"),d=el("div"),tm=el("time",null,new Date().toTimeString().slice(0,8));d.appendChild(tm);d.appendChild(document.createTextNode(msg));T.appendChild(d);
   while(T.children.length>60)T.firstChild.remove();T.scrollTop=T.scrollHeight}
 
-/* ---------- capsules ---------- */
-function capCost(c){return c.id==="cobalt"&&S.free>0?0:c.cost}
+/* ================= VEIL ================= */
+var lastFocus=null,B=null;
+function openVeil(f){if(!$("veil").classList.contains("on"))lastFocus=document.activeElement;$("veil").classList.add("on");if(f)f.focus()}
+function closeVeil(){B=null;$("veil").classList.remove("on");if(lastFocus&&lastFocus.isConnected)try{lastFocus.focus()}catch(e){}}
+function veilOn(){return $("veil").classList.contains("on")}
+function sheet(cls){var sh=$("sheet");sh.textContent="";sh.className="sheet "+(cls||"");return sh}
+
+/* ================= TABS ================= */
+var VIEWS=[["core","Core"],["quests","Quests"],["expedition","Expedition"],["vault","Vault"],["shop","Shop"],["profile","Profile"]],view="core";
+function renderTabs(){var T=$("tabs");T.textContent="";VIEWS.forEach(function(v){var b=btn("tab",v[1].toUpperCase(),function(){go(v[0])});b.id="tab-"+v[0];if(v[0]===view)b.setAttribute("aria-current","page");
+  if(v[0]==="quests"&&questsReady())b.appendChild(el("span","dot"));T.appendChild(b)})}
+function go(v,quiet){view=v;VIEWS.forEach(function(x){$("v-"+x[0]).hidden=x[0]!==v});renderTabs();
+  if(!quiet){try{history.replaceState(null,"","#"+v)}catch(e){}window.scrollTo(0,0)}
+  if(v==="core")fit();if(v==="profile")renderProfile();if(v==="expedition")renderExp();if(v==="vault")renderVault();if(v==="quests")renderQuests()}
+function tabStep(d){var i=0;VIEWS.forEach(function(x,k){if(x[0]===view)i=k});go(VIEWS[(i+d+VIEWS.length)%VIEWS.length][0]);var t=$("tab-"+view);if(t)t.focus()}
+
+/* ================= QUESTS ================= */
+function qCur(){return STORY[S.qi]}
+function qProg(){var q=qCur();if(!q)return 0;return Math.max(0,Math.min(q.n,count(q.k)-(q.rel?S.qb:0)))}
+function rewardText(r){var a=[];if(r.nkc)a.push(fmt(r.nkc)+" NKC");if(r.xp)a.push(r.xp+" XP");if(r.cap)a.push("free Cobalt capsule");if(r.spec!=null)a.push(RAR[r.spec]+" specimen");return a.join(" + ")}
+function giveReward(r,title){var got=[];if(r.nkc)gain(r.nkc);if(r.xp)addXP(r.xp);if(r.cap)S.free+=r.cap;if(r.spec!=null)got.push(addSpec(r.spec));
+  sfx(523,.5,"triangle",.08,1568);if(got.length)showReveal(title,got)}
+function ensureDaily(){var td=today();if(S.daily.date===td)return;
+  var rnd=mulb(xmur(td+S.name)),pool=DAILY.map(function(_,i){return i}),q=[];
+  for(var i=0;i<3;i++){var k=pool.splice(rnd()*pool.length|0,1)[0];q.push({i:k,b:count(DAILY[k].k),n:DAILY[k].n(),done:0})}
+  S.daily={date:td,q:q,bonus:0}}
+function dProg(d){return Math.max(0,Math.min(d.n,count(DAILY[d.i].k)-d.b))}
+function dReward(){return {nkc:Math.max(150,Math.round(rate()*180)),xp:30+LV.l*6}}
+function questsReady(){if(!S)return false;var q=qCur();if(q&&qProg()>=q.n)return true;return S.daily.q.some(function(d){return !d.done&&dProg(d)>=d.n})}
+function qCard(ch,title,desc,p,n,rw,ready,done,onClaim){var c=el("div","card quest"+(ready?" ready":"")+(done?" done":""));
+  c.appendChild(el("span","ch",ch));c.appendChild(el("h3",null,title));c.appendChild(el("p",null,desc));
+  var bar=el("div","bar q"),sp=el("span");sp.style.width=(100*p/n)+"%";bar.appendChild(sp);c.appendChild(bar);
+  var row=el("div","qrow");row.appendChild(el("span","rw",(done?"Claimed":fmt(p)+" / "+fmt(n))+"  ·  "+rw));
+  if(!done){var b=btn("btn","CLAIM",onClaim);b.disabled=!ready;row.appendChild(b)}c.appendChild(row);return c}
+function claimStory(){var q=qCur();if(!q||qProg()<q.n)return;S.qi++;var nx=qCur();S.qb=nx&&nx.rel?count(nx.k):0;
+  log("Quest complete: "+q.t+". Reward: "+rewardText(q.r)+".");toast("Quest complete: "+q.t);
+  if(!nx){log("STORY COMPLETE. The Core Beneath is quiet. You are a Half-Life Deity.");toast("Story complete. You are a Half-Life Deity.")}
+  giveReward(q.r,"Quest reward: "+q.t);after()}
+function renderQuests(){
+  var st=$("story");st.textContent="";var q=qCur();
+  if(q){var p=qProg();st.appendChild(qCard("Chapter "+q.ch+": "+CHN[q.ch]+"  ·  quest "+(S.qi+1)+" of "+STORY.length,q.t,q.d,p,q.n,rewardText(q.r),p>=q.n,false,claimStory))}
+  else st.appendChild(el("div","empty","Story complete. The Core Beneath is quiet, for now. Daily contracts, the isotope index and the hunt for a Singularity are still yours."));
+  var D=$("daily");D.textContent="";var r=dReward();
+  S.daily.q.forEach(function(d){var def=DAILY[d.i],p=dProg(d);
+    D.appendChild(qCard("Daily contract",def.t,def.d.replace("{n}",fmt(d.n)),d.done?d.n:p,d.n,rewardText(r),!d.done&&p>=d.n,!!d.done,function(){
+      if(d.done||dProg(d)<d.n)return;d.done=1;var rr=dReward();giveReward(rr);log("Daily contract done: "+def.t+".");toast("Contract paid: "+rewardText(rr));
+      if(!S.daily.bonus&&S.daily.q.every(function(x){return x.done})){S.daily.bonus=1;S.free++;toast("All contracts cleared. Free Cobalt capsule waiting in the Vault.");log("All daily contracts cleared. One Cobalt capsule on the house.")}
+      after()}))});
+  var C=$("chapters");C.textContent="";STORY.forEach(function(s,i){var li=el("li",i<S.qi?"ok":"");li.appendChild(el("i",null,i<S.qi?"✓":i===S.qi?"▶":"·"));
+    li.appendChild(el("span",null,i<=S.qi?s.t:"???"));C.appendChild(li)});
+  renderTrack()}
+function renderTrack(){var T=$("track");T.textContent="";var q=qCur();
+  if(!q){T.appendChild(el("span","ch","Story complete"));T.appendChild(el("p",null,"Check the daily contracts in the quest log."));return}
+  var p=qProg(),ready=p>=q.n;T.className="gauge card quest"+(ready?" ready":"");
+  T.appendChild(el("span","ch","Current quest"));var row=el("div","qrow");row.appendChild(el("h3",null,q.t));
+  row.appendChild(btn("btn"+(ready?"":" alt"),ready?"CLAIM":"QUEST LOG",function(){if(qProg()>=qCur().n)claimStory();else go("quests")}));T.appendChild(row);
+  T.appendChild(el("p",null,q.d));var bar=el("div","bar q"),sp=el("span");sp.style.width=(100*p/q.n)+"%";bar.appendChild(sp);T.appendChild(bar)}
+var trackSig="";
+function pollQuests(){var q=qCur(),sig=S.qi+":"+(q?qProg():0)+":"+questsReady();if(sig===trackSig)return;var was=trackSig.split(":")[2]==="true";trackSig=sig;
+  renderTrack();renderTabs();if(view==="quests")renderQuests();if(!was&&questsReady()){toast("Quest ready to claim.");sfx(784,.2,"triangle",.06,1175)}}
+
+/* ================= CAPSULES & VAULT ================= */
 function renderCaps(){var box=$("caps");box.textContent="";CAPS.forEach(function(c){
   var card=el("div","card"),art=el("div","capart",c.tag);art.style.setProperty("--c1",c.c1);art.style.setProperty("--c2",c.c2);
   card.appendChild(art);card.appendChild(el("h3",null,c.name));card.appendChild(el("p",null,c.blurb));
   var od=el("div","odds");c.odds.forEach(function(p,i){if(!p)return;var s=el("i",null,RAR[i]+" "+p+"%");s.style.color=RCOL[i];od.appendChild(s)});card.appendChild(od);
-  var b=el("button","btn");b.type="button";b.dataset.cap=c.id;b.addEventListener("click",function(){openCap(c)});card.appendChild(b);box.appendChild(card)});
-  capButtons()}
+  var b=btn("btn","",function(){openCap(c)});b.dataset.cap=c.id;card.appendChild(b);box.appendChild(card)});capButtons()}
 function capButtons(){CAPS.forEach(function(c){var b=document.querySelector('[data-cap="'+c.id+'"]');if(!b)return;var cost=capCost(c);
-  var txt=cost===0?"CRACK IT: FREE DAILY DOSE":"CRACK IT: "+fmt(cost)+" RADS";if(b.textContent!==txt)b.textContent=txt;b.disabled=S.rads<cost})}
-function openCap(c){var cost=capCost(c);if(S.rads<cost)return;
-  if(cost===0)S.free--;else S.rads-=cost;S.opened++;
+  var txt=cost===0?"CRACK IT: FREE ("+S.free+" LEFT)":"CRACK IT: "+fmt(cost)+" NKC";if(b.textContent!==txt)b.textContent=txt;b.disabled=S.nkc<cost})}
+function openCap(c){var cost=capCost(c);if(S.nkc<cost)return;
+  if(cost===0)S.free--;else S.nkc-=cost;S.opened++;
   var got=[],best=0,i;for(i=0;i<c.n;i++){var r=roll(c.odds);if(c.min&&i===c.n-1&&best<c.min&&r<c.min)r=c.min;best=Math.max(best,r);got.push(addSpec(r))}
   sfx(160,.5,"sawtooth",.06,900);if(best>=3)setTimeout(function(){sfx(880,.6,"triangle",.08,1760)},300);
   log("Capsule cracked: "+c.name+". "+got.map(function(s){return gen(s.s).name+" ("+RAR[s.r]+")"}).join(", ")+".");
-  showReveal(c.name+" cracked",got);after()}
-function showReveal(title,got){var sh=$("sheet");sh.textContent="";sh.className="sheet r"+Math.max.apply(null,got.map(function(s){return s.r}));
+  addXP(c.id==="lead"?3:c.id==="cobalt"?12:60);showReveal(c.name+" cracked",got);after()}
+function showReveal(title,got){var sh=sheet("r"+Math.max.apply(null,got.map(function(s){return s.r})));
   sh.appendChild(el("h3",null,title));var g=el("div","reveal");got.forEach(function(sp,i){var c=specCard(sp,"div");c.style.animationDelay=(i*.16)+"s";
-    c.appendChild(el("span","mono",CLS[gen(sp.s).c]+" class")).style.cssText="font-size:12px;color:var(--dim)";g.appendChild(c)});sh.appendChild(g);
-  var b=el("button","btn","SEAL IN THE VAULT");b.type="button";b.addEventListener("click",closeVeil);sh.appendChild(b);openVeil(b)}
-var lastFocus=null;
-function openVeil(f){lastFocus=document.activeElement;$("veil").classList.add("on");if(f)f.focus()}
-function closeVeil(){$("veil").classList.remove("on");if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
-
-/* ---------- vault ---------- */
+    var t=el("span","mono",CLS[gen(sp.s).c]+" class");t.style.cssText="font-size:12px;color:var(--dim)";c.appendChild(t);g.appendChild(c)});sh.appendChild(g);
+  var b=btn("btn","SEAL IN THE VAULT",closeVeil);sh.appendChild(b);openVeil(b)}
 var filt=-1,limit=48;
 function renderVault(){
   var F=$("filters");F.textContent="";var counts=[0,0,0,0,0,0];S.specs.forEach(function(s){counts[s.r]++});
-  function chip(label,v,col){var b=el("button","chip",label);b.type="button";b.setAttribute("aria-pressed",filt===v?"true":"false");if(col)b.style.setProperty("--rc",col);
-    b.addEventListener("click",function(){filt=v;limit=48;renderVault()});F.appendChild(b)}
+  function chip(label,v,col){var b=btn("chip",label,function(){filt=v;limit=48;renderVault()});b.setAttribute("aria-pressed",filt===v?"true":"false");if(col)b.style.setProperty("--rc",col);F.appendChild(b)}
   chip("All "+S.specs.length,-1);RAR.forEach(function(n,i){chip(n+" "+counts[i],i,RCOL[i])});
-  var list=S.specs.filter(function(s){return filt<0||s.r===filt}).sort(function(a,b){return b.r-a.r||b.t-a.t});
+  var list=S.specs.filter(function(s){return filt<0||s.r===filt}).sort(function(a,b){return b.r-a.r||sAtk(b)-sAtk(a)});
   var G=$("vaultGrid");G.textContent="";
-  if(!list.length){G.appendChild(el("div","empty",filt<0?"The vault is empty. Crack a capsule above.":"No "+RAR[filt]+" specimens yet. Keep cracking, or use the fusion bay."))}
+  if(!list.length)G.appendChild(el("div","empty",filt<0?"The vault is empty. Crack a capsule above.":"No "+RAR[filt]+" specimens yet. Keep cracking, or use the fusion bay."));
   list.slice(0,limit).forEach(function(sp){var c=specCard(sp);c.setAttribute("aria-label",gen(sp.s).name+", "+RAR[sp.r]);c.addEventListener("click",function(){detail(sp)});G.appendChild(c)});
   $("more").hidden=list.length<=limit;
-  var FU=$("fuse");FU.textContent="";for(var r=0;r<5;r++){(function(r){var free=S.specs.filter(function(s){return s.r===r&&!s.f}).length;
-    var b=el("button","r"+r,"3 "+RAR[r]+" → 1 "+RAR[r+1]+"  (have "+free+" unlocked)");b.type="button";b.disabled=free<3;b.addEventListener("click",function(){fuse(r)});FU.appendChild(b)})(r)}
+  var FU=$("fuse");FU.textContent="";for(var r=0;r<5;r++){(function(r){var free=fusable(r).length;
+    var b=btn("r"+r,"3 "+RAR[r]+" → 1 "+RAR[r+1]+"  (have "+free+" spare)",function(){fuse(r)});b.disabled=free<3;FU.appendChild(b)})(r)}
   var CX=$("codex");CX.textContent="";for(var rr=0;rr<6;rr++)for(var c=0;c<12;c++){var i=el("i","r"+rr+(S.codex[c+"-"+rr]?" on":""));i.title=RAR[rr]+" "+CLS[c]+(S.codex[c+"-"+rr]?"":" (undiscovered)");CX.appendChild(i)}
-  $("codexN").textContent=cxN(S)+" / 72";$("sSpec").textContent=S.specs.length;
+  $("codexN").textContent=cxN(S)+" / 72";
 }
-function fuse(r){var pick=S.specs.filter(function(s){return s.r===r&&!s.f}).sort(function(a,b){return a.t-b.t}).slice(0,3);if(pick.length<3)return;
-  S.specs=S.specs.filter(function(s){return pick.indexOf(s)<0});S.fused++;var sp=addSpec(r+1);sfx(220,.7,"sawtooth",.06,1320);
+function fusable(r){return S.specs.filter(function(s){return s.r===r&&!s.f&&!inParty(s)}).sort(function(a,b){return sAtk(a)-sAtk(b)})}
+function fuse(r){var pick=fusable(r).slice(0,3);if(pick.length<3)return;
+  S.specs=S.specs.filter(function(s){return pick.indexOf(s)<0});S.fused++;var sp=addSpec(r+1);sfx(220,.7,"sawtooth",.06,1320);addXP(8*(r+1));
   log("Fusion bay: 3 "+RAR[r]+" in, 1 "+RAR[r+1]+" out. Smells like toast.");showReveal("Fusion complete",[sp]);after()}
-function detail(sp){var o=gen(sp.s),sh=$("sheet");sh.textContent="";sh.className="sheet r"+sp.r;
+function removeSpec(sp){var i=S.specs.indexOf(sp);if(i>=0)S.specs.splice(i,1);var p=S.party.indexOf(sp.s);if(p>=0)S.party.splice(p,1)}
+function detail(sp){var o=gen(sp.s),sh=sheet("r"+sp.r);
   var d=el("div","detail"),cv=el("canvas");draw(cv,sp.s);d.appendChild(cv);var right=el("div");
   right.appendChild(el("h3",null,o.name));right.appendChild(el("span","pill",RAR[sp.r]));
-  var kv=el("dl","kv");[["Class",CLS[o.c]],["Isotope",o.iso],["Half-life",o.half],["Glow bonus","+"+(GLOW[sp.r]*100).toFixed(1)+"% rads"],["Serial",sp.s.toUpperCase()],["Contained",new Date(sp.t).toLocaleDateString()]]
+  var kv=el("dl","kv");[["Class",CLS[o.c]],["Element",ELS[o.el]+" "+EL[o.el]+" (beats "+EL[(o.el+1)%3]+")"],["Attack",fmt(sAtk(sp))],["Health",fmt(sHp(sp))],["Isotope",o.iso],["Half-life",o.half],["Glow bonus","+"+(GLOW[sp.r]*100).toFixed(1)+"% mining"],["Serial",sp.s.toUpperCase()]]
     .forEach(function(p){kv.appendChild(el("dt",null,p[0]));kv.appendChild(el("dd",null,p[1]))});right.appendChild(kv);
-  var acts=el("div","acts"),lk=el("button","btn alt",sp.f?"UNLOCK":"LOCK (PROTECT)");lk.type="button";
-  lk.addEventListener("click",function(){sp.f=sp.f?0:1;save();renderVault();detail(sp)});
-  var ml=el("button","btn danger","MELT FOR "+fmt(MELT[sp.r])+" RADS");ml.type="button";ml.disabled=!!sp.f;
-  ml.addEventListener("click",function(){var i=S.specs.indexOf(sp);if(i<0)return;S.specs.splice(i,1);gain(MELT[sp.r]);sfx(300,.4,"sawtooth",.05,60);log(o.name+" melted down for "+fmt(MELT[sp.r])+" rads. It understood.");closeVeil();after()});
-  var cl=el("button","btn","CLOSE");cl.type="button";cl.addEventListener("click",closeVeil);
-  acts.appendChild(cl);acts.appendChild(lk);acts.appendChild(ml);right.appendChild(acts);d.appendChild(right);sh.appendChild(d);openVeil(cl)}
+  var acts=el("div","acts"),inP=inParty(sp);
+  var cl=btn("btn","CLOSE",closeVeil);
+  var tm=btn("btn alt",inP?"REMOVE FROM TEAM":"ADD TO FIELD TEAM",function(){if(inParty(sp))S.party.splice(S.party.indexOf(sp.s),1);else{if(S.party.length>=3)S.party.shift();S.party.push(sp.s)}after();detail(sp)});
+  var lk=btn("btn alt",sp.f?"UNLOCK":"LOCK (PROTECT)",function(){sp.f=sp.f?0:1;after();detail(sp)});
+  var ml=btn("btn danger","MELT FOR "+fmt(MELT[sp.r])+" NKC",function(){if(S.specs.indexOf(sp)<0)return;removeSpec(sp);gain(MELT[sp.r]);sfx(300,.4,"sawtooth",.05,60);log(o.name+" melted down for "+fmt(MELT[sp.r])+" NKC. It understood.");closeVeil();after()});
+  ml.disabled=!!sp.f||inP;
+  acts.appendChild(cl);acts.appendChild(tm);acts.appendChild(lk);acts.appendChild(ml);right.appendChild(acts);d.appendChild(right);sh.appendChild(d);openVeil(cl)}
 
-/* ---------- modules ---------- */
-function renderMods(){var box=$("mods");box.textContent="";MODS.forEach(function(m){var b=el("button","mod");b.type="button";b.dataset.mod=m.id;
-  var a=el("span");a.appendChild(el("b",null,m.name));b.appendChild(a);b.appendChild(el("span","n",String(S.mods[m.id]||0)));
-  var s=el("small");s.dataset.k="info";b.appendChild(s);
-  b.addEventListener("click",function(){var c=modCost(m);if(S.rads<c)return;S.rads-=c;S.mods[m.id]=(S.mods[m.id]||0)+1;sfx(520,.12,"square",.04,780);
-    if(S.mods[m.id]===1)log("New module online: "+m.name+". "+m.d);renderMods();after()});
-  box.appendChild(b)});modButtons()}
-function modButtons(){MODS.forEach(function(m){var b=document.querySelector('[data-mod="'+m.id+'"]');if(!b)return;var c=modCost(m);b.disabled=S.rads<c;
-  var t=fmt(c)+" rads  ·  +"+fmt(m.r*glowC)+"/s  ·  "+m.d;var s=b.querySelector("small");if(s.textContent!==t)s.textContent=t})}
+/* ================= EXPEDITION ================= */
+function team(){return S.party.map(function(s){for(var i=0;i<S.specs.length;i++)if(S.specs[i].s===s)return S.specs[i];return null}).filter(Boolean)}
+function zoneOpen(z){return z===0||!!S.boss[z-1]}
+function renderExp(){
+  var T=$("team");T.textContent="";var tm=team(),pw=0;
+  for(var i=0;i<3;i++){if(tm[i]){(function(sp){var c=specCard(sp);c.addEventListener("click",function(){detail(sp)});T.appendChild(c)})(tm[i]);pw+=sAtk(tm[i])}
+    else T.appendChild(el("div","slot","Empty slot. Pick a specimen in the Vault, or auto-pick below."))}
+  $("teamPw").textContent=tm.length?"team attack "+fmt(pw):"";
+  var Z=$("zones");Z.textContent="";ZONES.forEach(function(zn,z){var open=zoneOpen(z),st=S.stage[z]||0,c=el("div","card zone"+(open?"":" locked"));c.style.setProperty("--zc",zn.c);
+    c.appendChild(el("h3",null,(z+1)+". "+zn.n));c.appendChild(el("p",null,open?zn.d:"Locked. Beat "+ZONES[z-1].boss+" first."));
+    var pips=el("div","pips");for(var k=0;k<=STAGES;k++)pips.appendChild(el("i",(k===STAGES?"boss ":"")+((k<st||(k===STAGES&&S.boss[z]))?"on":"")));c.appendChild(pips);
+    var foe=enemyStats(z,Math.min(st,STAGES));c.appendChild(el("p","mono","Next foe: ATK "+fmt(foe.atk)+" · HP "+fmt(foe.max))).style.fontSize="12.5px";
+    var acts=el("div","acts");
+    if(st<STAGES)acts.appendChild(btn("btn","FIGHT STAGE "+(st+1)+" / "+STAGES,function(){fight(z,st)}));
+    else acts.appendChild(btn("btn danger",S.boss[z]?"REMATCH "+zn.boss.toUpperCase():"BOSS: "+zn.boss.toUpperCase(),function(){fight(z,STAGES)}));
+    if(st>0)acts.appendChild(btn("btn alt","FARM STAGE "+Math.min(st,STAGES),function(){fight(z,Math.min(st,STAGES)-1)}));
+    [].forEach.call(acts.children,function(b){b.disabled=!open||!tm.length});c.appendChild(acts);Z.appendChild(c)})}
+function enemyStats(z,s){var boss=s>=STAGES,m=ZONES[z].pw*(1+.22*Math.min(s,STAGES));
+  return {max:Math.round(90*m*(boss?2.5:1)),atk:Math.round(9*m*(boss?1.2:1)),boss:boss}}
+function fight(z,s){var tm=team();if(!tm.length)return toast("Pick a field team first.");
+  var e=enemyStats(z,s),sd="foe-"+z+"-"+s+(e.boss?"":"-"+(Math.random()*4|0)),o=gen(sd);
+  B={z:z,s:s,boss:e.boss,e:{hp:e.max,max:e.max,atk:e.atk,el:o.el,seed:sd,name:e.boss?ZONES[z].boss:o.name},charge:0,turn:0,over:false,
+     team:tm.map(function(sp){var h=Math.round(sHp(sp));return {sp:sp,o:gen(sp.s),hp:h,max:h,atk:sAtk(sp)}})};
+  var sh=sheet(e.boss?"r5":"r"+Math.min(4,z));B.ui={};
+  sh.appendChild(el("h3",null,ZONES[z].n+(e.boss?": BOSS":": stage "+(s+1))));
+  var foe=el("div","foe"+(e.boss?" r5":"")),cv=el("canvas");draw(cv,sd);foe.appendChild(cv);var fr=el("div");
+  fr.appendChild(el("b",null,B.e.name));fr.appendChild(document.createTextNode("  "));fr.appendChild(el("span","pill",ELS[o.el]+" "+EL[o.el]));
+  var hb=el("div","bar ehp"),hs=el("span");hb.appendChild(hs);fr.appendChild(hb);B.ui.ehp=hs;B.ui.etx=el("span","mono");fr.appendChild(B.ui.etx);foe.appendChild(fr);sh.appendChild(foe);B.ui.foe=foe;
+  var bt=el("div","bteam");B.team.forEach(function(m){var c=specCard(m.sp,"div"),b=el("div","bar hp"),sp=el("span");b.style.width="100%";b.appendChild(sp);c.appendChild(b);m.card=c;m.bar=sp;bt.appendChild(c)});sh.appendChild(bt);
+  B.ui.log=el("div","blog","A wild "+B.e.name+" blocks the tunnel.");sh.appendChild(B.ui.log);
+  var acts=el("div","acts");B.ui.strike=btn("btn","STRIKE",function(){turn("strike")});B.ui.over=btn("btn danger","OVERLOAD",function(){turn("over")});
+  B.ui.brace=btn("btn alt","BRACE",function(){turn("brace")});B.ui.exit=btn("btn alt","RETREAT",function(){closeVeil();after()});
+  [B.ui.strike,B.ui.over,B.ui.brace,B.ui.exit].forEach(function(b){acts.appendChild(b)});sh.appendChild(acts);
+  var hint=el("p","mono","Overload hits 3x and needs 3 charges (1 per turn). Brace blocks 70% and heals the team 12%.");hint.style.cssText="font-size:12px;color:var(--dim);margin:10px 0 0";sh.appendChild(hint);
+  bUpdate();openVeil(B.ui.strike)}
+function bUpdate(){var e=B.e;B.ui.ehp.style.width=(100*e.hp/e.max)+"%";B.ui.etx.textContent=fmt(Math.max(0,e.hp))+" / "+fmt(e.max)+" HP";
+  B.team.forEach(function(m){m.bar.style.width=(100*Math.max(0,m.hp)/m.max)+"%";m.card.classList.toggle("ko",m.hp<=0)});
+  B.ui.over.textContent="OVERLOAD ("+Math.min(3,B.charge)+"/3)";B.ui.over.disabled=B.over||B.charge<3;B.ui.strike.disabled=B.ui.brace.disabled=B.over}
+function elMult(a,d){return (a+1)%3===d?1.5:(d+1)%3===a?.75:1}
+function turn(act){if(!B||B.over)return;if(act==="over"&&B.charge<3)return;
+  var e=B.e,alive=B.team.filter(function(m){return m.hp>0}),msg="",warn=false;B.turn++;
+  if(act==="brace"){alive.forEach(function(m){m.hp=Math.min(m.max,m.hp+m.max*.12)});msg="Team braces and patches up. ";B.charge++;sfx(330,.15,"triangle",.05)}
+  else{var mult=act==="over"?3:1,dmg=0;alive.forEach(function(m){dmg+=m.atk*mult*elMult(m.o.el,e.el)*(.85+Math.random()*.3)});dmg=Math.round(dmg);e.hp-=dmg;
+    msg=(act==="over"?"OVERLOAD! ":"")+"Team hits for "+fmt(dmg)+". ";if(act==="over")B.charge=0;else B.charge++;
+    sfx(act==="over"?120:240,act==="over"?.4:.1,"sawtooth",.06,act==="over"?900:120);
+    if(!RM){B.ui.foe.classList.remove("hit");void B.ui.foe.offsetWidth;B.ui.foe.classList.add("hit")}}
+  if(e.hp<=0){e.hp=0;B.over=true;bUpdate();return win()}
+  // enemy turn; bosses wind up a slam every third turn
+  var slam=B.boss&&B.turn%3===0,k=act==="brace"?.3:1;
+  if(slam){alive.forEach(function(m){m.hp-=Math.round(e.atk*1.4*k*(.9+Math.random()*.2))});msg+=e.name+" SLAMS the whole team"+(k<1?" (braced).":".")}
+  else{var t=alive[Math.random()*alive.length|0],d=Math.round(e.atk*k*(.85+Math.random()*.3));t.hp-=d;msg+=e.name+" hits "+t.o.name+" for "+fmt(d)+"."}
+  if(B.boss&&(B.turn+1)%3===0){msg+=" It is glowing ominously. Brace!";warn=true}
+  B.ui.log.textContent=msg;B.ui.log.className="blog"+(warn?" warn":"");
+  if(!B.team.some(function(m){return m.hp>0})){B.over=true;bUpdate();B.ui.log.textContent=msg+" Your team is out cold. They will be fine after a nap. Upgrade gear, level up or bring rarer specimens.";
+    B.ui.exit.textContent="LIMP HOME";B.ui.exit.focus();sfx(200,.6,"sawtooth",.06,50);return}
+  bUpdate()}
+function win(){var z=B.z,s=B.s,zn=ZONES[z],first=false,got=[];
+  var coin=Math.round(25*zn.coin*(1+.3*s)*(B.boss?5:1)*(1+.03*(S.gear.dos||0))),xp=Math.round(12*(z+1)*(1+.2*s)*(B.boss?4:1));
+  S.wins++;S.zw[z]=(S.zw[z]||0)+1;gain(coin);addXP(xp);
+  if(B.boss){if(!S.boss[z]){S.boss[z]=1;first=true}}else if((S.stage[z]||0)===s)S.stage[z]=s+1;
+  var dropCh=(B.boss?.5:.12)+(S.job==="scav"?.08:0);
+  if(first)got.push(addSpec(Math.min(5,z+1)));else if(Math.random()<dropCh)got.push(addSpec(Math.min(5,roll([60,28,9,2.5,.5].slice(0,5))+(z>=3?1:0))));
+  var msg="Victory. +"+fmt(coin)+" NKC, +"+xp+" XP."+(got.length?" Dropped: "+gen(got[0].s).name+" ("+RAR[got[0].r]+").":"")+(first?" "+zn.boss+" is beaten."+(z<4?" "+ZONES[z+1].n+" is open.":""):"");
+  B.ui.log.textContent=msg;B.ui.log.className="blog";log(zn.n+": beat "+B.e.name+". "+msg);sfx(523,.4,"triangle",.07,1046);
+  var again=B.boss?null:function(){var ns=(S.stage[z]||0);fight(z,Math.min(ns,STAGES))};
+  B.ui.exit.textContent="BACK TO THE LAB";
+  if(again){var nx=btn("btn",(S.stage[z]||0)>=STAGES?"ON TO THE BOSS":"NEXT STAGE",again);B.ui.exit.parentNode.insertBefore(nx,B.ui.exit);nx.focus()}else B.ui.exit.focus();
+  recalc();checkBadges();hud();saveDB()}
 
-/* ---------- badges ---------- */
+/* ================= SHOP ================= */
+function renderShop(){var box=$("mods");box.textContent="";MODS.forEach(function(m){var b=btn("mod","",function(){var c=modCost(m);if(S.nkc<c)return;S.nkc-=c;S.rigs[m.id]=(S.rigs[m.id]||0)+1;sfx(520,.12,"square",.04,780);
+    if(S.rigs[m.id]===1)log("New rig online: "+m.name+". "+m.d);renderShop();after()});b.dataset.mod=m.id;
+  var a=el("span");a.appendChild(el("b",null,m.name));b.appendChild(a);b.appendChild(el("span","n",String(S.rigs[m.id]||0)));b.appendChild(el("small"));box.appendChild(b)});
+  var G=$("gear");G.textContent="";GEAR.forEach(function(g){var b=btn("mod gear","",function(){var c=gearCost(g);if(S.nkc<c||(S.gear[g.id]||0)>=GMAX)return;S.nkc-=c;S.gear[g.id]=(S.gear[g.id]||0)+1;sfx(620,.15,"triangle",.05,930);
+    log(g.name+" upgraded to level "+S.gear[g.id]+".");renderShop();after()});b.dataset.gear=g.id;
+  var a=el("span");a.appendChild(el("b",null,g.name));b.appendChild(a);b.appendChild(el("span","n","L"+(S.gear[g.id]||0)));b.appendChild(el("small"));G.appendChild(b)});shopButtons()}
+function shopButtons(){MODS.forEach(function(m){var b=document.querySelector('[data-mod="'+m.id+'"]');if(!b)return;var c=modCost(m);b.disabled=S.nkc<c;
+  var t=fmt(c)+" NKC  ·  +"+fmt(m.r*(1+.05*(S.gear.chip||0))*mineMult())+"/s  ·  "+m.d,s=b.querySelector("small");if(s.textContent!==t)s.textContent=t});
+  GEAR.forEach(function(g){var b=document.querySelector('[data-gear="'+g.id+'"]');if(!b)return;var mx=(S.gear[g.id]||0)>=GMAX,c=gearCost(g);b.disabled=mx||S.nkc<c;
+  var t=(mx?"MAX LEVEL":fmt(c)+" NKC")+"  ·  "+g.d+" per level",s=b.querySelector("small");if(s.textContent!==t)s.textContent=t})}
+
+/* ================= PROFILE & BADGES ================= */
 function renderBadges(){var box=$("badges");box.textContent="";var n=0;BADGES.forEach(function(b){var on=!!S.badges[b[0]];if(on)n++;var d=el("div","badge"+(on?" on":""));
   d.appendChild(el("b",null,on||b[2]!=="A secret"?b[1]:"???"));d.appendChild(el("span",null,b[2]));box.appendChild(d)});$("badgeN").textContent=n+" / "+BADGES.length}
-function checkBadges(){var ch=false;BADGES.forEach(function(b){if(!S.badges[b[0]]&&b[3](S)){S.badges[b[0]]=Date.now();ch=true;toast("Badge earned: "+b[1]);log("Badge earned: "+b[1]+".");sfx(660,.25,"triangle",.07,1320)}});if(ch)renderBadges()}
-function after(){recalc();renderVault();capButtons();modButtons();checkBadges();hud();save()}
+function checkBadges(){var ch=false;BADGES.forEach(function(b){if(!S.badges[b[0]]&&b[3](S)){S.badges[b[0]]=Date.now();ch=true;toast("Badge earned: "+b[1]);log("Badge earned: "+b[1]+".");sfx(660,.25,"triangle",.07,1320)}});if(ch&&view==="profile")renderBadges()}
+function jobName(){for(var i=0;i<JOBS.length;i++)if(JOBS[i].id===S.job)return JOBS[i].name;return ""}
+function renderProfile(){$("pName").textContent=S.name;$("pSub").textContent="Level "+LV.l+" "+jobName()+". Glowing since "+new Date(S.first).toLocaleDateString()+". Daily streak: "+S.streak+(S.streak===1?" day.":" days.");
+  var kv=$("pStats");kv.textContent="";[["Nuke Coin mined",fmt(S.life)],["Core taps",fmt(S.taps)],["Fights won",fmt(S.wins)],["Bosses beaten",bossN(S)+" / 5"],["Story",Math.min(S.qi,STORY.length)+" / "+STORY.length+" quests"],["Capsules cracked",fmt(S.opened)],["Specimens held",S.specs.length],["Index squares",cxN(S)+" / 72"],["Blocks mined",fmt(S.blocks)]]
+    .forEach(function(p){kv.appendChild(el("dt",null,p[0]));kv.appendChild(el("dd",null,String(p[1])))});
+  renderBadges();$("snd").setAttribute("aria-pressed",S.sound?"true":"false");$("snd").textContent=S.sound?"Sound on":"Sound off";$("exp").value=""}
+function after(){recalc();if(view==="vault")renderVault();if(view==="expedition")renderExp();capButtons();shopButtons();checkBadges();pollQuests();if(view==="quests")renderQuests();hud();saveDB()}
 
-/* ---------- HUD ---------- */
-var lastRank="";
-function hud(){$("hRads").textContent=fmt(S.rads);$("hRate").textContent=fmt(rate());var rk=rank();
-  if(rk!==lastRank){if(lastRank){toast("Rank up: "+rk);log("Promotion logged. You are now "+rk+".")}lastRank=rk;$("hRank").textContent=rk}
-  $("sTap").textContent=fmt(tapVal());$("sGlow").textContent="x"+glowC.toFixed(2);
+/* ================= HUD ================= */
+function hud(){$("hCoin").textContent=fmt(S.nkc);$("hRate").textContent=fmt(rate());$("hLvl").textContent="Level "+LV.l+" "+jobName();$("hName").textContent=S.name;$("hXp").style.width=(100*LV.cur/LV.need)+"%";
+  $("sTap").textContent=fmt(tapVal());$("sGlow").textContent="x"+glowC.toFixed(2);$("sBlock").textContent="#"+S.blocks;
   var sg=surging();$("heatBar").style.width=(sg?100:heat)+"%";$("heatPct").textContent=sg?Math.ceil((surgeEnd-Date.now())/1000)+"s":Math.floor(heat)+"%";
-  $("heatLbl").textContent=sg?"CRITICALITY SURGE: RADS x7":"CORE HEAT: FILL IT TO GO CRITICAL";document.body.classList.toggle("surge",sg&&!RM)}
+  $("heatLbl").textContent=sg?"CRITICALITY SURGE: MINING x7":"CORE HEAT: FILL IT TO GO CRITICAL";document.body.classList.toggle("surge",sg&&!RM)}
+function hypeTick(){hype+=(Math.random()-.5)*.09+(1-hype)*.03+(surging()?.03:0);hype=Math.max(.7,Math.min(1.6,hype));hypeHist.push(hype);if(hypeHist.length>70)hypeHist.shift();drawHype()}
+function drawHype(){var c=$("hype"),r=c.getBoundingClientRect();if(!r.width)return;var d=Math.min(2,devicePixelRatio||1);c.width=r.width*d;c.height=r.height*d;var x=c.getContext("2d");x.scale(d,d);
+  var w=r.width,h=r.height,n=hypeHist.length,Y=function(v){return h-4-(v-.7)/.9*(h-8)};
+  x.strokeStyle="#33276099";x.lineWidth=1;x.setLineDash([3,5]);x.beginPath();x.moveTo(0,Y(1));x.lineTo(w,Y(1));x.stroke();x.setLineDash([]);
+  if(n<2)return;var up=hype>=1;x.beginPath();for(var i=0;i<n;i++){var px=w*i/69,py=Y(hypeHist[i]);if(i)x.lineTo(px,py);else x.moveTo(px,py)}
+  x.strokeStyle=up?"#c8ff1a":"#ff2bd6";x.lineWidth=2;x.stroke();x.lineTo(w*(n-1)/69,h);x.lineTo(0,h);x.closePath();x.fillStyle=up?"#c8ff1a22":"#ff2bd622";x.fill();
+  x.fillStyle=up?"#c8ff1a":"#ff2bd6";x.beginPath();x.arc(w*(n-1)/69,Y(hype),3.5,0,6.283);x.fill();
+  $("hypeV").textContent="x"+hype.toFixed(2)+(up?" ▲":" ▼");$("hypeMsg").textContent=hype>1.35?"TO THE MOON.":hype>1.1?"Pumping. Mine now.":hype<.85?"It is a dip. Hold.":"Vibes: stable."}
 
-/* ---------- core canvas ---------- */
+/* ================= CORE CANVAS ================= */
 var cv=$("cv"),cx=cv.getContext("2d"),parts=[],punch=0,rot=0,lastT=0,size=0;
-function fit(){var r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);size=Math.max(200,r.width);cv.width=cv.height=Math.round(size*d);cx.setTransform(d,0,0,d,0,0)}
-function frame(t){var dt=Math.min(.05,(t-lastT)/1000||0);lastT=t;var sg=surging(),h=sg?100:heat;
+function fit(){var r=cv.getBoundingClientRect();if(!r.width)return;var d=Math.min(2,window.devicePixelRatio||1);size=Math.max(200,r.width);cv.width=cv.height=Math.round(size*d);cx.setTransform(d,0,0,d,0,0);drawHype()}
+function frame(t){requestAnimationFrame(frame);if(!S||view!=="core"||!size)return;
+  var dt=Math.min(.05,(t-lastT)/1000||0);lastT=t;var sg=surging(),h=sg?100:heat;
   var hue=sg?(320+Math.sin(t/90)*25):(75-h*.3),col="hsl("+hue+" 100% 56%)";
   rot+=dt*(RM?.05:(.25+h*.03+(sg?3:0)));punch*=Math.pow(.002,dt);
-  var c=size/2,R=size*.2*(1+punch*.12)*(1+(RM?0:Math.sin(t/420)*.02));
-  cx.clearRect(0,0,size,size);
-  // containment rings
-  cx.lineWidth=1.5;for(var i=0;i<3;i++){cx.save();cx.translate(c,c);cx.rotate(rot*(i%2?-.2:.15)+i);cx.setLineDash([4+i*6,10+i*5]);cx.strokeStyle=i===1?"#27e5ff66":"#ff2bd655";
-    cx.beginPath();cx.arc(0,0,size*(.34+i*.065),0,6.283);cx.stroke();cx.restore()}
+  var c=size/2,R=size*.2*(1+punch*.12)*(1+(RM?0:Math.sin(t/420)*.02)),i;
+  cx.clearRect(0,0,size,size);cx.lineWidth=1.5;
+  for(i=0;i<3;i++){cx.save();cx.translate(c,c);cx.rotate(rot*(i%2?-.2:.15)+i);cx.setLineDash([4+i*6,10+i*5]);cx.strokeStyle=i===1?"#27e5ff66":"#ff2bd655";cx.beginPath();cx.arc(0,0,size*(.34+i*.065),0,6.283);cx.stroke();cx.restore()}
   cx.setLineDash([]);
-  // glow
-  var g=cx.createRadialGradient(c,c,R*.2,c,c,size*.48);g.addColorStop(0,"hsl("+hue+" 100% 60% / .55)");g.addColorStop(.45,"hsl("+hue+" 100% 50% / .14)");g.addColorStop(1,"#0000");
-  cx.fillStyle=g;cx.fillRect(0,0,size,size);
-  // orbits
-  var types=1;MODS.forEach(function(m){if(S.mods[m.id])types++});
+  var g=cx.createRadialGradient(c,c,R*.2,c,c,size*.48);g.addColorStop(0,"hsl("+hue+" 100% 60% / .55)");g.addColorStop(.45,"hsl("+hue+" 100% 50% / .14)");g.addColorStop(1,"#0000");cx.fillStyle=g;cx.fillRect(0,0,size,size);
+  var types=1;MODS.forEach(function(m){if(S.rigs[m.id])types++});
   for(i=0;i<3;i++){cx.save();cx.translate(c,c);cx.rotate(i*1.047+rot*.07);cx.strokeStyle="#ece7ff2e";cx.lineWidth=1;cx.beginPath();cx.ellipse(0,0,size*.44,size*.15,0,0,6.283);cx.stroke();
-    for(var e=i;e<types;e+=3){var a=rot*(1.3+i*.3)+e*2.1;cx.fillStyle=i===0?"#27e5ff":i===1?"#ff2bd6":"#ffd400";cx.beginPath();cx.arc(Math.cos(a)*size*.44,Math.sin(a)*size*.15,size*.012,0,6.283);cx.fill()}
-    cx.restore()}
-  // core disc + trefoil
-  cx.save();cx.translate(c,c);
-  cx.fillStyle="#0a0613";cx.strokeStyle=col;cx.lineWidth=size*.012;cx.shadowColor=col;cx.shadowBlur=size*.08;cx.beginPath();cx.arc(0,0,R*1.28,0,6.283);cx.fill();cx.stroke();
+    for(var e=i;e<types;e+=3){var a=rot*(1.3+i*.3)+e*2.1;cx.fillStyle=i===0?"#27e5ff":i===1?"#ff2bd6":"#ffd400";cx.beginPath();cx.arc(Math.cos(a)*size*.44,Math.sin(a)*size*.15,size*.012,0,6.283);cx.fill()}cx.restore()}
+  cx.save();cx.translate(c,c);cx.fillStyle="#0a0613";cx.strokeStyle=col;cx.lineWidth=size*.012;cx.shadowColor=col;cx.shadowBlur=size*.08;cx.beginPath();cx.arc(0,0,R*1.28,0,6.283);cx.fill();cx.stroke();
   cx.rotate(rot);cx.fillStyle=col;cx.shadowBlur=size*.05;
   for(i=0;i<3;i++){var a0=i*2.0944;cx.beginPath();cx.arc(0,0,R*1.05,a0-.5236,a0+.5236);cx.arc(0,0,R*.3,a0+.5236,a0-.5236,true);cx.closePath();cx.fill()}
   cx.beginPath();cx.arc(0,0,R*.18,0,6.283);cx.fill();cx.restore();
-  // particles
-  for(i=parts.length-1;i>=0;i--){var p=parts[i];p.l-=dt;if(p.l<=0){parts.splice(i,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=60*dt;
-    cx.globalAlpha=Math.min(1,p.l*2);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.s,p.s)}
-  cx.globalAlpha=1;requestAnimationFrame(frame)}
+  for(i=parts.length-1;i>=0;i--){var p=parts[i];p.l-=dt;if(p.l<=0){parts.splice(i,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=60*dt;cx.globalAlpha=Math.min(1,p.l*2);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.s,p.s)}
+  cx.globalAlpha=1}
 function burst(x,y,n,col){if(RM)return;for(var i=0;i<n&&parts.length<260;i++){var a=Math.random()*6.283,v=60+Math.random()*220;parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,l:.5+Math.random()*.6,s:2+Math.random()*4,c:col})}}
-function tap(ev){var r=cv.getBoundingClientRect(),x=(ev&&ev.clientX?ev.clientX-r.left:size/2),y=(ev&&ev.clientY?ev.clientY-r.top:size/2);
-  var crit=Math.random()<.05,v=tapVal()*(crit?10:1);gain(v);S.taps++;punch=1;
-  if(!surging()){heat=Math.min(100,heat+2.4);if(heat>=100){heat=0;surgeEnd=Date.now()+12000;S.surges++;toast("CRITICALITY SURGE. All rads x7 for 12 seconds.");log("Core went critical. Nobody panic. Everybody tap.");sfx(110,1.2,"sawtooth",.08,1760);burst(size/2,size/2,120,"#ff2bd6")}}
+function tap(ev){if(!S)return;var r=cv.getBoundingClientRect(),x=(ev&&ev.clientX?ev.clientX-r.left:size/2),y=(ev&&ev.clientY?ev.clientY-r.top:size/2);
+  var crit=Math.random()<critCh(),v=tapVal()*(crit?10:1);gain(v);S.taps++;punch=1;
+  if(!surging()){heat=Math.min(100,heat+2.4);if(heat>=100){heat=0;surgeEnd=Date.now()+12000;S.surges++;toast("CRITICALITY SURGE. All mining x7 for 12 seconds.");log("Core went critical. Nobody panic. Everybody tap.");sfx(110,1.2,"sawtooth",.08,1760);burst(size/2,size/2,120,"#ff2bd6")}}
   burst(x,y,crit?26:7,crit?"#ff2bd6":"#c8ff1a");sfx(crit?1400:700+Math.random()*500,.05,"square",.035);
-  if(!RM){var p=el("span","pop"+(crit?" crit":""),(crit?"CRIT +":"+")+fmt(v));p.style.left=x+"px";p.style.top=y+"px";p.style.transform="translate(-50%,-50%)";$("corebox").appendChild(p);setTimeout(function(){p.remove()},900)}
-  if(S.taps===1||S.taps%25===0)checkBadges()}
+  if(!RM&&view==="core"){var p=el("span","pop"+(crit?" crit":""),(crit?"CRIT +":"+")+fmt(v));p.style.left=x+"px";p.style.top=y+"px";p.style.transform="translate(-50%,-50%)";$("corebox").appendChild(p);setTimeout(function(){p.remove()},900)}
+  if(S.taps%10===0)addXP(1)}
 
-/* ---------- secrets ---------- */
-function secret(k,r,msg){if(S.sec[k])return toast("The lab already paid out for that one.");S.sec[k]=1;var sp=addSpec(r);toast(msg);log("SECRET FOUND. "+msg);showReveal("Secret specimen",[sp]);after()}
+/* ================= SECRETS ================= */
+function secret(k,r,msg){if(!S)return;if(S.sec[k])return toast("The lab already paid out for that one.");S.sec[k]=1;var sp=addSpec(r);toast(msg);log("SECRET FOUND. "+msg);showReveal("Secret specimen",[sp]);after()}
 var markN=0,markT=0,typed="",KON=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"],kon=0;
 $("mark").addEventListener("click",function(){var n=Date.now();markN=n-markT<900?markN+1:1;markT=n;sfx(300+markN*90,.06,"square",.04);if(markN>=7){markN=0;secret("mark",2,"You bothered the logo 7 times. It coughed up a specimen.")}});
 document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"&&$("veil").classList.contains("on"))return closeVeil();
+  if(e.key==="Escape"&&veilOn()){var keep=B&&!B.over;closeVeil();if(S)after();return}
+  if(!S||/INPUT|TEXTAREA/.test((e.target.tagName||"")))return;
   var k=e.key.length===1?e.key.toLowerCase():e.key;
   kon=(k===KON[kon])?kon+1:(k===KON[0]?1:0);if(kon===KON.length){kon=0;secret("konami",4,"Old cheat code accepted. A Meltdown crawls out of the vents.")}
   if(k.length===1){typed=(typed+k).slice(-5);if(typed==="zotix"){typed="";secret("word",3,"You said the word. The core heard you.")}}});
+document.addEventListener("zpad",function(e){if(!S)return;var b=e.detail.button;
+  if(B&&!B.over&&veilOn()){if(b==="x")turn("strike");else if(b==="y")turn("over");else if(b==="rt")turn("brace");return}
+  if(b==="lb"||b==="rb"){e.preventDefault();if(!veilOn())tabStep(b==="lb"?-1:1)}
+  else if(b==="x"||b==="rt"){if(!veilOn())tap(null)}
+  else if(b==="y"){if(!veilOn()){go("quests");var c=document.querySelector("#v-quests .btn:not([disabled])");if(c)c.focus()}}
+  else if(b==="start"){e.preventDefault();if(!veilOn()){go("core");$("core").focus()}}});
 
-/* ---------- boot ---------- */
-function start(hot){
-  S=load()||(hot&&hot.v===1?hot:null);var isNew=!S;
-  if(isNew){S=fresh();addSpec(0);addSpec(0);addSpec(1)}
-  recalc();
-  // offline harvest
-  var away=Math.min(8*3600,(Date.now()-S.last)/1000);if(!isNew&&away>60&&baseC>0){var g=baseC*glowC*away*.5;gain(g);setTimeout(function(){toast("While you were away the core leaked "+fmt(g)+" rads into your account.")},600)}
-  // daily dose
-  var td=today();if(S.lastDay!==td){var y=new Date();y.setDate(y.getDate()-1);S.streak=S.lastDay===today(y)?S.streak+1:1;S.lastDay=td;S.free=1;
-    setTimeout(function(){toast("Daily dose ready: one free Cobalt capsule. Streak day "+S.streak+".")},1400)}
-  $("since").textContent=new Date(S.first).toLocaleDateString();$("streak").textContent=S.streak+(S.streak===1?" day":" days");
-  $("doctrine").textContent=DOCT[Math.floor(Date.now()/864e5)%DOCT.length];
-  $("snd").setAttribute("aria-pressed",S.sound?"true":"false");$("snd").textContent=S.sound?"Sound on":"Sound off";
-  log("Reactor core 01 online. Welcome back, "+rank()+".");log(CHAT[Math.random()*CHAT.length|0]);
-  renderCaps();renderMods();renderVault();renderBadges();lastRank="";hud();checkBadges();
-  fit();requestAnimationFrame(frame);
-  setInterval(function(){gain(rate()*.1);if(!surging())heat=Math.max(0,heat-.45);hud()},100);
-  setInterval(function(){capButtons();modButtons()},300);
-  setInterval(save,5000);
-  setInterval(function(){log(CHAT[Math.random()*CHAT.length|0])},9000);
-  setInterval(checkBadges,4000);
-  if(isNew)save();
-}
+/* ================= GATE ================= */
+var pickJob="miner",pickProf=null;
+function renderGate(){
+  var names=Object.keys(DB.p);$("gProfiles").hidden=!names.length;var L=$("profList");L.textContent="";
+  names.forEach(function(k){var p=DB.p[k],b=btn("prof","",function(){pickProf=k;$("loginForm").hidden=false;$("lpinLbl").textContent="PIN for "+p.name;$("lpin").value="";$("lerr").textContent="";$("lpin").focus()});
+    b.appendChild(el("b",null,p.name));b.appendChild(el("span","mono",fmt(p.nkc||0)+" NKC · quest "+Math.min((p.qi||0)+1,STORY.length)+"/"+STORY.length));L.appendChild(b)});
+  var C=$("clsPick");C.textContent="";JOBS.forEach(function(j){var b=btn("cls","",function(){pickJob=j.id;renderGate()});b.setAttribute("aria-pressed",pickJob===j.id?"true":"false");b.appendChild(el("b",null,j.name));b.appendChild(el("span",null,j.d));C.appendChild(b)})}
+$("loginForm").addEventListener("submit",function(e){e.preventDefault();var p=DB.p[pickProf];if(!p)return;
+  if(pinHash(p.name,$("lpin").value)!==p.pin){$("lerr").textContent="Wrong PIN. The core does not recognize you.";return}enter(p)});
+$("newForm").addEventListener("submit",function(e){e.preventDefault();var name=$("nname").value.trim(),pin=$("npin").value;
+  if(!/^[A-Za-z0-9_ -]{3,14}$/.test(name)){$("nerr").textContent="Callsign needs 3 to 14 letters or numbers.";return}
+  if(!/^\d{4}$/.test(pin)){$("nerr").textContent="PIN needs exactly 4 digits.";return}
+  if(DB.p[name.toLowerCase()]){$("nerr").textContent="That callsign is already on this device. Log in above.";return}
+  var p=fresh(name,pinHash(name,pin),pickJob);S=p;recalc();addSpec(0);addSpec(0);addSpec(1);
+  try{var old=JSON.parse(localStorage.getItem(LEGACY));if(old&&old.v===1){p.nkc+=old.rads||0;p.taps=old.taps||0;p.rigs=old.mods||{};p.specs=old.specs||p.specs;p.codex=old.codex||p.codex;p.opened=old.opened||0;localStorage.removeItem(LEGACY)}}catch(x){}
+  S=null;$("nname").value=$("npin").value="";$("nerr").textContent="";enter(p)});
+$("impForm").addEventListener("submit",function(e){e.preventDefault();try{var p=JSON.parse(decodeURIComponent(escape(atob($("imp").value.trim()))));
+  if(!p||p.v!==2||!p.name||!p.pin||!Array.isArray(p.specs))throw 0;DB.p[p.name.toLowerCase()]=patch(p);saveDB();$("imp").value="";$("ierr").textContent="Imported "+p.name+". Log in above with the same PIN.";renderGate()}
+  catch(x){$("ierr").textContent="That save code did not read correctly. Copy the whole thing and try again."}});
+function logout(){saveDB();S=null;DB.cur=null;try{localStorage.setItem(STORE,JSON.stringify(DB))}catch(e){}document.body.classList.remove("surge");$("app").hidden=true;$("gate").hidden=false;$("loginForm").hidden=true;renderGate();window.scrollTo(0,0)}
+
+/* ================= SESSION ================= */
+var loops=false;
+function enter(p){S=patch(p);DB.cur=S.name.toLowerCase();heat=0;surgeEnd=0;hype=1;hypeHist=[1];trackSig="";$("term").textContent="";
+  S.party=S.party.filter(function(s){return S.specs.some(function(x){return x.s===s})});recalc();
+  var away=Math.min(8*3600,(Date.now()-S.last)/1000);if(away>60&&baseC>0){var g=rate()*away*.5;gain(g);setTimeout(function(){toast("While you were away your rigs mined "+fmt(g)+" NKC.")},600)}
+  var td=today();if(S.lastDay!==td){var y=new Date();y.setDate(y.getDate()-1);S.streak=S.lastDay===today(y)?S.streak+1:1;S.lastDay=td;var bonus=Math.round(50*S.streak*LV.l);gain(bonus);
+    setTimeout(function(){toast("Login bonus, streak day "+S.streak+": +"+fmt(bonus)+" NKC.")},1400)}
+  ensureDaily();if(S.qi===0&&!S.qb&&STORY[0].rel)S.qb=count(STORY[0].k);
+  $("gate").hidden=true;$("app").hidden=false;
+  log("Operative "+S.name+" logged in. Reactor core 01 online.");log(CHAT[Math.random()*CHAT.length|0]);
+  renderCaps();renderShop();renderVault();renderQuests();
+  var h=(location.hash||"").slice(1);go(VIEWS.some(function(v){return v[0]===h})?h:"core",true);hud();checkBadges();saveDB();
+  requestAnimationFrame(function(){fit();hypeTick()});
+  if(loops)return;loops=true;requestAnimationFrame(frame);
+  setInterval(function(){if(!S)return;gain(rate()*.1);if(!surging())heat=Math.max(0,heat-.45);hud()},100);
+  setInterval(function(){if(!S)return;capButtons();shopButtons();pollQuests()},400);
+  setInterval(function(){if(S)hypeTick()},4000);
+  setInterval(function(){if(!S)return;S.blocks++;var r=rate()*10;if(S.blocks%3===0)log("Block #"+S.blocks+" mined. Hash "+xmur("b"+S.blocks+S.name).toString(16)+". Rigs paid "+fmt(r)+" NKC.");else if(S.blocks%7===0)log(CHAT[Math.random()*CHAT.length|0]);
+    ensureDaily();saveDB()},10000);
+  setInterval(function(){if(S)checkBadges()},4000)}
+
+/* ================= WIRING ================= */
 $("core").addEventListener("pointerdown",function(e){e.preventDefault();tap(e)});
 $("core").addEventListener("click",function(e){if(e.detail===0)tap(null)}); // keyboard and gamepad presses
-document.addEventListener("zpad",function(e){var b=e.detail.button;
-  if(b==="x"||b==="rt"){if(!$("veil").classList.contains("on"))tap(null)}
-  else if(b==="y"){if($("veil").classList.contains("on"))return;for(var i=CAPS.length-1;i>=0;i--)if(S.rads>=capCost(CAPS[i])){openCap(CAPS[i]);return}toast("Not enough rads for any capsule yet.")}
-  else if(b==="start"){e.preventDefault();$("core").focus();$("reactor").scrollIntoView({block:"start"})}});
 $("more").addEventListener("click",function(){limit+=48;renderVault()});
-$("snd").addEventListener("click",function(){S.sound=!S.sound;this.setAttribute("aria-pressed",S.sound?"true":"false");this.textContent=S.sound?"Sound on":"Sound off";save();sfx(600,.1)});
-$("veil").addEventListener("click",function(e){if(e.target===this)closeVeil()});
-$("wipe").addEventListener("click",function(){var sh=$("sheet");sh.textContent="";sh.className="sheet r5";sh.appendChild(el("h3",null,"Wipe your save?"));
-  sh.appendChild(el("p",null,"This deletes your rads, modules, specimens, badges and streak from this browser. It cannot be undone."));
-  var a=el("div","acts"),no=el("button","btn","KEEP GLOWING"),yes=el("button","btn danger","WIPE EVERYTHING");no.type=yes.type="button";
-  no.addEventListener("click",closeVeil);yes.addEventListener("click",function(){try{localStorage.removeItem(KEY)}catch(e){}S=fresh();addSpec(0);addSpec(0);addSpec(1);heat=0;surgeEnd=0;closeVeil();renderMods();renderBadges();after();toast("Save wiped. Fresh core, fresh you.")});
+$("autoTeam").addEventListener("click",function(){S.party=S.specs.slice().sort(function(a,b){return sAtk(b)-sAtk(a)}).slice(0,3).map(function(s){return s.s});toast("Field team set: your three strongest.");after()});
+$("snd").addEventListener("click",function(){S.sound=!S.sound;this.setAttribute("aria-pressed",S.sound?"true":"false");this.textContent=S.sound?"Sound on":"Sound off";saveDB();sfx(600,.1)});
+$("logout").addEventListener("click",logout);
+$("expMake").addEventListener("click",function(){saveDB();$("exp").value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$("exp").select()});
+$("expCopy").addEventListener("click",function(){if(!$("exp").value)$("expMake").click();var v=$("exp").value;
+  (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(v):Promise.reject()).then(function(){toast("Save code copied.")},function(){$("exp").select();toast("Select the code and copy it by hand.")})});
+$("veil").addEventListener("click",function(e){if(e.target===this){closeVeil();if(S)after()}});
+$("wipe").addEventListener("click",function(){var sh=sheet("r5");sh.appendChild(el("h3",null,"Delete operative "+S.name+"?"));
+  sh.appendChild(el("p",null,"This deletes this operative's coin, rigs, specimens, quests and badges from this browser. It cannot be undone."));
+  var a=el("div","acts"),no=btn("btn","KEEP GLOWING",closeVeil),yes=btn("btn danger","DELETE FOREVER",function(){var k=S.name.toLowerCase();S=null;delete DB.p[k];DB.cur=null;closeVeil();logout();toast("Operative deleted.")});
   a.appendChild(no);a.appendChild(yes);sh.appendChild(a);openVeil(no)});
 window.addEventListener("resize",fit);
-document.addEventListener("visibilitychange",function(){if(document.hidden)save()});
-var hotApi=window.claude&&window.claude.hot;
-if(hotApi&&hotApi.snapshot)hotApi.snapshot(function(){return S});
-if(hotApi&&hotApi.ready)hotApi.ready(start);else start((hotApi&&hotApi.data)||{});
+window.addEventListener("hashchange",function(){if(!S)return;var h=location.hash.slice(1);if(h!==view&&VIEWS.some(function(v){return v[0]===h}))go(h,true)});
+document.addEventListener("visibilitychange",function(){if(document.hidden&&S)saveDB()});
+window.addEventListener("pagehide",function(){if(S)saveDB()});
+
+loadDB();renderGate();
+// Stay logged in on this device until you log out.
+if(DB.cur&&DB.p[DB.cur])enter(DB.p[DB.cur]);
 })();
 </script>
 <script src="/gamepad.js"></script>

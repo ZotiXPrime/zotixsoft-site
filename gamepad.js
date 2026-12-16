@@ -1,7 +1,7 @@
 /* ZotixSoft site-wide gamepad controls.
    D-pad / left stick: move between links and buttons.  A: select.  B: close or go back.
    Right stick: scroll.  LB / RB: previous / next section.  Start: home.
-   Pages can listen for the "zpad" event (detail.button: "x", "y", "lt", "rt", "select") for extras. */
+   Pages can listen for the "zpad" event (detail.button: "x", "y", "lt", "rt", "select", and cancelable "b", "lb", "rb", "start") for extras. */
 (function () {
   "use strict";
   if (window.ZPad || !navigator.getGamepads) return;
@@ -85,8 +85,8 @@
         else if (history.length > 1) history.back();
         break;
       }
-      case "lb": section(-1); break;
-      case "rb": section(1); break;
+      case "lb": if (fire("lb")) section(-1); break;
+      case "rb": if (fire("rb")) section(1); break;
       case "start": if (fire("start")) location.href = "/"; break;
       default: fire(name);
     }
