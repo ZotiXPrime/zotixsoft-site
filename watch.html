@@ -94,4 +94,5 @@ tabs.addEventListener('click',function(e){var t=e.target.closest('button');if(!t
 document.addEventListener('click',function(e){var a=e.target.closest('[data-play]');if(a){e.preventDefault();ZT.play(a.dataset.play)}});
 var id=location.hash.slice(1);if(id&&ZT.has(id))ZT.play(id,true);})();
 </script>
+<script src="/gamepad.js"></script>
 </body></html>

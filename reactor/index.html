@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reactor Core — free idle collector game | ZotixSoft</title>
+<meta name="description" content="Tap the reactor, harvest rads, crack containment capsules and collect pixel specimens grown from 64-bit seeds. A free idle collector from ZotixSoft that plays in your browser, with touch, keyboard and gamepad controls.">
+<link rel="canonical" href="https://zotixsoft.com/reactor/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ZotixSoft"><meta property="og:url" content="https://zotixsoft.com/reactor/">
+<meta property="og:title" content="ZotixSoft Reactor Core"><meta property="og:description" content="Is it an app, a game, or a way of life? Yes. Tap the core and collect specimens nobody has seen before.">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=Chakra+Petch:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: sticky readout bar, then a two-column reactor hero (core left, thesis right),
+   then stacked lab bays: capsules, vault, modules, creed. One world, dark only. */
+:root{
+  color-scheme:dark;
+  --void:#0a0613; --slab:#140e27; --slab2:#1c1436; --line:#33276099; --edge:#3b2d70;
+  --ink:#ece7ff; --dim:#a093cf;
+  --rad:#c8ff1a; --hot:#ff2bd6; --cool:#27e5ff; --haz:#ffd400;
+  --display:"Unbounded","Arial Black",Impact,sans-serif;
+  --body:"Chakra Petch","Trebuchet MS",Verdana,sans-serif;
+  --mono:"Share Tech Mono",ui-monospace,Menlo,Consolas,monospace;
+  --rc:#a093cf;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--void);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
+  background-image:
+    radial-gradient(900px 500px at 15% -5%,#3a0f5a55,transparent 70%),
+    radial-gradient(700px 500px at 100% 20%,#0d4a5a44,transparent 70%),
+    linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);
+  background-size:auto,auto,34px 34px,34px 34px;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+  background:repeating-linear-gradient(0deg,#0000 0 2px,#0003 2px 3px);mix-blend-mode:multiply}
+body.surge{animation:surgebg 1.2s linear infinite}
+@keyframes surgebg{50%{background-color:#1a0522}}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
+a{color:var(--cool)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* HUD */
+.hud{position:sticky;top:0;z-index:40;background:#0a0613e8;backdrop-filter:blur(8px);border-bottom:1px solid var(--edge)}
+.hud .wrap{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.mark{font-family:var(--display);font-weight:900;font-size:17px;letter-spacing:.04em;background:none;border:0;padding:4px 0;color:var(--rad);text-shadow:0 0 14px #c8ff1a88}
+.mark i{font-style:normal;color:var(--hot)}
+.read{display:flex;flex-direction:column;line-height:1.1;min-width:0}
+.read small{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
+.read b{font-family:var(--mono);font-size:19px;font-weight:400;color:var(--ink)}
+.read b.big{color:var(--rad);font-size:22px}
+.hud nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.hud nav a,.chip{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--dim);border:1px solid var(--edge);padding:5px 9px;border-radius:3px;background:#0000}
+.hud nav a:hover,.chip:hover{color:var(--ink);border-color:var(--cool)}
+.chip[aria-pressed="true"]{color:var(--void);background:var(--rc,var(--rad));border-color:var(--rc,var(--rad))}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:34px 0 26px}
+.corebox{position:relative;max-width:480px;width:100%;margin:0 auto}
+#core{display:block;width:100%;aspect-ratio:1;padding:0;border:0;background:none;border-radius:50%;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+#core canvas{width:100%;height:100%;display:block}
+.pop{position:absolute;pointer-events:none;font-family:var(--mono);font-size:20px;color:var(--rad);text-shadow:0 0 8px #000;animation:pop .9s ease-out forwards;white-space:nowrap}
+.pop.crit{color:var(--hot);font-size:28px}
+@keyframes pop{to{transform:translate(-50%,-90px);opacity:0}}
+.eyebrow{font-family:var(--mono);color:var(--cool);letter-spacing:.2em;font-size:13px;margin:0 0 10px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(30px,5.2vw,58px);line-height:1.02;margin:0 0 6px;text-wrap:balance;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--rad);text-shadow:3px 0 var(--hot),-3px 0 var(--cool)}
+.yes{font-family:var(--display);font-weight:900;font-size:clamp(44px,8vw,96px);line-height:.95;color:#0000;-webkit-text-stroke:2px var(--hot);margin:0 0 14px}
+.lede{max-width:52ch;color:var(--dim);margin:0 0 18px}
+.lede b{color:var(--ink);font-weight:600}
+.gauge{border:1px solid var(--edge);background:var(--slab);padding:10px 12px;border-radius:4px}
+.gauge .row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;color:var(--dim);letter-spacing:.08em}
+.bar{height:14px;margin-top:6px;background:#000;border:1px solid var(--edge);overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rad),var(--haz) 60%,var(--hot));transition:width .12s linear}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.stat{border:1px solid var(--edge);background:var(--slab);padding:8px 10px;border-radius:4px}
+.stat small{display:block;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.stat b{font-family:var(--mono);font-weight:400;font-size:17px;overflow-wrap:anywhere}
+
+/* Sections */
+section{padding:30px 0}
+.stripe{height:10px;background:repeating-linear-gradient(-45deg,var(--haz) 0 14px,#111 14px 28px);opacity:.85}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(22px,3.2vw,34px);margin:0 0 4px;text-wrap:balance}
+h2 span{color:var(--rad)}
+.sub{color:var(--dim);margin:0 0 16px;max-width:65ch}
+.grid{display:grid;gap:12px}
+.caps{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--slab);border:1px solid var(--edge);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{font-family:var(--display);font-weight:800;font-size:16px;margin:0}
+.card p{margin:0;color:var(--dim);font-size:14px}
+.odds{font-family:var(--mono);font-size:12px;color:var(--dim);display:flex;flex-wrap:wrap;gap:2px 10px}
+.odds i{font-style:normal}
+.btn{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.03em;border:0;border-radius:3px;padding:11px 14px;background:var(--rad);color:#0a0613;box-shadow:0 0 0 1px #000,4px 4px 0 var(--hot);transition:transform .06s}
+.btn:active{transform:translate(2px,2px);box-shadow:0 0 0 1px #000,2px 2px 0 var(--hot)}
+.btn[disabled]{background:#2a2148;color:#7a6fa8;box-shadow:0 0 0 1px #000;cursor:not-allowed}
+.btn.alt{background:var(--slab2);color:var(--ink);box-shadow:0 0 0 1px var(--edge)}
+.btn.danger{background:var(--hot);color:#0a0613;box-shadow:0 0 0 1px #000,4px 4px 0 var(--haz)}
+.capart{height:74px;border-radius:4px;border:1px solid var(--edge);display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:26px;letter-spacing:.1em;color:#000a;
+  background:repeating-linear-gradient(90deg,var(--c1) 0 12px,var(--c2) 12px 24px)}
+
+/* Vault */
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.vault{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+.spec{position:relative;background:var(--slab);border:1px solid var(--edge);border-top:3px solid var(--rc);border-radius:5px;padding:8px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;min-width:0;width:100%}
+.spec:hover{background:var(--slab2)}
+.spec canvas{width:84px;height:84px;image-rendering:pixelated;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--rc) 55%,transparent))}
+.spec .nm{font-weight:700;font-size:13px;line-height:1.15;overflow-wrap:anywhere}
+.pill{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--rc);border:1px solid var(--rc);border-radius:99px;padding:0 7px}
+.spec .lock{position:absolute;top:4px;right:6px;font-family:var(--mono);font-size:11px;color:var(--haz)}
+.r0{--rc:#a093cf}.r1{--rc:#5dff9b}.r2{--rc:#27e5ff}.r3{--rc:#ffd400}.r4{--rc:#ff6a1f}.r5{--rc:#ff2bd6}
+.r5 canvas{animation:hue 3s linear infinite}
+.r4 canvas{animation:throb 1.4s ease-in-out infinite}
+@keyframes hue{to{filter:hue-rotate(360deg) drop-shadow(0 0 10px #ff2bd6)}}
+@keyframes throb{50%{transform:scale(1.07)}}
+.fuse{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:12px 0 18px}
+.fuse button{font-family:var(--mono);font-size:13px;text-align:left;background:var(--slab);border:1px solid var(--edge);border-left:4px solid var(--rc);padding:8px 10px;border-radius:4px}
+.fuse button[disabled]{opacity:.45;cursor:not-allowed}
+.codex{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;max-width:560px}
+.codex i{aspect-ratio:1;border:1px solid var(--edge);background:#0006;border-radius:2px}
+.codex i.on{background:var(--rc);border-color:var(--rc);box-shadow:0 0 8px var(--rc)}
+.empty{border:1px dashed var(--edge);padding:18px;color:var(--dim);border-radius:6px}
+
+/* Modules */
+.mods{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.mod{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;text-align:left;background:var(--slab);border:1px solid var(--edge);border-radius:6px;padding:11px 12px;width:100%}
+.mod:not([disabled]):hover{border-color:var(--rad)}
+.mod[disabled]{opacity:.5;cursor:not-allowed}
+.mod b{font-weight:700}
+.mod .n{font-family:var(--display);font-weight:900;font-size:22px;color:var(--rad);grid-row:span 2}
+.mod small{font-family:var(--mono);color:var(--dim);font-size:12.5px}
+
+/* Creed */
+.two{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}
+.creed{margin:0;padding:0;list-style:none;counter-reset:c;display:grid;gap:8px}
+.creed li{counter-increment:c;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px}
+.creed li::before{content:counter(c,decimal-leading-zero);font-family:var(--mono);color:var(--hot)}
+.badges{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.badge{border:1px solid var(--edge);border-radius:5px;padding:8px 10px;background:var(--slab);opacity:.4;font-size:13px}
+.badge b{display:block;font-size:13.5px}
+.badge span{color:var(--dim)}
+.badge.on{opacity:1;border-color:var(--rad);box-shadow:inset 3px 0 0 var(--rad)}
+.term{font-family:var(--mono);font-size:13px;background:#05030a;border:1px solid var(--edge);border-radius:6px;padding:12px;height:230px;overflow:auto;color:#9dff8a}
+.term div{padding:1px 0}.term time{color:#4c8a52;margin-right:8px}
+.daily{border:1px solid var(--haz);border-radius:6px;padding:12px 14px;background:#ffd4000d;margin-bottom:14px}
+.daily b{font-family:var(--display);font-size:13px;color:var(--haz);letter-spacing:.06em}
+.daily p{margin:4px 0 0;font-size:18px;font-weight:600}
+footer{padding:26px 0 60px;color:var(--dim);font-size:13px;font-family:var(--mono)}
+
+/* Overlays */
+.veil{position:fixed;inset:0;z-index:60;background:#05030aee;display:none;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.veil.on{display:flex}
+.sheet{background:var(--slab);border:1px solid var(--edge);border-top:4px solid var(--rc,var(--rad));border-radius:8px;padding:18px;max-width:640px;width:100%;max-height:100%;overflow:auto}
+.sheet h3{font-family:var(--display);font-weight:900;margin:0 0 10px;font-size:20px}
+.reveal{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px;margin:12px 0 16px}
+.reveal .spec{animation:drop .5s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes drop{from{transform:translateY(-40px) scale(.4);opacity:0}}
+.detail{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.detail canvas{width:168px;height:168px;image-rendering:pixelated;background:#05030a;border:1px solid var(--edge);border-radius:6px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-family:var(--mono);font-size:13.5px;margin:8px 0 14px}
+.kv dt{color:var(--dim)}.kv dd{margin:0;overflow-wrap:anywhere}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.toasts{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:70;display:flex;flex-direction:column;gap:6px;width:min(92vw,440px);pointer-events:none}
+.toast{background:var(--rad);color:#0a0613;font-weight:700;padding:9px 13px;border-radius:4px;box-shadow:4px 4px 0 var(--hot);animation:tin .25s ease-out}
+@keyframes tin{from{transform:translateY(20px);opacity:0}}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:18px;gap:14px}
+  .corebox{max-width:340px}
+  .two{grid-template-columns:1fr}
+  .hud nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto}
+  .hud nav a,.hud nav .chip{white-space:nowrap;padding:3px 8px}
+  .hud .wrap{gap:4px 14px;padding-top:5px;padding-bottom:5px}
+  .read b{font-size:16px}.read b.big{font-size:18px}
+  .detail{grid-template-columns:1fr;justify-items:center}
+}
+@media (max-width:420px){.stats{grid-template-columns:1fr 1fr}.read b.big{font-size:19px}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header class="hud">
+  <div class="wrap">
+    <button class="mark" id="mark" type="button" aria-label="Zotixsoft">ZOTIX<i>SOFT</i></button>
+    <div class="read"><small>Rads</small><b class="big" id="hRads">0</b></div>
+    <div class="read"><small>Per second</small><b id="hRate">0</b></div>
+    <div class="read"><small>Rank</small><b id="hRank" style="font-size:15px">Lab Rat</b></div>
+    <nav aria-label="Lab bays">
+      <a href="/">ZotixSoft home</a><a href="#capsules">Capsules</a><a href="#vault">Vault</a><a href="#modules">Modules</a><a href="#creed">Creed</a>
+      <button class="chip" id="snd" type="button" aria-pressed="true">Sound on</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero" id="reactor">
+    <div class="corebox" id="corebox">
+      <button id="core" type="button" aria-label="Tap the reactor core to harvest rads"><canvas id="cv"></canvas></button>
+    </div>
+    <div>
+      <p class="eyebrow">ZOTIXSOFT // REACTOR CORE 01 // LIVE</p>
+      <h1>Is it an app, a game, or a <em>way of life</em>?</h1>
+      <p class="yes">YES.</p>
+      <p class="lede"><b>Tap the core.</b> Harvest rads. Crack containment capsules. Every specimen is grown from a 64-bit seed, so there are <b class="mono">18,446,744,073,709,551,616</b> of them and nobody has ever seen yours.</p>
+      <div class="gauge">
+        <div class="row"><span id="heatLbl">CORE HEAT</span><span id="heatPct">0%</span></div>
+        <div class="bar"><span id="heatBar"></span></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><small>Per tap</small><b id="sTap">1</b></div>
+        <div class="stat"><small>Glow bonus</small><b id="sGlow">x1.00</b></div>
+        <div class="stat"><small>Specimens</small><b id="sSpec">0</b></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="stripe"></div>
+<section id="capsules"><div class="wrap">
+  <h2>Containment <span>capsules</span></h2>
+  <p class="sub">Spend rads, crack a capsule, meet whatever was growing inside. Odds are printed on the lid because the lab has nothing to hide.</p>
+  <div class="grid caps" id="caps"></div>
+</div></section>
+
+<section id="vault"><div class="wrap">
+  <h2>Specimen <span>vault</span></h2>
+  <p class="sub">Every specimen makes the core glow harder. Tap one to inspect, lock or melt it. Feed three of a kind to the fusion bay to get one of the next rarity.</p>
+  <div class="tools" id="filters"></div>
+  <div class="grid vault" id="vaultGrid"></div>
+  <div style="margin-top:10px"><button class="btn alt" id="more" type="button" hidden>Show more specimens</button></div>
+  <h3 style="font-family:var(--display);font-size:16px;margin:24px 0 0">Fusion bay</h3>
+  <div class="fuse" id="fuse"></div>
+  <h3 style="font-family:var(--display);font-size:16px;margin:0 0 4px">Isotope index <span class="mono" id="codexN" style="color:var(--rad);font-weight:400"></span></h3>
+  <p class="sub" style="margin-bottom:10px">Twelve body classes across, six rarities down. A square lights up the first time you find that combination, and stays lit.</p>
+  <div class="codex" id="codex"></div>
+</div></section>
+
+<div class="stripe"></div>
+<section id="modules"><div class="wrap">
+  <h2>Reactor <span>modules</span></h2>
+  <p class="sub">Machinery that harvests rads while you are busy living your life. It keeps running at half power for up to 8 hours after you close the page.</p>
+  <div class="grid mods" id="mods"></div>
+</div></section>
+
+<section id="creed"><div class="wrap">
+  <h2>The half-life <span>creed</span></h2>
+  <p class="sub">Glowing since <span class="mono" id="since"></span>. Daily streak: <span class="mono" id="streak"></span>.</p>
+  <div class="grid two">
+    <div>
+      <div class="daily"><b>TODAY'S DOCTRINE</b><p id="doctrine"></p></div>
+      <ol class="creed">
+        <li>The core is patient. Tap it anyway.</li>
+        <li>A capsule unopened is a friend unmet.</li>
+        <li>Never melt what you have named. Lock it first.</li>
+        <li>Three commons walk into a fusion bay. One uncommon walks out.</li>
+        <li>Heat is just enthusiasm you can measure.</li>
+        <li>We do not ask how it was done. We ask how much it glows.</li>
+        <li>Come back tomorrow. The dose is free.</li>
+      </ol>
+      <h3 style="font-family:var(--display);font-size:16px;margin:22px 0 8px">Fallout badges <span class="mono" id="badgeN" style="color:var(--rad);font-weight:400"></span></h3>
+      <div class="grid badges" id="badges"></div>
+    </div>
+    <div>
+      <h3 style="font-family:var(--display);font-size:16px;margin:0 0 8px">Lab transmissions</h3>
+      <div class="term" id="term" aria-live="off"></div>
+      <p class="sub" style="margin-top:10px;font-size:14px">Rumor in the lab: the wordmark does something if you bother it enough, and old cheat codes still work on keyboards.</p>
+      <p class="sub" style="font-size:14px"><b style="color:var(--ink)">Gamepad:</b> X or RT taps the core, Y cracks the best capsule you can afford, D-pad moves, A selects, B closes, LB/RB jump bays, Start returns to the core.</p>
+      <button class="btn alt" id="wipe" type="button">Wipe my save</button>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><a href="/">ZotixSoft</a> Reactor Core 01. Your progress is saved in this browser only. No actual radiation. Probably.</div></footer>
+
+<div class="veil" id="veil" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY="zotixsoft.core.v1";
+var $=function(id){return document.getElementById(id)};
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+/* ---------- data ---------- */
+var RAR=["Common","Unstable","Irradiated","Critical","Meltdown","Singularity"];
+var RCOL=["#a093cf","#5dff9b","#27e5ff","#ffd400","#ff6a1f","#ff2bd6"];
+var GLOW=[0.002,0.01,0.04,0.2,1,7];
+var MELT=[15,60,400,4000,60000,2000000];
+var CLS=["Blob","Skull","Squid","Beetle","Spire","Crab","Wisp","Golem","Moth","Orbiter","Totem","Hydra"];
+var CAPS=[
+ {id:"lead",name:"Lead capsule",tag:"Pb",cost:50,n:1,odds:[70,22,6.5,1.3,0.19,0.01],c1:"#6d6790",c2:"#8f88b8",blurb:"One specimen. Dented, cheap, honest."},
+ {id:"cobalt",name:"Cobalt capsule",tag:"Co",cost:2500,n:3,odds:[35,38,19,6.5,1.4,0.1],c1:"#1c8fd6",c2:"#27e5ff",blurb:"Three specimens. Hums when nobody is looking."},
+ {id:"anti",name:"Antimatter capsule",tag:"A̅",cost:150000,n:5,odds:[0,30,40,22,7,1],min:3,c1:"#ff2bd6",c2:"#ffd400",blurb:"Five specimens, at least one Critical or better."}
+];
+var MODS=[
+ {id:"intern",name:"Geiger intern",d:"Clicks so you do not have to.",c:15,r:0.2},
+ {id:"barrel",name:"Leaky barrel",d:"The leak is the feature.",c:100,r:1},
+ {id:"wheel",name:"Mutant hamster wheel",d:"Six legs, twice the cardio.",c:1100,r:8},
+ {id:"siphon",name:"Coolant siphon",d:"Borrowed from next door.",c:12000,r:47},
+ {id:"orchard",name:"Neutron orchard",d:"Pick them while they are ripe.",c:130000,r:260},
+ {id:"toka",name:"Pocket tokamak",d:"Do not keep it in your pocket.",c:1400000,r:1400},
+ {id:"dyson",name:"Dyson lampshade",d:"Wraps a small star. Tasteful.",c:20000000,r:7800},
+ {id:"leak",name:"Reality leak",d:"Rads from the universe next door.",c:330000000,r:44000}
+];
+var RANKS=[[0,"Lab Rat"],[1e3,"Glow Initiate"],[1e4,"Isotope Wrangler"],[1e5,"Reactor Whisperer"],[1e6,"Fallout Shaman"],[1e8,"Meltdown Monarch"],[1e10,"Half-Life Deity"],[1e12,"Zotix Ascendant"]];
+var DOCT=["Glow first. Ask questions never.","Today you tap with your whole heart.","Somewhere, a capsule is thinking about you.","Be the Singularity you wish to pull.","Lock your favorites. Melt your regrets.","The intern believes in you. Do not let the intern down.","Heat rises. So should you.","A streak is a promise you keep to a reactor.","Fuse boldly.","What would a Meltdown Monarch do?","Share the glow, keep the specimens.","Half a life is still a whole afternoon.","Every common was somebody's first.","Check the barrel. It is still leaking. Good."];
+var CHAT=["Intern reports the core is 'vibing'. Logging as nominal.","Reminder: the green puddle in bay 3 is load-bearing.","Someone fed the hamster wheel after midnight again.","Coolant level: enough.","Specimen in vault 7 winked at the camera.","Lab motto vote result: 'It glows, we goes.'","Do not lick the capsules. This means you.","Geiger counter requested a day off. Denied.","Unidentified humming traced to the Dyson lampshade.","Fusion bay smells like toast. Investigating toast.","The Singularity odds are real. The lab double-checked.","Barrel leak upgraded from 'drip' to 'statement'.","Core asked whether it is a game. We told it yes."];
+var BADGES=[
+ ["tap1","First contact","Tap the core once",function(s){return s.taps>=1}],
+ ["tap100","Itchy finger","100 taps",function(s){return s.taps>=100}],
+ ["tap1k","Geiger hands","1,000 taps",function(s){return s.taps>=1000}],
+ ["tap10k","Human reactor","10,000 taps",function(s){return s.taps>=10000}],
+ ["surge","Went critical","Trigger a criticality surge",function(s){return s.surges>=1}],
+ ["cap1","Lid lifter","Open a capsule",function(s){return s.opened>=1}],
+ ["cap50","Capsule gremlin","Open 50 capsules",function(s){return s.opened>=50}],
+ ["sp10","Small zoo","Hold 10 specimens",function(s){return s.specs.length>=10}],
+ ["sp100","Containment problem","Hold 100 specimens",function(s){return s.specs.length>=100}],
+ ["r3","Critical find","Find a Critical",function(s){return hasR(s,3)}],
+ ["r4","Meltdown witness","Find a Meltdown",function(s){return hasR(s,4)}],
+ ["r5","Event horizon","Find a Singularity",function(s){return hasR(s,5)}],
+ ["fuse1","Three become one","Fuse specimens",function(s){return s.fused>=1}],
+ ["cx12","Field guide","Light 12 index squares",function(s){return cxN(s)>=12}],
+ ["cx36","Half the table","Light 36 index squares",function(s){return cxN(s)>=36}],
+ ["cx72","Full spectrum","Light all 72 index squares",function(s){return cxN(s)>=72}],
+ ["mods","Fully plumbed","Own every module type",function(s){return MODS.every(function(m){return s.mods[m.id]>0})}],
+ ["streak3","Regular glower","3 day streak",function(s){return s.streak>=3}],
+ ["streak7","Way of life","7 day streak",function(s){return s.streak>=7}],
+ ["mark","Bothered the logo","A secret",function(s){return !!s.sec.mark}],
+ ["word","Said the word","A secret",function(s){return !!s.sec.word}],
+ ["konami","Old school","A secret",function(s){return !!s.sec.konami}]
+];
+function hasR(s,r){for(var k in s.codex){if(+k.split("-")[1]===r)return true}return false}
+function cxN(s){return Object.keys(s.codex).length}
+
+/* ---------- state ---------- */
+var S;
+function fresh(){return {v:1,rads:120,life:120,taps:0,mods:{},specs:[],codex:{},badges:{},opened:0,fused:0,surges:0,first:Date.now(),last:Date.now(),sound:true,streak:0,lastDay:"",free:0,sec:{}}}
+function load(){try{var j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v===1){var f=fresh();for(var k in f)if(!(k in j))j[k]=f[k];return j}}catch(e){}return null}
+function save(){S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- helpers ---------- */
+var SUF=["","K","M","B","T","Qa","Qi","Sx","Sp"];
+function fmt(n){if(n<1000)return n<10&&n%1?n.toFixed(1):String(Math.floor(n));var i=Math.min(SUF.length-1,Math.floor(Math.log10(n)/3));var v=n/Math.pow(1000,i);return (v<10?v.toFixed(2):v<100?v.toFixed(1):Math.floor(v))+SUF[i]}
+function xmur(str){var h=1779033703^str.length;for(var i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return (h^h>>>16)>>>0}
+function mulb(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function seed(){var a=new Uint8Array(8);try{crypto.getRandomValues(a)}catch(e){for(var i=0;i<8;i++)a[i]=Math.random()*256|0}var s="";for(var j=0;j<8;j++)s+=(a[j]<16?"0":"")+a[j].toString(16);return s}
+function today(d){d=d||new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+
+/* ---------- specimen generator ---------- */
+var H=12,HW=6,cache={};
+function shape(c,x,y,rnd){var t=(y+.5)/H,w;
+  switch(c){
+   case 0:w=Math.sin(Math.PI*t)*.98;break;
+   case 1:w=y===0?.6:t<.55?.95:t<.75?.62:(x%2===0?.5:0);break;
+   case 2:if(t<.5){w=.45+1.0*t}else return x%2===0&&(y<H-1||x!==2);break;
+   case 3:w=.78*Math.sin(Math.PI*t)+(y%2?.2:0);break;
+   case 4:w=.12+.86*t;break;
+   case 5:if(t<.3)return x>=4||(x===3&&y===0);w=.95*Math.sin(Math.PI*(t-.2)/.8);break;
+   case 6:w=(1-Math.abs(2*t-1))*.95+.12;break;
+   case 7:w=t<.22?.45:t<.7?.98:(x>=1&&x<=2)||(x>=4)?0:1;if(t>=.7)return x===0||x===1||x===3||x===4;break;
+   case 8:if(x===0)return t>.12&&t<.9;return x<6*Math.sin(Math.PI*t)*(.75+.25*Math.sin(t*9));
+   case 9:var d=Math.hypot(x+.5,y+.5-H/2);return (d>=3.2&&d<=5.6)||d<1.5;
+   case 10:w=(Math.floor(y/3)%2?.52:.9);break;
+   default:if(t<.4)return x===0||x===3||x===4||(y>=3);w=.85;
+  }
+  return (x+.5)/HW<w;
+}
+function gen(sd){
+  if(cache[sd])return cache[sd];
+  var rnd=mulb(xmur(sd)),c=rnd()*12|0,g=[],x,y;
+  for(y=0;y<H;y++){g.push([]);for(x=0;x<HW;x++){var f=shape(c,x,y,rnd)?1:0;g[y].push(f)}}
+  for(y=1;y<H-1;y++)for(x=1;x<HW;x++){ // ragged edges
+    var edge=g[y][x]!==g[y][x-1]||g[y][x]!==g[y-1][x];
+    if(edge&&rnd()<.16)g[y][x]=g[y][x]?0:1}
+  var ey=3+(rnd()*3|0),ex=1+(rnd()*2|0),tall=rnd()<.5,four=rnd()<.18;
+  for(y=ey-1;y<=ey+3;y++)for(x=0;x<=Math.min(HW-1,ex+1);x++)if(y>=0&&y<H)g[y][x]=g[y][x]||1;
+  for(y=0;y<H;y++)for(x=0;x<HW;x++)if(g[y][x]===1){if(y>H*.6&&rnd()<.55)g[y][x]=2;else if(rnd()<.12)g[y][x]=3}
+  g[ey][ex]=4;if(tall)g[ey+1][ex]=5;if(four&&ex+2<HW){g[ey][ex+2]=4}
+  var mw=rnd()*3|0,my=ey+(tall?3:2);for(x=0;x<mw;x++)g[my][x]=6;
+  var h=rnd()*360|0,h2=(h+150+(rnd()*60|0))%360;
+  var A=["Zo","Ti","Xa","Qu","Vor","Nyx","Rad","Glo","Iso","Mu","Ker","Plu","Ura","Bek","Fiz","Hex","Om","Cy","Tox","Lum"],
+      B=["ti","ro","xa","no","li","zu","ra","mi","to","ke",""],
+      C=["x","on","ium","oid","tron","ling","ax","us","ette","zor","bit","rad"];
+  var name=A[rnd()*A.length|0]+B[rnd()*B.length|0]+C[rnd()*C.length|0];
+  var U=["ms","s","min","days","yr","kyr","Myr"];
+  var o={c:c,g:g,name:name,iso:"Zx-"+(100+(rnd()*199|0)),half:(1+rnd()*98).toFixed(1)+" "+U[rnd()*U.length|0],
+    col:["","hsl("+h+" 85% 58%)","hsl("+h+" 80% 36%)","hsl("+h2+" 95% 62%)","#ffffff","#0a0613","#0a0613"]};
+  cache[sd]=o;return o;
+}
+function draw(cv,sd){
+  var o=gen(sd),k=4,W=14;cv.width=cv.height=W*k;var x=cv.getContext("2d"),g=o.g,i,j;
+  function at(cx,cy){if(cy<0||cy>=H||cx<0||cx>=12)return 0;var hx=cx<6?5-cx:cx-6;return g[cy][hx]}
+  for(j=-1;j<=H;j++)for(i=-1;i<=12;i++){var v=at(i,j);
+    if(v){x.fillStyle=o.col[v]}else if(at(i-1,j)||at(i+1,j)||at(i,j-1)||at(i,j+1)){x.fillStyle="#05030a"}else continue;
+    x.fillRect((i+1)*k,(j+1)*k,k,k)}
+}
+function specCard(sp,tag){
+  var o=gen(sp.s),b=el(tag||"button","spec r"+sp.r);if(!tag||tag==="button")b.type="button";
+  var cv=el("canvas");cv.setAttribute("aria-hidden","true");draw(cv,sp.s);b.appendChild(cv);
+  b.appendChild(el("span","nm",o.name));b.appendChild(el("span","pill",RAR[sp.r]));
+  if(sp.f)b.appendChild(el("span","lock","LOCK"));
+  return b;
+}
+
+/* ---------- economy ---------- */
+var surgeEnd=0,heat=0;
+function glow(){var m=1;for(var i=0;i<S.specs.length;i++)m+=GLOW[S.specs[i].r];return m}
+var glowC=1,baseC=0;
+function recalc(){glowC=glow();baseC=0;MODS.forEach(function(m){baseC+=(S.mods[m.id]||0)*m.r})}
+function surging(){return Date.now()<surgeEnd}
+function rate(){return baseC*glowC*(surging()?7:1)}
+function tapVal(){return (1+baseC*.05)*glowC*(surging()?7:1)}
+function modCost(m){return Math.ceil(m.c*Math.pow(1.15,S.mods[m.id]||0))}
+function gain(n){S.rads+=n;S.life+=n}
+function rank(){var r=RANKS[0][1];for(var i=0;i<RANKS.length;i++)if(S.life>=RANKS[i][0])r=RANKS[i][1];return r}
+function roll(odds){var t=0,i;for(i=0;i<odds.length;i++)t+=odds[i];var r=Math.random()*t;for(i=0;i<odds.length;i++){r-=odds[i];if(r<0)return i}return 0}
+function addSpec(r){var sp={s:seed(),r:r,f:0,t:Date.now()};S.specs.push(sp);S.codex[gen(sp.s).c+"-"+r]=1;
+  if(r>=3)log("CONTAINMENT ALERT: "+RAR[r].toUpperCase()+" specimen "+gen(sp.s).name+" secured.");return sp}
+
+/* ---------- audio ---------- */
+var AC=null;
+function sfx(f,d,type,v,slide){if(!S.sound)return;try{
+  AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+  var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=type||"square";o.frequency.setValueAtTime(f,t);
+  if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
+  g.gain.setValueAtTime(v||.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+
+/* ---------- UI: toasts, log ---------- */
+function toast(msg){var t=el("div","toast",msg);$("toasts").appendChild(t);setTimeout(function(){t.remove()},3600)}
+function log(msg){var T=$("term"),d=el("div"),tm=el("time",null,new Date().toTimeString().slice(0,8));d.appendChild(tm);d.appendChild(document.createTextNode(msg));T.appendChild(d);
+  while(T.children.length>60)T.firstChild.remove();T.scrollTop=T.scrollHeight}
+
+/* ---------- capsules ---------- */
+function capCost(c){return c.id==="cobalt"&&S.free>0?0:c.cost}
+function renderCaps(){var box=$("caps");box.textContent="";CAPS.forEach(function(c){
+  var card=el("div","card"),art=el("div","capart",c.tag);art.style.setProperty("--c1",c.c1);art.style.setProperty("--c2",c.c2);
+  card.appendChild(art);card.appendChild(el("h3",null,c.name));card.appendChild(el("p",null,c.blurb));
+  var od=el("div","odds");c.odds.forEach(function(p,i){if(!p)return;var s=el("i",null,RAR[i]+" "+p+"%");s.style.color=RCOL[i];od.appendChild(s)});card.appendChild(od);
+  var b=el("button","btn");b.type="button";b.dataset.cap=c.id;b.addEventListener("click",function(){openCap(c)});card.appendChild(b);box.appendChild(card)});
+  capButtons()}
+function capButtons(){CAPS.forEach(function(c){var b=document.querySelector('[data-cap="'+c.id+'"]');if(!b)return;var cost=capCost(c);
+  var txt=cost===0?"CRACK IT: FREE DAILY DOSE":"CRACK IT: "+fmt(cost)+" RADS";if(b.textContent!==txt)b.textContent=txt;b.disabled=S.rads<cost})}
+function openCap(c){var cost=capCost(c);if(S.rads<cost)return;
+  if(cost===0)S.free--;else S.rads-=cost;S.opened++;
+  var got=[],best=0,i;for(i=0;i<c.n;i++){var r=roll(c.odds);if(c.min&&i===c.n-1&&best<c.min&&r<c.min)r=c.min;best=Math.max(best,r);got.push(addSpec(r))}
+  sfx(160,.5,"sawtooth",.06,900);if(best>=3)setTimeout(function(){sfx(880,.6,"triangle",.08,1760)},300);
+  log("Capsule cracked: "+c.name+". "+got.map(function(s){return gen(s.s).name+" ("+RAR[s.r]+")"}).join(", ")+".");
+  showReveal(c.name+" cracked",got);after()}
+function showReveal(title,got){var sh=$("sheet");sh.textContent="";sh.className="sheet r"+Math.max.apply(null,got.map(function(s){return s.r}));
+  sh.appendChild(el("h3",null,title));var g=el("div","reveal");got.forEach(function(sp,i){var c=specCard(sp,"div");c.style.animationDelay=(i*.16)+"s";
+    c.appendChild(el("span","mono",CLS[gen(sp.s).c]+" class")).style.cssText="font-size:12px;color:var(--dim)";g.appendChild(c)});sh.appendChild(g);
+  var b=el("button","btn","SEAL IN THE VAULT");b.type="button";b.addEventListener("click",closeVeil);sh.appendChild(b);openVeil(b)}
+var lastFocus=null;
+function openVeil(f){lastFocus=document.activeElement;$("veil").classList.add("on");if(f)f.focus()}
+function closeVeil(){$("veil").classList.remove("on");if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
+
+/* ---------- vault ---------- */
+var filt=-1,limit=48;
+function renderVault(){
+  var F=$("filters");F.textContent="";var counts=[0,0,0,0,0,0];S.specs.forEach(function(s){counts[s.r]++});
+  function chip(label,v,col){var b=el("button","chip",label);b.type="button";b.setAttribute("aria-pressed",filt===v?"true":"false");if(col)b.style.setProperty("--rc",col);
+    b.addEventListener("click",function(){filt=v;limit=48;renderVault()});F.appendChild(b)}
+  chip("All "+S.specs.length,-1);RAR.forEach(function(n,i){chip(n+" "+counts[i],i,RCOL[i])});
+  var list=S.specs.filter(function(s){return filt<0||s.r===filt}).sort(function(a,b){return b.r-a.r||b.t-a.t});
+  var G=$("vaultGrid");G.textContent="";
+  if(!list.length){G.appendChild(el("div","empty",filt<0?"The vault is empty. Crack a capsule above.":"No "+RAR[filt]+" specimens yet. Keep cracking, or use the fusion bay."))}
+  list.slice(0,limit).forEach(function(sp){var c=specCard(sp);c.setAttribute("aria-label",gen(sp.s).name+", "+RAR[sp.r]);c.addEventListener("click",function(){detail(sp)});G.appendChild(c)});
+  $("more").hidden=list.length<=limit;
+  var FU=$("fuse");FU.textContent="";for(var r=0;r<5;r++){(function(r){var free=S.specs.filter(function(s){return s.r===r&&!s.f}).length;
+    var b=el("button","r"+r,"3 "+RAR[r]+" → 1 "+RAR[r+1]+"  (have "+free+" unlocked)");b.type="button";b.disabled=free<3;b.addEventListener("click",function(){fuse(r)});FU.appendChild(b)})(r)}
+  var CX=$("codex");CX.textContent="";for(var rr=0;rr<6;rr++)for(var c=0;c<12;c++){var i=el("i","r"+rr+(S.codex[c+"-"+rr]?" on":""));i.title=RAR[rr]+" "+CLS[c]+(S.codex[c+"-"+rr]?"":" (undiscovered)");CX.appendChild(i)}
+  $("codexN").textContent=cxN(S)+" / 72";$("sSpec").textContent=S.specs.length;
+}
+function fuse(r){var pick=S.specs.filter(function(s){return s.r===r&&!s.f}).sort(function(a,b){return a.t-b.t}).slice(0,3);if(pick.length<3)return;
+  S.specs=S.specs.filter(function(s){return pick.indexOf(s)<0});S.fused++;var sp=addSpec(r+1);sfx(220,.7,"sawtooth",.06,1320);
+  log("Fusion bay: 3 "+RAR[r]+" in, 1 "+RAR[r+1]+" out. Smells like toast.");showReveal("Fusion complete",[sp]);after()}
+function detail(sp){var o=gen(sp.s),sh=$("sheet");sh.textContent="";sh.className="sheet r"+sp.r;
+  var d=el("div","detail"),cv=el("canvas");draw(cv,sp.s);d.appendChild(cv);var right=el("div");
+  right.appendChild(el("h3",null,o.name));right.appendChild(el("span","pill",RAR[sp.r]));
+  var kv=el("dl","kv");[["Class",CLS[o.c]],["Isotope",o.iso],["Half-life",o.half],["Glow bonus","+"+(GLOW[sp.r]*100).toFixed(1)+"% rads"],["Serial",sp.s.toUpperCase()],["Contained",new Date(sp.t).toLocaleDateString()]]
+    .forEach(function(p){kv.appendChild(el("dt",null,p[0]));kv.appendChild(el("dd",null,p[1]))});right.appendChild(kv);
+  var acts=el("div","acts"),lk=el("button","btn alt",sp.f?"UNLOCK":"LOCK (PROTECT)");lk.type="button";
+  lk.addEventListener("click",function(){sp.f=sp.f?0:1;save();renderVault();detail(sp)});
+  var ml=el("button","btn danger","MELT FOR "+fmt(MELT[sp.r])+" RADS");ml.type="button";ml.disabled=!!sp.f;
+  ml.addEventListener("click",function(){var i=S.specs.indexOf(sp);if(i<0)return;S.specs.splice(i,1);gain(MELT[sp.r]);sfx(300,.4,"sawtooth",.05,60);log(o.name+" melted down for "+fmt(MELT[sp.r])+" rads. It understood.");closeVeil();after()});
+  var cl=el("button","btn","CLOSE");cl.type="button";cl.addEventListener("click",closeVeil);
+  acts.appendChild(cl);acts.appendChild(lk);acts.appendChild(ml);right.appendChild(acts);d.appendChild(right);sh.appendChild(d);openVeil(cl)}
+
+/* ---------- modules ---------- */
+function renderMods(){var box=$("mods");box.textContent="";MODS.forEach(function(m){var b=el("button","mod");b.type="button";b.dataset.mod=m.id;
+  var a=el("span");a.appendChild(el("b",null,m.name));b.appendChild(a);b.appendChild(el("span","n",String(S.mods[m.id]||0)));
+  var s=el("small");s.dataset.k="info";b.appendChild(s);
+  b.addEventListener("click",function(){var c=modCost(m);if(S.rads<c)return;S.rads-=c;S.mods[m.id]=(S.mods[m.id]||0)+1;sfx(520,.12,"square",.04,780);
+    if(S.mods[m.id]===1)log("New module online: "+m.name+". "+m.d);renderMods();after()});
+  box.appendChild(b)});modButtons()}
+function modButtons(){MODS.forEach(function(m){var b=document.querySelector('[data-mod="'+m.id+'"]');if(!b)return;var c=modCost(m);b.disabled=S.rads<c;
+  var t=fmt(c)+" rads  ·  +"+fmt(m.r*glowC)+"/s  ·  "+m.d;var s=b.querySelector("small");if(s.textContent!==t)s.textContent=t})}
+
+/* ---------- badges ---------- */
+function renderBadges(){var box=$("badges");box.textContent="";var n=0;BADGES.forEach(function(b){var on=!!S.badges[b[0]];if(on)n++;var d=el("div","badge"+(on?" on":""));
+  d.appendChild(el("b",null,on||b[2]!=="A secret"?b[1]:"???"));d.appendChild(el("span",null,b[2]));box.appendChild(d)});$("badgeN").textContent=n+" / "+BADGES.length}
+function checkBadges(){var ch=false;BADGES.forEach(function(b){if(!S.badges[b[0]]&&b[3](S)){S.badges[b[0]]=Date.now();ch=true;toast("Badge earned: "+b[1]);log("Badge earned: "+b[1]+".");sfx(660,.25,"triangle",.07,1320)}});if(ch)renderBadges()}
+function after(){recalc();renderVault();capButtons();modButtons();checkBadges();hud();save()}
+
+/* ---------- HUD ---------- */
+var lastRank="";
+function hud(){$("hRads").textContent=fmt(S.rads);$("hRate").textContent=fmt(rate());var rk=rank();
+  if(rk!==lastRank){if(lastRank){toast("Rank up: "+rk);log("Promotion logged. You are now "+rk+".")}lastRank=rk;$("hRank").textContent=rk}
+  $("sTap").textContent=fmt(tapVal());$("sGlow").textContent="x"+glowC.toFixed(2);
+  var sg=surging();$("heatBar").style.width=(sg?100:heat)+"%";$("heatPct").textContent=sg?Math.ceil((surgeEnd-Date.now())/1000)+"s":Math.floor(heat)+"%";
+  $("heatLbl").textContent=sg?"CRITICALITY SURGE: RADS x7":"CORE HEAT: FILL IT TO GO CRITICAL";document.body.classList.toggle("surge",sg&&!RM)}
+
+/* ---------- core canvas ---------- */
+var cv=$("cv"),cx=cv.getContext("2d"),parts=[],punch=0,rot=0,lastT=0,size=0;
+function fit(){var r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);size=Math.max(200,r.width);cv.width=cv.height=Math.round(size*d);cx.setTransform(d,0,0,d,0,0)}
+function frame(t){var dt=Math.min(.05,(t-lastT)/1000||0);lastT=t;var sg=surging(),h=sg?100:heat;
+  var hue=sg?(320+Math.sin(t/90)*25):(75-h*.3),col="hsl("+hue+" 100% 56%)";
+  rot+=dt*(RM?.05:(.25+h*.03+(sg?3:0)));punch*=Math.pow(.002,dt);
+  var c=size/2,R=size*.2*(1+punch*.12)*(1+(RM?0:Math.sin(t/420)*.02));
+  cx.clearRect(0,0,size,size);
+  // containment rings
+  cx.lineWidth=1.5;for(var i=0;i<3;i++){cx.save();cx.translate(c,c);cx.rotate(rot*(i%2?-.2:.15)+i);cx.setLineDash([4+i*6,10+i*5]);cx.strokeStyle=i===1?"#27e5ff66":"#ff2bd655";
+    cx.beginPath();cx.arc(0,0,size*(.34+i*.065),0,6.283);cx.stroke();cx.restore()}
+  cx.setLineDash([]);
+  // glow
+  var g=cx.createRadialGradient(c,c,R*.2,c,c,size*.48);g.addColorStop(0,"hsl("+hue+" 100% 60% / .55)");g.addColorStop(.45,"hsl("+hue+" 100% 50% / .14)");g.addColorStop(1,"#0000");
+  cx.fillStyle=g;cx.fillRect(0,0,size,size);
+  // orbits
+  var types=1;MODS.forEach(function(m){if(S.mods[m.id])types++});
+  for(i=0;i<3;i++){cx.save();cx.translate(c,c);cx.rotate(i*1.047+rot*.07);cx.strokeStyle="#ece7ff2e";cx.lineWidth=1;cx.beginPath();cx.ellipse(0,0,size*.44,size*.15,0,0,6.283);cx.stroke();
+    for(var e=i;e<types;e+=3){var a=rot*(1.3+i*.3)+e*2.1;cx.fillStyle=i===0?"#27e5ff":i===1?"#ff2bd6":"#ffd400";cx.beginPath();cx.arc(Math.cos(a)*size*.44,Math.sin(a)*size*.15,size*.012,0,6.283);cx.fill()}
+    cx.restore()}
+  // core disc + trefoil
+  cx.save();cx.translate(c,c);
+  cx.fillStyle="#0a0613";cx.strokeStyle=col;cx.lineWidth=size*.012;cx.shadowColor=col;cx.shadowBlur=size*.08;cx.beginPath();cx.arc(0,0,R*1.28,0,6.283);cx.fill();cx.stroke();
+  cx.rotate(rot);cx.fillStyle=col;cx.shadowBlur=size*.05;
+  for(i=0;i<3;i++){var a0=i*2.0944;cx.beginPath();cx.arc(0,0,R*1.05,a0-.5236,a0+.5236);cx.arc(0,0,R*.3,a0+.5236,a0-.5236,true);cx.closePath();cx.fill()}
+  cx.beginPath();cx.arc(0,0,R*.18,0,6.283);cx.fill();cx.restore();
+  // particles
+  for(i=parts.length-1;i>=0;i--){var p=parts[i];p.l-=dt;if(p.l<=0){parts.splice(i,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=60*dt;
+    cx.globalAlpha=Math.min(1,p.l*2);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.s,p.s)}
+  cx.globalAlpha=1;requestAnimationFrame(frame)}
+function burst(x,y,n,col){if(RM)return;for(var i=0;i<n&&parts.length<260;i++){var a=Math.random()*6.283,v=60+Math.random()*220;parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,l:.5+Math.random()*.6,s:2+Math.random()*4,c:col})}}
+function tap(ev){var r=cv.getBoundingClientRect(),x=(ev&&ev.clientX?ev.clientX-r.left:size/2),y=(ev&&ev.clientY?ev.clientY-r.top:size/2);
+  var crit=Math.random()<.05,v=tapVal()*(crit?10:1);gain(v);S.taps++;punch=1;
+  if(!surging()){heat=Math.min(100,heat+2.4);if(heat>=100){heat=0;surgeEnd=Date.now()+12000;S.surges++;toast("CRITICALITY SURGE. All rads x7 for 12 seconds.");log("Core went critical. Nobody panic. Everybody tap.");sfx(110,1.2,"sawtooth",.08,1760);burst(size/2,size/2,120,"#ff2bd6")}}
+  burst(x,y,crit?26:7,crit?"#ff2bd6":"#c8ff1a");sfx(crit?1400:700+Math.random()*500,.05,"square",.035);
+  if(!RM){var p=el("span","pop"+(crit?" crit":""),(crit?"CRIT +":"+")+fmt(v));p.style.left=x+"px";p.style.top=y+"px";p.style.transform="translate(-50%,-50%)";$("corebox").appendChild(p);setTimeout(function(){p.remove()},900)}
+  if(S.taps===1||S.taps%25===0)checkBadges()}
+
+/* ---------- secrets ---------- */
+function secret(k,r,msg){if(S.sec[k])return toast("The lab already paid out for that one.");S.sec[k]=1;var sp=addSpec(r);toast(msg);log("SECRET FOUND. "+msg);showReveal("Secret specimen",[sp]);after()}
+var markN=0,markT=0,typed="",KON=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"],kon=0;
+$("mark").addEventListener("click",function(){var n=Date.now();markN=n-markT<900?markN+1:1;markT=n;sfx(300+markN*90,.06,"square",.04);if(markN>=7){markN=0;secret("mark",2,"You bothered the logo 7 times. It coughed up a specimen.")}});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&$("veil").classList.contains("on"))return closeVeil();
+  var k=e.key.length===1?e.key.toLowerCase():e.key;
+  kon=(k===KON[kon])?kon+1:(k===KON[0]?1:0);if(kon===KON.length){kon=0;secret("konami",4,"Old cheat code accepted. A Meltdown crawls out of the vents.")}
+  if(k.length===1){typed=(typed+k).slice(-5);if(typed==="zotix"){typed="";secret("word",3,"You said the word. The core heard you.")}}});
+
+/* ---------- boot ---------- */
+function start(hot){
+  S=load()||(hot&&hot.v===1?hot:null);var isNew=!S;
+  if(isNew){S=fresh();addSpec(0);addSpec(0);addSpec(1)}
+  recalc();
+  // offline harvest
+  var away=Math.min(8*3600,(Date.now()-S.last)/1000);if(!isNew&&away>60&&baseC>0){var g=baseC*glowC*away*.5;gain(g);setTimeout(function(){toast("While you were away the core leaked "+fmt(g)+" rads into your account.")},600)}
+  // daily dose
+  var td=today();if(S.lastDay!==td){var y=new Date();y.setDate(y.getDate()-1);S.streak=S.lastDay===today(y)?S.streak+1:1;S.lastDay=td;S.free=1;
+    setTimeout(function(){toast("Daily dose ready: one free Cobalt capsule. Streak day "+S.streak+".")},1400)}
+  $("since").textContent=new Date(S.first).toLocaleDateString();$("streak").textContent=S.streak+(S.streak===1?" day":" days");
+  $("doctrine").textContent=DOCT[Math.floor(Date.now()/864e5)%DOCT.length];
+  $("snd").setAttribute("aria-pressed",S.sound?"true":"false");$("snd").textContent=S.sound?"Sound on":"Sound off";
+  log("Reactor core 01 online. Welcome back, "+rank()+".");log(CHAT[Math.random()*CHAT.length|0]);
+  renderCaps();renderMods();renderVault();renderBadges();lastRank="";hud();checkBadges();
+  fit();requestAnimationFrame(frame);
+  setInterval(function(){gain(rate()*.1);if(!surging())heat=Math.max(0,heat-.45);hud()},100);
+  setInterval(function(){capButtons();modButtons()},300);
+  setInterval(save,5000);
+  setInterval(function(){log(CHAT[Math.random()*CHAT.length|0])},9000);
+  setInterval(checkBadges,4000);
+  if(isNew)save();
+}
+$("core").addEventListener("pointerdown",function(e){e.preventDefault();tap(e)});
+$("core").addEventListener("click",function(e){if(e.detail===0)tap(null)}); // keyboard and gamepad presses
+document.addEventListener("zpad",function(e){var b=e.detail.button;
+  if(b==="x"||b==="rt"){if(!$("veil").classList.contains("on"))tap(null)}
+  else if(b==="y"){if($("veil").classList.contains("on"))return;for(var i=CAPS.length-1;i>=0;i--)if(S.rads>=capCost(CAPS[i])){openCap(CAPS[i]);return}toast("Not enough rads for any capsule yet.")}
+  else if(b==="start"){e.preventDefault();$("core").focus();$("reactor").scrollIntoView({block:"start"})}});
+$("more").addEventListener("click",function(){limit+=48;renderVault()});
+$("snd").addEventListener("click",function(){S.sound=!S.sound;this.setAttribute("aria-pressed",S.sound?"true":"false");this.textContent=S.sound?"Sound on":"Sound off";save();sfx(600,.1)});
+$("veil").addEventListener("click",function(e){if(e.target===this)closeVeil()});
+$("wipe").addEventListener("click",function(){var sh=$("sheet");sh.textContent="";sh.className="sheet r5";sh.appendChild(el("h3",null,"Wipe your save?"));
+  sh.appendChild(el("p",null,"This deletes your rads, modules, specimens, badges and streak from this browser. It cannot be undone."));
+  var a=el("div","acts"),no=el("button","btn","KEEP GLOWING"),yes=el("button","btn danger","WIPE EVERYTHING");no.type=yes.type="button";
+  no.addEventListener("click",closeVeil);yes.addEventListener("click",function(){try{localStorage.removeItem(KEY)}catch(e){}S=fresh();addSpec(0);addSpec(0);addSpec(1);heat=0;surgeEnd=0;closeVeil();renderMods();renderBadges();after();toast("Save wiped. Fresh core, fresh you.")});
+  a.appendChild(no);a.appendChild(yes);sh.appendChild(a);openVeil(no)});
+window.addEventListener("resize",fit);
+document.addEventListener("visibilitychange",function(){if(document.hidden)save()});
+var hotApi=window.claude&&window.claude.hot;
+if(hotApi&&hotApi.snapshot)hotApi.snapshot(function(){return S});
+if(hotApi&&hotApi.ready)hotApi.ready(start);else start((hotApi&&hotApi.data)||{});
+})();
+</script>
+<script src="/gamepad.js"></script>
+</body>
+</html>
