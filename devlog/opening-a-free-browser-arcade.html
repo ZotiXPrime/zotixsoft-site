@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opening a free arcade with 25 browser games | ZotixSoft Devlog</title>
+<meta name="description" content="The small games had been sitting in a folder. Now they are playable on the site. How they were picked, how a script playtested them, and what got left out.">
+<link rel="canonical" href="https://zotixsoft.com/devlog/opening-a-free-browser-arcade.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ZotixSoft"><meta property="og:url" content="https://zotixsoft.com/devlog/opening-a-free-browser-arcade.html">
+<meta property="og:title" content="Opening a free arcade with 25 browser games"><meta property="og:description" content="The small games had been sitting in a folder. Now they are playable on the site. How they were picked, how a script playtested them, and what got left out.">
+<meta property="og:image" content="https://zotixsoft.com/hero.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/style.css">
+<style>
+.doc h1{font-size:clamp(28px,5vw,40px);margin:.2em 0 .1em}
+.by{color:var(--dim);font-size:15px;margin:0 0 24px}
+.by a{color:var(--dim)}
+.tags span{display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--em);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:0 6px 6px 0}
+.posts{list-style:none;padding:0;margin:24px 0 0}
+.posts li{border-top:1px solid var(--line);padding:20px 0}
+.posts h2{margin:0 0 4px;font-size:22px}
+.posts h2 a{text-decoration:none}
+.posts p{margin:6px 0 0}
+.posts time{color:var(--dim);font-size:14px}
+.next{border-top:1px solid var(--line);margin-top:40px;padding-top:18px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Opening a free arcade with 25 browser games","description":"The small games had been sitting in a folder. Now they are playable on the site. How they were picked, how a script playtested them, and what got left out.","datePublished":"2026-12-19","url":"https://zotixsoft.com/devlog/opening-a-free-browser-arcade.html","mainEntityOfPage":"https://zotixsoft.com/devlog/opening-a-free-browser-arcade.html","image":"https://zotixsoft.com/arcade/shots/take-out_1.jpg","author":{"@type":"Person","name":"Arvin Setareh","url":"https://zotixsoft.com/arvin-setareh"},"publisher":{"@type":"Organization","name":"ZotixSoft","url":"https://zotixsoft.com/"}}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7968209842874023" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><a href="/"><img src="/zotixsoft.png" alt="ZotixSoft"></a>
+<nav><a href="/">Emerald Burst</a><a href="/arcade/">Free Arcade</a><a href="/library/games/death-warrant.html">DEATH WARRANT</a><a href="/library/games/fleeced.html">FLEECED!</a><a href="/watch.html">Watch</a><a href="/library/">Library</a><a href="/devlog/">Devlog</a><a href="/about.html">About</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/eula.html">EULA</a></nav></header>
+<main class="doc">
+<p class="by"><a href="/devlog/">← Devlog</a></p>
+<h1>Opening a free arcade with 25 browser games</h1>
+<p class="by"><time datetime="2026-12-19">December 19, 2026</time> · by <a href="/arvin-setareh.html">Arvin Setareh</a></p>
+<div class="tags"><span>arcade</span><span>web games</span><span>testing</span><span>tools</span></div>
+<p>There is a folder on the studio computer full of small games. Most took a day or two. They were made to answer one question each, like whether a raccoon catching garbage is fun, or what a fighting game looks like if everyone in it is takeout. Then the next idea showed up and they sat there.</p><p>As of today, 25 of them live in the <a href="/arcade/">Zotix Arcade</a>. They run in the browser, they are free, and there is nothing to install or sign up for.</p><h2>Picking the first batch</h2><p>We shortlisted 36 games, then cut from there. The rules were simple:</p><ul><li><strong>It has to be ours.</strong> Anything that was really a joke about somebody else's characters stayed in the folder.</li><li><strong>It has to stand alone.</strong> If it needs a server to be running, it waits.</li><li><strong>No slot machines.</strong> One of the 36 was a very shiny one. It was pretend money, but it is not what the arcade is for.</li><li><strong>It has to start.</strong> One game crashed during testing when the player let go of something that was never grabbed. It will be back when it is fixed.</li></ul><h2>A robot that plays badly on purpose</h2><p>Checking dozens of games by hand is slow, so a script does the first pass. It opens each one in a real browser with the sound off, looks for anything that resembles a start button, presses it, then flails: run right, jump, attack, click around in a circle, run left. The whole time it records every error, every file that failed to load and the frame rate, and it takes a screenshot at each step.</p><p>It is terrible at games, and that is useful. It does things no sensible player does, quickly, and it never gets bored.</p><p>It was also wrong at first. On the first run, eleven games timed out and looked broken. They were fine. The script had opened several in one browser window, and browsers put background tabs to sleep to save power. Once every game had a window of its own, all eleven ran. When a test fails, check the test as well.</p><h2>Guides, not blurbs</h2><p>Every game has a page with its controls, a walkthrough of a first run, tables for the things you will want to look up, and tips. The numbers come from the game's own code. If a page says an upgrade costs 100, that is because the code says 100.</p><h2>Things worth knowing</h2><ul><li>Saves stay in your browser. There is no account, and clearing your browser data clears your progress.</li><li>Pages say up front whether a game works on a phone. Some really do need a keyboard.</li><li>There is a game of the day, and it is the same one for everybody.</li><li>Your favourites and recently played games show up as filters on the arcade page.</li></ul><p>More games are waiting in the folder. If something breaks, <a href="/support.html">send a note</a> with the name of the game and what you were doing.</p>
+<div class="next"><h2>More from the devlog</h2><ul><li><a href="/devlog/comic-book-shading-in-bruise.html">Comic-book shading in Bruise, and the ink look in my other games</a></li><li><a href="/devlog/designing-biscuit-the-dog-in-death-warrant.html">Designing Biscuit, the dog partner in DEATH WARRANT</a></li><li><a href="/devlog/building-an-isometric-rts-alone-crimson-alert.html">Building an isometric RTS alone: Crimson Alert</a></li></ul></div>
+</main>
+<footer>&copy; 2026 ZotixSoft LLC<br><a href="/about.html">About</a><a href="/devlog/">Devlog</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy Policy</a><a href="/eula.html">EULA</a></footer>
+<script src="/gamepad.js"></script>
+</body></html>
