@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Enter the realm | ZotixSoft</title><meta name="robots" content="noindex"><meta name="description" content="A 42 second animated opening with an original score."><link rel="icon" href="/favicon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;800&family=Yuji+Boku&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#0a0607;--red:#c4122b;--bone:#f6e9da}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ink);color:var(--bone)}
+body{font:500 17px/1.5 "Shippori Mincho B1",Georgia,serif;overflow-x:clip}
+body.lock{overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#birds{z-index:1}
+button,label.b{font:inherit;font-weight:800;color:var(--bone);background:none;border:0;min-height:44px;padding:8px 4px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+button:hover,label.b:hover{text-decoration-thickness:3px}
+:focus-visible,input:focus-visible+span{outline:2px solid var(--bone);outline-offset:5px}
+#gate{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 20px 6vh;transition:opacity .9s}
+#gate.off{opacity:0;pointer-events:none}
+#gate .row{display:flex;gap:44px;font-size:30px}
+#gate p{margin:6px 0 0;color:#cdb8ab;font-size:15px;max-width:36em}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+#kanji{position:fixed;inset:0;z-index:3;pointer-events:none;font-family:"Yuji Boku","Yu Mincho",serif}
+#kanji b{position:absolute;font-weight:400;font-size:min(46vh,44vw);line-height:1;opacity:0;color:var(--bone)}
+#kanji b:nth-child(1){left:4vw;top:4vh}
+#kanji b:nth-child(2){right:4vw;top:24vh}
+#kanji b:nth-child(3){left:50%;top:50%}
+#kanji b:nth-child(n+4){color:#8d0a1c;font-size:min(74vh,70vw);mix-blend-mode:screen}
+#kanji b:nth-child(4){left:-3vw;top:10vh}
+#kanji b:nth-child(5){right:-3vw;top:10vh}
+#kanji b:nth-child(6){left:50%;top:50%}
+#trap{position:fixed;z-index:3;right:5vw;top:9vh;margin:0;writing-mode:vertical-rl;font:400 clamp(20px,3.4vh,34px)/1 "Yuji Boku","Yu Mincho",serif;letter-spacing:.35em;color:#e0475a;opacity:0;pointer-events:none}
+#skip{position:fixed;z-index:6;right:22px;bottom:18px;opacity:0;visibility:hidden;transition:opacity .5s}
+#skip.on{opacity:.85;visibility:visible}
+main{position:relative;z-index:2;visibility:hidden}
+main.on{visibility:visible}
+.hero{height:100vh;height:100svh;min-height:560px;padding:22px max(5vw,18px) 5vh;display:flex;flex-direction:column;justify-content:space-between}
+nav{display:flex;gap:0 26px;flex-wrap:wrap}
+nav a{color:inherit;font-weight:800;min-height:44px;display:flex;align-items:center;text-decoration:none;text-underline-offset:7px}
+nav a:hover{text-decoration:underline}
+h1{font-size:clamp(50px,13.2vw,210px);line-height:.95;margin:0;font-weight:800;letter-spacing:-.035em;width:max-content;max-width:100%}
+.hero p{font-size:clamp(18px,2vw,24px);margin:.5em 0 .3em;max-width:24em}
+.row2{display:flex;gap:0 30px;flex-wrap:wrap}
+main .r{transition:transform 1.3s cubic-bezier(.1,.9,.2,1),opacity .5s;transform:translateY(60px);opacity:0}
+main.on .r{transform:none;opacity:1}
+main.on .r:nth-child(2){transition-delay:.18s}
+main.on .r:nth-child(3){transition-delay:.32s}
+.games{background:var(--ink);padding:7vh max(5vw,18px)}
+.games a{display:block;color:var(--bone);text-decoration:none;font-weight:800;font-size:clamp(32px,7.4vw,108px);line-height:1.2;letter-spacing:-.03em;margin:0 calc(-1*max(5vw,18px));padding:0 max(5vw,18px)}
+.games a:hover,.games a:focus-visible{background:var(--bone);color:var(--ink)}
+footer{background:var(--bone);color:var(--ink);padding:26px max(5vw,18px);display:flex;gap:10px 40px;flex-wrap:wrap}
+footer a{color:inherit;font-weight:800}
+#player{position:fixed;z-index:4;right:18px;bottom:18px;display:flex;align-items:center;gap:12px;background:var(--bone);color:var(--ink);padding:10px 14px 10px 10px;border-radius:12px;box-shadow:0 0 0 2px var(--ink),5px 6px 0 2px rgba(10,6,7,.55);transform:translateY(160%);visibility:hidden;transition:transform .7s cubic-bezier(.1,.9,.2,1) .9s,visibility 0s .9s}
+#player.on{transform:none;visibility:visible}
+#player button{color:var(--ink);padding:0;width:40px;justify-content:center;min-height:40px;border-radius:8px}
+#player button:hover{background:#e5d1bd}
+#player :focus-visible{outline-color:var(--red);outline-offset:2px}
+#player svg{width:22px;height:22px;fill:currentColor}
+#player #disc{width:76px;height:76px;border-radius:50%;flex:none}#disc svg{width:76px!important;height:76px!important}
+#deck{width:232px}#player.mini #deck{display:none}#player.mini{padding:6px;border-radius:50px}
+#song{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+#bars{position:static;width:100%;height:22px;display:block}
+.keys{display:flex;align-items:center}#shuf[aria-pressed=false]{opacity:.4}
+#vol{flex:1;width:60px;margin-left:6px;accent-color:var(--red)}
+@media(max-width:760px){#player{right:12px;bottom:12px}.hero{padding-bottom:130px}footer{padding-bottom:130px}}
+@media(prefers-reduced-motion:reduce){main .r{transition:none}}
+</style></head>
+<body class="lock">
+<canvas id="gl"></canvas><canvas id="birds"></canvas>
+<div id="kanji" aria-hidden="true"><b>別</b><b>天</b><b>神</b><b>幻</b><b>夢</b><b>闇</b></div>
+<p id="trap" lang="ja" aria-hidden="true">もう逃げられない</p>
+<section id="gate">
+  <div class="row"><button id="enter">Enter</button><button id="leave">Leave</button></div>
+  <label class="b"><input type="file" id="track" accept="audio/*"><span id="tname">Use your own track</span></label>
+  <p id="note">Turn your sound on. A track you pick stays on this device.</p>
+</section>
+<button id="skip">Skip</button>
+<aside id="player" aria-label="Music player">
+  <button id="disc" aria-label="Collapse player" aria-expanded="true"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="49" fill="#0a0607"/><g id="vane" fill="#d3203a"><path id="bl" d="M0 0C-24-12-19-34 4-45C18-27 14-12 0 0"/><use href="#bl" transform="rotate(90)"/><use href="#bl" transform="rotate(180)"/><use href="#bl" transform="rotate(270)"/></g><circle r="9" fill="#0a0607"/><circle r="4" fill="#f6e9da"/></svg></button>
+  <div id="deck"><div id="song" aria-live="polite">The Opening</div><canvas id="bars" width="352" height="44"></canvas>
+  <div class="keys">
+    <button id="shuf" aria-label="Shuffle" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 7h4l9 10h5M3 17h4l2.5-2.8M13 9.800l3-2.800h5M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <button id="prv" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M19 5v14L8 12zM5 5h2v14H5z"/></svg></button>
+    <button id="pp" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+    <button id="nxt" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M5 5v14l11-7zM17 5h2v14h-2z"/></svg></button>
+    <input id="vol" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Volume">
+  </div></div>
+</aside>
+<main id="site">
+  <section class="hero">
+    <nav aria-label="Main"><a href="/">Home</a><a href="/arcade/">Arcade</a><a href="/watch.html">Watch</a><a href="/devlog/">Devlog</a><a href="/about.html">About</a></nav>
+    <div><h1 class="r" id="title">ZOTIXSOFT</h1><p class="r" id="line">Coming here was your idea.</p>
+    <div class="row2 r"><button id="replay">Play the opening again</button></div></div>
+  </section>
+  <section class="games" aria-label="Games"><a href="/arcade/">Free Arcade</a><a href="/library/games/emerald-burst.html">Emerald Burst</a><a href="/library/games/death-warrant.html">Death Warrant</a><a href="/library/games/fleeced.html">FLEECED!</a><a href="/library/games/sigilfall.html">SIGILFALL</a><a href="/library/games/maskbound.html">Maskbound</a></section>
+  <footer><span>Zotixsoft, an independent game studio</span><a href="/">zotixsoft.com</a></footer>
+</main>
+
+<script id="fs" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 R,C,G,FC;
+uniform float T,r,open_,eye,spin,morph,lum,wipe,FR,kick,fspin,fall,pA,pB,pw;
+const float PI=3.14159265;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
+float tomoe(vec2 q,float a0){
+  float d=length(q),best=1.;
+  for(int i=0;i<3;i++){
+    float a=mod(atan(q.y,q.x)-a0-float(i)*PI*2./3.+PI,2.*PI)-PI;
+    float hd=length(d*vec2(cos(a),sin(a))-vec2(.56,0))-.135;
+    float s=clamp(a,0.,1.);
+    float tl=a>0.?abs(d-(.56+.12*s))-.13*(1.-s):1.;
+    best=min(best,min(hd,tl));
+  }
+  return min(best,d-.17);
+}
+float wheel(vec2 q,float a0){
+  float d=length(q),a=mod(atan(q.y,q.x)-a0-1.15*d,PI/2.);
+  float w=1.3*pow(max(0.,1.-d/.93),.8);
+  float e=min(max(-a,a-w),PI/2.-a);
+  return min(max(e*max(d,.08),d-.93),d-.2);
+}
+// the prism patterns: 0 crimson wheel, 1 violet six-blade, 2 teal spiral, 3 gold orbits, 4 full-spectrum star
+float shape(vec2 q,float k){
+  if(k<.5)return mix(tomoe(q,spin),wheel(q,spin),morph);
+  float d=length(q),an=atan(q.y,q.x);
+  if(k<1.5){float a=mod(an-spin+.5*sin(d*5.),PI/3.)-PI/6.;float e=(abs(a)-.40*pow(max(0.,1.-d/.95),.65)*smoothstep(.1,.42,d))*max(d,.1);
+    return min(min(max(e,d-.95),abs(d-.78)-.016),d-.19);}
+  if(k<2.5){float a=mod(an-spin*1.2-2.6*log(d+.06),PI*2./5.)-PI/5.;float e=(abs(a)-.34*smoothstep(1.,.35,d))*max(d,.1)*.45;
+    return min(max(e,d-.96),d-.2);}
+  if(k<3.5){float f=min(min(abs(d-.40)-.012,abs(d-.64)-.012),min(abs(d-.86)-.012,d-.2));
+    for(int i=0;i<3;i++){float fi=float(i),rr=.40+.23*fi,cnt=3.+2.*fi,st=2.*PI/cnt;float a=mod(an-spin*(i==1?-.8:1.)*(1.2-.25*fi),st)-st*.5;
+      vec2 c=d*vec2(cos(a),sin(a))-vec2(rr,0.);f=min(f,length(c)-.085);}
+    return f;}
+  float a=mod(an-spin*.7,PI/4.)-PI/8.;vec2 c=d*vec2(cos(a),abs(sin(a)));
+  float s1=dot(c-vec2(.93,0.),normalize(vec2(.42,1.)));
+  float b=mod(an+spin*.9,PI/3.)-PI/6.;vec2 c2=d*vec2(cos(b),abs(sin(b)));float s2=dot(c2-vec2(.60,0.),normalize(vec2(.7,1.)));
+  return min(min(abs(s1)-.022,max(s2,.27-d)),d-.18);
+}
+vec3 tint(float k,float d,float an){
+  vec3 rb=.5+.5*cos(2.*PI*(d*1.1-T*.16+2.*an/(2.*PI)+vec3(0.,.33,.67)));
+  vec3 c=k<1.5?mix(vec3(.95,.35,1.),vec3(.25,.06,.85),d):k<2.5?mix(vec3(.45,1.,.85),vec3(0.,.30,.60),d):k<3.5?mix(vec3(1.,.90,.40),vec3(.85,.28,.04),d):rb*1.25+.08;
+  return mix(c,rb,k<3.5?.22:0.);
+}
+void main(){
+  float m=min(R.x,R.y),px=1.5/m;
+  vec2 p=(gl_FragCoord.xy-.5*R)/m;
+  vec3 col=vec3(0);
+  if(wipe<3.){
+    vec2 q=(p-C)/r;float d=length(q),aa=px/r;
+    // night sky, moon, ridge line
+    vec3 c1=vec3(0);
+    if(eye<.999){
+    vec2 cp=p*vec2(1.2,3.2)+vec2(T*.035,0);
+    float cl=fbm(cp+fbm(cp*1.7));
+    vec3 sky=vec3(.022,.008,.012)+vec3(.30,.02,.035)*exp(-1.5*max(d-1.,0.))*(.45+cl);
+    float cr=fbm(q*2.3+3.);
+    vec3 mo=mix(vec3(.45,.018,.035),vec3(.93,.13,.10),smoothstep(.25,.72,cr+.25*q.y));
+    mo*=.7+.5*smoothstep(1.1,.1,length(q-vec2(-.25,.3)));
+    vec3 ms=mix(sky,mo,smoothstep(aa,-aa,d-1.));
+    float band=smoothstep(.45,.75,cl)*smoothstep(.2,-.5,q.y+.25);
+    ms=mix(ms,vec3(.05,.008,.014),band*.9);
+    float hill=fbm(vec2(p.x*2.2+9.,1.))*.28-.52;
+    ms=mix(ms,vec3(.008,.003,.005),smoothstep(px,-px,p.y-hill));
+    c1=ms;}
+    if(eye>.001){
+      vec2 g=q-G;float gd=length(g),an=atan(g.y,g.x);
+      float fib=fbm(vec2(abs(an)*9.,gd*2.5))*.6+n(vec2(abs(an)*38.,gd*5.))*.4;
+      vec2 deep=g+(G*.9+g*.10)*(1.-gd);float da=abs(atan(deep.y,deep.x)),dd=length(deep);
+      float rel=fbm(vec2(da*13.,dd*4.)+9.),rel2=fbm(vec2(da*13.+.35,dd*4.-.25)+9.);
+      float pit=smoothstep(.50,.30,fbm(vec2(da*5.,dd*7.)+21.))*smoothstep(.22,.4,gd)*smoothstep(.95,.75,gd);
+      vec3 ir=mix(vec3(.95,.10,.08),vec3(.42,0.,.03),smoothstep(.15,1.,gd));
+      ir*=.42+.95*fib;
+      ir*=1.+3.2*(rel-rel2);ir*=1.-.72*pit;
+      ir+=vec3(.75,.16,.07)*pow(max(0.,dot(normalize(g+1e-4),normalize(vec2(.5,-.8)))),3.)*smoothstep(.25,.75,gd)*smoothstep(1.,.8,gd)*(.25+.6*fib);
+      ir*=1.-.45*smoothstep(.1,.9,dot(g,vec2(-.35,.75))+.25);
+      ir+=vec3(.5,.12,.06)*exp(-9.*abs(gd-.36))*(.4+kick);
+      ir*=1.-.85*smoothstep(.82,1.,gd);
+      ir*=1.-.75*(1.-smoothstep(0.,.02,abs(gd-.56)-.006))*(1.-morph);
+      // each pattern blooms out of the pupil over the last one
+      float edge=pw+.05*sin(an*6.+T*3.),K=gd<edge?pB:pA;
+      float f=shape(g,K);vec3 gc=vec3(.9,.08,.05);
+      if(K>.5){vec3 tc=tint(K,gd,an);ir=tc*dot(ir,vec3(1.15,.8,.8));gc=tc;}
+      vec2 so=vec2(-.028,.04);float fs=shape(g+so,K);
+      ir*=1.-.7*smoothstep(.05,-.03,fs);
+      vec3 blk=vec3(.012,0.,.005)+gc*.15*smoothstep(-.02,.02,fs)*smoothstep(-.06,0.,f)+vec3(.05,.006,.012)*n(g*vec2(40.,9.));
+      ir=mix(ir,blk,smoothstep(aa*1.5,-aa*1.5,f));
+      float pr=.16;float well=smoothstep(pr,pr*.55,gd);
+      ir=mix(ir,vec3(.004,0.,.002),smoothstep(pr+aa*2.,pr-aa*2.,gd));
+      {float sw=atan(g.y,g.x)+.9/(gd*6.+.15)+T*.6;ir+=vec3(.75,.03,.06)*well*(.10+fall)*smoothstep(.35,.8,fbm(vec2(cos(sw),sin(sw))*2.2+vec2(log(gd+.004)*1.6+T*.8,0.)));}
+      if(pB>.5&&pw<1.2)ir+=(tint(pB,gd,an)+.35)*exp(-26.*abs(gd-edge));
+      ir+=gc*exp(-38.*max(f,0.))*(.10+.5*kick)*step(0.,f);
+      vec3 sc=vec3(.80,.70,.64)*(1.-.14*abs(q.x));
+      float ve=abs(fbm(q*vec2(1.6,5.)+7.)-.5);
+      float ve2=abs(fbm(q*vec2(3.5,11.)+31.)-.5);
+      sc*=mix(vec3(1.),vec3(1.,.72,.68),smoothstep(.06,0.,ve2)*.6*smoothstep(.8,2.2,abs(q.x)));
+      sc*=.50+.62*sqrt(max(0.,1.-dot(q*vec2(.36,.62),q*vec2(.36,.62))));
+      sc=mix(sc,vec3(.42,.07,.07),smoothstep(1.5,2.5,abs(q.x))*.6);
+      sc*=1.-.55*smoothstep(1.28,1.,gd);
+      sc=mix(sc,vec3(.55,.05,.06),(1.-smoothstep(0.,.03,ve))*smoothstep(.9,2.4,abs(q.x))*.7);
+      vec3 ey=mix(sc,ir,smoothstep(aa,-aa,gd-1.));
+      vec2 wq=g-vec2(-.36,.42);wq.x+=wq.y*wq.y*1.4;vec2 wd=abs(wq)-vec2(.13,.10);float win=length(max(wd,0.))+min(max(wd.x,wd.y),0.)-.03;
+      float bar=smoothstep(.006,.016,abs(wq.x-.02))*smoothstep(.006,.016,abs(wq.y));
+      ey+=vec3(1.,.86,.80)*smoothstep(.02,-.02,win)*bar*(.28+.25*n(wq*9.));
+      ey+=vec3(.55,.18,.16)*exp(-9.*length((g-vec2(.42,-.46))*vec2(1.,1.7)))*.55;
+      ey+=vec3(.30,.10,.10)*smoothstep(.06,0.,abs(gd-.9))*smoothstep(0.,1.,dot(g,vec2(-.5,.8)))*.6;
+      float W=2.5,x=clamp(q.x/W,-1.,1.),u=max(0.,1.-x*x);
+      float up=open_*1.02*pow(u,.75)+.16*x,lo=-open_*.86*pow(u,1.1)+.16*x;
+      ey*=.22+.78*smoothstep(0.,.62,up-q.y);
+      ey*=.6+.4*smoothstep(0.,.3,q.y-lo);
+      float ins=min(up-q.y,q.y-lo);
+      if(abs(q.x)>W)ins=min(ins,W-abs(q.x));
+      ey+=vec3(.85,.55,.50)*exp(-60.*abs(q.y-lo-.045))*(.25+.6*n(vec2(q.x*9.,2.)))*smoothstep(2.35,1.5,abs(q.x));
+      float cre=abs(q.y-(up+.30+.06*u));
+      vec3 sk=vec3(.026,.009,.012)+vec3(.12,.012,.02)*exp(-1.3*abs(q.y-.16*x))*(.5+fbm(p*9.));
+      sk*=1.-.75*(1.-smoothstep(0.,.05,cre))*step(abs(q.x),W);
+      vec3 rim=pB>.5?mix(vec3(.55,.05,.06),tint(pB,.4,q.x*.6)*.6,min(pw,1.)):vec3(.55,.05,.06);
+      if(pB>.5)sk+=rim*.16*exp(-2.2*abs(ins))*min(pw,1.);
+      sk+=rim*(q.y>up?.16:1.)*exp(-26.*abs(ins+.07))*(.35+kick)*smoothstep(W*1.1,W*.9,abs(q.x));
+      float po=fbm(q*vec2(9.,15.)),po2=fbm(q*vec2(9.,15.)+vec2(.22,-.3));
+      sk*=.75+.5*po;sk+=vec3(.20,.03,.04)*max(0.,po-po2)*exp(-.8*abs(ins));
+      float ld=q.y-up;if(ld>-.02&&abs(q.x)<W){float cell=floor(x*19.-x*ld*ld*26.),ln=.30+.38*n(vec2(cell*1.7,3.))*(.6+.4*u),k=ld/ln;
+        float lx=x*19.-x*ld*ld*26.+.22*(n(vec2(cell,8.))-.5);float lw=abs(fract(lx)-.5);sk=mix(sk,vec3(.004,.001,.002),smoothstep(-.03,.07,.30*pow(max(0.,1.-k),.8)-lw)*step(k,1.));}
+      vec3 e=mix(sk,vec3(.006,.002,.003),smoothstep(-.075,-.05,ins));
+      e=mix(e,ey,smoothstep(-aa,aa,ins));
+      c1=mix(c1,e,eye);
+    }
+    col=c1*lum;
+  }
+  if(wipe>0.){
+    vec2 q=(p-FC)/FR;float d=length(q),aa=px/FR;
+    vec3 red=vec3(.77,.07,.17),ink=vec3(.04,.024,.027);
+    vec3 f=red*(.90+.16*fbm(p*3.+vec2(T*.02,0)))*(1.+.12*kick);
+    f=mix(f,red*.74,smoothstep(aa,-aa,length(q-vec2(-.07,-.10))-1.03));
+    vec3 dk=ink+vec3(.09,.015,.02)*(1.-smoothstep(-.6,1.,length(q-vec2(-.4,.5))));
+    vec2 g=(q-G*.6)*1.06;float gd=length(g);
+    float cut=smoothstep(aa*1.5,-aa*1.5,wheel(g,fspin));
+    dk=mix(dk,vec3(.80,.08,.17)*(.85+.3*fbm(vec2(abs(atan(g.y,g.x))*7.,gd*3.))),cut);
+    dk=mix(dk,ink,smoothstep(aa,-aa,gd-.11));
+    dk=mix(dk,vec3(.96,.91,.85),smoothstep(aa,-aa,gd-.045));
+    f=mix(f,dk,smoothstep(aa,-aa,d-1.));
+    float ed=length(p-C)+.12*fbm(p*6.+T);
+    col=mix(col,f,smoothstep(.02,-.02,ed-wipe));
+    col+=vec3(.96,.88,.8)*exp(-12.*abs(ed-wipe))*(1.-smoothstep(.2,2.2,wipe));
+  }
+  col+=(h(gl_FragCoord.xy+fract(T)*91.)-.5)*.035;
+  gl_FragColor=vec4(col,1.);
+}
+</script>
+<script id="fsr" type="x-shader/x-fragment">
+// the realm behind the pupil
+precision highp float;
+uniform vec2 R;uniform float T,cam,er,lum,kick,fspin,eyes,red;uniform sampler2D K;
+const float PI=3.14159265,HZ=-.10,CH=.42;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
+float wheel(vec2 q,float a0){float d=length(q),a=mod(atan(q.y,q.x)-a0-1.15*d,PI/2.);float w=1.3*pow(max(0.,1.-d/.93),.8);
+  float e=min(max(-a,a-w),PI/2.-a);return min(max(e*max(d,.08),d-.93),d-.2);}
+float box(vec2 p,vec2 b){vec2 d=abs(p)-b;return length(max(d,0.))+min(max(d.x,d.y),0.);}
+float glyph(vec2 u,float id){if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)return 0.;id=mod(id,16.);
+  return texture2D(K,(vec2(mod(id,4.),floor(id/4.))+vec2(u.x,1.-u.y))/4.).r;}
+vec3 sky(vec2 p){
+  vec2 q=p-vec2(0,.20);float d=length(q),tw=.85/(d+.22)+T*.06;mat2 m=mat2(cos(tw),-sin(tw),sin(tw),cos(tw));
+  float cl=fbm(m*q*3.4+fbm(q*5.+T*.05)),c2=fbm(m*q*3.4+fbm(q*5.+T*.05)+vec2(.12,-.16));
+  vec3 c=mix(vec3(.018,0.,.005),vec3(.40,.012,.032),smoothstep(.34,.86,cl)*(.25+1.1*exp(-1.9*d)));
+  c+=vec3(.75,.06,.06)*max(0.,cl-c2)*exp(-1.6*d)*1.6;
+  float px=1.5/min(R.x,R.y);
+  for(int i=0;i<7;i++){float f=float(i),sd=i-(i/2)*2==0?-1.:1.; // watchers in the cloud
+    vec2 e=vec2(sd*(.34+.105*f),.08+.30*h(vec2(f,4.))+.03*f);float s=.055+.05*h(vec2(f,9.));vec2 v=(p-e)/s;v.y-=v.x*.14*sd;
+    float k=clamp(eyes*1.9-f*.14,0.,1.)*step(.06,fract(T*.23+f*.37));float l=k*.46*(1.-v.x*v.x)-abs(v.y);
+    c+=vec3(.5,.02,.04)*exp(-5.*max(-l,0.))*k*.35;
+    float a=smoothstep(-px/s,px/s,l)*step(abs(v.x),1.);float ir=length(v-vec2(-e.x*.2,-.05));
+    vec3 ec=mix(vec3(.55,.36,.32)*(.35+l*1.4),vec3(.85,.05,.05)*(1.2-ir*1.6),smoothstep(.36,.34,ir));ec=mix(ec,vec3(0),smoothstep(.15,.13,ir));c=mix(c,ec,a);}
+  vec2 g=q/er;float gd=length(g),aa=px/er;
+  c+=vec3(.95,.08,.07)*exp(-5.5*max(gd-1.,0.))*(.55+.5*kick+.35*n(vec2(atan(g.y,g.x)*7.,T*.8)));
+  vec3 dk=vec3(.012,.002,.005)+vec3(.10,.008,.016)*smoothstep(.2,1.,gd)*(.4+fbm(g*4.));
+  float w=wheel(g*1.06,fspin),w2=wheel((g+vec2(-.02,.03))*1.06,fspin);
+  vec3 bl=vec3(.62,.03,.06)*(.35+.9*fbm(vec2(abs(atan(g.y,g.x))*8.,gd*4.)))*(.55+.6*smoothstep(.0,-.08,w2));
+  dk=mix(dk,bl,smoothstep(aa*1.5,-aa*1.5,w));dk=mix(dk,vec3(0),smoothstep(aa,-aa,gd-.15));
+  return mix(c,dk,smoothstep(aa,-aa,gd-1.));
+}
+// gates and drifting kanji, near to far. off = 0 direct, -2*CH seen in the water
+vec4 things(vec2 p,float off,float wob){
+  vec4 o=vec4(0);float px=1.5/min(R.x,R.y);
+  for(int i=0;i<6;i++){
+    float z=(float(i)+1.-fract(cam))*2.1,id=floor(cam)+float(i),fog=exp(-z*.17),nr=smoothstep(.22,.75,z);
+    vec2 g=vec2(p.x,p.y-HZ)*z;g.y+=off;float a=px*z;
+    for(int s=0;s<2;s++){float sd=s==0?-1.:1.,r=h(vec2(id,sd+7.)),r2=h(vec2(id+3.,sd+2.));
+      vec2 c=vec2(sd*(1.75+1.5*r),.15+1.35*r2+.1*sin(T*.7+r*9.));float sz=.55+.45*r;
+      vec2 u=g-c;float ro=.18*sin(T*.4+r2*8.);u=mat2(cos(ro),-sin(ro),sin(ro),cos(ro))*u;
+      float k=glyph(u/sz+.5,floor(r*97.)+id);float bu=smoothstep(.22,.42,fbm(u*5.+id)+.12*sin(T+r*9.));
+      vec3 kc=mix(vec3(.95,.16,.12),vec3(.50,.015,.04),smoothstep(.5,3.,z))*(.8+.8*kick);
+      float al=k*bu*nr*(.35+.65*fog)*step(-CH,g.y);o.rgb+=(1.-o.a)*al*kc*(.35+fog);o.a+=(1.-o.a)*al;}
+    g/=1.5;a/=1.5;float b=.055*g.x*g.x;nr*=smoothstep(12.6,8.5,z);
+    float t=box(vec2(abs(g.x)-1.04+.045*g.y,g.y-.45),vec2(.085,.95));
+    t=min(t,box(vec2(g.x,g.y-1.40-b),vec2(1.62,.075)));t=min(t,box(vec2(g.x,g.y-1.27-b),vec2(1.48,.05)));
+    t=min(t,box(vec2(g.x,g.y-.98),vec2(1.28,.05)));float pl=box(vec2(g.x,g.y-1.125),vec2(.13,.15));t=min(t,pl);
+    t=max(t,-CH/1.5-g.y);
+    float al=smoothstep(a,-a,t)*nr;
+    vec3 gc=vec3(.21,.012,.022)*(.35+.9*n(vec2(g.x*26.,g.y*3.+id)))*(.55+.45*smoothstep(-CH,1.2,g.y));
+    gc+=vec3(.95,.10,.08)*smoothstep(-.035,0.,t)*smoothstep(1.3,.0,abs(g.x))*.40*(1.+kick);
+    if(pl<0.){gc=vec3(.03,.0,.006)+vec3(.95,.22,.16)*glyph((g-vec2(0,1.125))/.23+.5,id*5.+3.);}
+    gc=mix(vec3(.16,.006,.016),gc,fog);
+    o.rgb+=(1.-o.a)*al*gc;o.a+=(1.-o.a)*al;
+  }
+  return o;
+}
+void main(){
+  float m=min(R.x,R.y);vec2 p=(gl_FragCoord.xy-.5*R)/m;p+=kick*.006*vec2(sin(T*61.),cos(T*53.));
+  vec3 c;
+  if(p.y>HZ)c=sky(p);
+  else{
+    float dp=HZ-p.y,z=CH/(dp+.004);vec2 w=vec2(p.x*z,z+cam*2.1);
+    float r=n(w*vec2(3.,5.)+T*.5)-.5,r1=n(w*vec2(9.,14.)-T*.8)-.5;float at=1./(1.+z*.22);
+    vec2 q=vec2(p.x+(r*.05+r1*.02)*at,2.*HZ-p.y+abs(r*.07+r1*.03)*at);
+    c=sky(q);vec4 t=things(q,-2.*CH,1.);c=c*(1.-t.a)+t.rgb;
+    c*=mix(.30,.85,exp(-dp*4.));c+=vec3(.55,.03,.045)*pow(max(0.,r+r1+.25),3.)*1.5*at;c+=vec3(.05,.002,.008);
+  }
+  vec4 t=things(p,0.,0.);c=c*(1.-t.a)+t.rgb;
+  float mist=fbm(vec2(p.x*2.-T*.12,p.y*7.+T*.05));c+=vec3(.26,.010,.024)*mist*exp(-16.*abs(p.y-HZ));
+  c*=1.-.55*smoothstep(.35,1.05,length(p*vec2(.75,1.)));
+  c=mix(c,vec3(dot(c,vec3(.6,.3,.1)))*vec3(1.25,.05,.09),.35);
+  c*=lum;c+=(h(gl_FragCoord.xy+fract(T)*91.)-.5)*.04;
+  gl_FragColor=vec4(c,1.);
+}
+</script>
+<script src="opening.js"></script>
+</body></html>
