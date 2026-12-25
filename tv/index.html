@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZOTIX.TV: cartoons, shorts and uncut versions</title>
+<meta name="description" content="ZOTIX.TV: ZOTIX cartoons, shorts and uncut versions, straight from the studio.">
+<link rel="canonical" href="https://zotixsoft.com/tv/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ZotixSoft"><meta property="og:url" content="https://zotixsoft.com/tv/">
+<meta property="og:title" content="ZOTIX.TV"><meta property="og:description" content="Cartoons, shorts and the uncut versions.">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/style.css">
+<style>
+main{max-width:1240px}
+.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:.3em 0 0}
+.brand h1{margin:0;font-size:clamp(38px,7vw,68px);letter-spacing:-.02em;line-height:1}
+.brand h1 em{font-style:normal;color:#ff3b4e}
+.brand span{font:700 12px inherit;letter-spacing:.16em;text-transform:uppercase;color:#ff3b4e;border:1px solid #ff3b4e;border-radius:5px;padding:3px 8px}
+.lead{color:var(--dim);margin:8px 0 22px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px 16px}
+.wall button{background:none;border:0;padding:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.ph{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line);background:#0b0920 center/contain no-repeat;overflow:hidden;transition:transform .18s,border-color .18s}
+.wall button:hover .ph,.wall button:focus-visible .ph{transform:translateY(-3px);border-color:#ff3b4e}
+.ph i{position:absolute;right:8px;bottom:8px;font-style:normal;font-size:12px;background:#000c;padding:2px 7px;border-radius:5px}
+.ph s{position:absolute;left:8px;top:8px;text-decoration:none;font:700 11px inherit;letter-spacing:.12em;background:#ff3b4e;color:#fff;padding:2px 7px;border-radius:5px}
+.wall b{display:block;margin-top:9px;font-size:16px;line-height:1.3}
+.wall span.m{display:block;color:var(--dim);font-size:14px;line-height:1.4;margin-top:2px}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:40px 20px;text-align:center;color:var(--dim)}
+#gate,#player{position:fixed;inset:0;z-index:50;background:#05040ef2;display:none;place-items:center;padding:16px}
+#gate.on,#player.on{display:grid}
+#gate div{max-width:440px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px 26px}
+#gate h2{margin:0 0 8px;font-size:28px}#gate p{color:var(--dim);margin:0 0 20px;line-height:1.5}
+#gate button{display:inline-block;margin:4px;border-radius:999px;padding:10px 22px;font:700 15px inherit;cursor:pointer;text-decoration:none}
+#gate button{background:#ff3b4e;color:#fff;border:0}#gate button.no{background:none;color:var(--dim);border:1px solid var(--line)}
+#player video{max-width:100%;max-height:calc(100vh - 110px);border-radius:10px;background:#000;outline:0}
+#player iframe{width:min(1100px,94vw);height:min(calc(100vh - 110px),62vw);border:0;border-radius:10px;background:#000;display:none}
+#player.yt iframe{display:block}#player.yt video{display:none}
+#player .bar{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;font-weight:700}
+#player .bar button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 16px;font:600 14px inherit;cursor:pointer}
+#player .load{position:absolute;color:var(--dim)}
+</style>
+</head>
+<body>
+<header><a href="/index.html"><img src="/zotixsoft.png" alt="ZotixSoft"></a>
+<nav><a href="/index.html">Emerald Burst</a><a href="/arcade/">Free Arcade</a><a href="/store.html">Store</a><a href="/watch.html">Watch</a><a href="/tv/">ZOTIX.TV</a><a href="/library/">Library</a><a href="/devlog/">Devlog</a><a href="/about.html">About</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a></nav></header>
+<main>
+<div class="brand"><h1>ZOTIX<em>.TV</em></h1></div>
+<p class="lead">Our cartoons and shorts, plus the uncut versions that didn't survive the upload filter.</p>
+<div class="wall" id="wall"></div>
+</main>
+<div id="gate"><div><h2>Heads up</h2><p>This one is uncut: it can have cartoon violence, gore and strong language. It's meant for adults.</p><button id="yes">I'm 18 or older, let me in</button><button id="no" class="no">Go back</button></div></div>
+<div id="player"><div class="bar"><span id="ptitle"></span><button id="pclose">Close ✕</button></div><span class="load" id="pload">Loading…</span><video id="pv" controls playsinline></video><iframe id="yf" title="Video" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<script src="videos.js"></script>
+<script>
+(function(){
+const list=window.ZTV||[],wall=document.getElementById('wall'),P=document.getElementById('player'),V=document.getElementById('pv'),
+  T=document.getElementById('ptitle'),L=document.getElementById('pload'),gate=document.getElementById('gate'),Y=document.getElementById('yf');
+let blob=null,cur=-1,job=0,want=-1,ok=false;try{ok=localStorage.getItem('ztv18')==='1'}catch(e){}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+if(!list.length)wall.outerHTML='<div class="empty">Nothing here yet. The first videos are on the way.</div>';
+else wall.innerHTML=list.map((v,i)=>'<button data-i="'+i+'"><span class="ph" style="background-image:url('+(v.yt?'https://i.ytimg.com/vi/'+esc(v.yt)+'/hqdefault.jpg':'media/'+v.id+'.jpg')+')">'+(v.uncut?'<s>UNCUT</s>':'')+(v.len?'<i>'+esc(v.len)+'</i>':'')+'</span><b>'+esc(v.t)+'</b><span class="m">'+esc(v.m||'')+'</span></button>').join('');
+wall.addEventListener&&wall.addEventListener('click',e=>{const b=e.target.closest('button');if(b)play(+b.dataset.i)});
+async function play(i){
+  const v=list[i];if(!v)return;if(v.uncut&&!ok){close();want=i;gate.classList.add('on');document.getElementById('yes').focus();return}cur=i;const me=++job;
+  P.classList.add('on');P.classList.toggle('yt',!!v.yt);T.textContent=v.t;L.textContent='Loading…';L.style.display='';V.removeAttribute('src');V.load();
+  if(blob){URL.revokeObjectURL(blob);blob=null}
+  Y.removeAttribute('src');
+  if(v.yt){L.style.display='none';Y.src='https://www.youtube-nocookie.com/embed/'+v.yt+'?autoplay=1&rel=0';history.replaceState(null,'','#'+v.id);return}
+  let src='media/'+v.id+'.mp4';
+  try{
+    if(v.parts){   // big files are stored as slices and joined here
+      const bufs=await Promise.all(Array.from({length:v.parts},(_,k)=>fetch('media/'+v.id+'.part'+(k+1)).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})));
+      if(me!==job)return;blob=src=URL.createObjectURL(new Blob(bufs,{type:'video/mp4'}));
+    }
+    V.src=src;L.style.display='none';V.play().catch(()=>{});
+    history.replaceState(null,'','#'+v.id);
+  }catch(e){if(me===job)L.textContent='That one would not load. Try again in a bit.'}
+}
+function close(){job++;V.pause();V.removeAttribute('src');V.load();Y.removeAttribute('src');P.classList.remove('on');history.replaceState(null,'',location.pathname)}
+document.getElementById('pclose').onclick=close;
+P.addEventListener('click',e=>{if(e.target===P)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&P.classList.contains('on'))close()});
+V.addEventListener('ended',()=>{if(cur+1<list.length)play(cur+1);else close()});
+function start(){const h=location.hash.slice(1),i=list.findIndex(v=>v.id===h);if(i>=0)play(i)}
+document.getElementById('yes').onclick=()=>{ok=true;try{localStorage.setItem('ztv18','1')}catch(e){}gate.classList.remove('on');play(want)};
+document.getElementById('no').onclick=()=>gate.classList.remove('on');
+addEventListener('hashchange',start);start();
+})();
+</script>
+</body></html>
