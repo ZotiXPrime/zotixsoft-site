@@ -8,20 +8,20 @@
 
   const st = document.createElement('style');
   st.textContent = `
-  nav a, .btn, button { transition: transform .14s cubic-bezier(.3,1.6,.5,1), color .14s, background .14s, text-shadow .14s; }
+  nav a, .btn { transition: scale .14s cubic-bezier(.3,1.6,.5,1), translate .14s, rotate .14s, color .14s, background .14s, text-shadow .14s; }
   nav a { display: inline-block; }
-  nav a:hover { transform: translateY(-2px) scale(1.08); text-shadow: 0 0 10px rgba(52,211,153,.7); }
-  .btn:hover { transform: translateY(-2px) scale(1.05) rotate(-1deg); box-shadow: 0 6px 22px rgba(52,211,153,.45); }
-  nav a:active, .btn:active, button:active { transform: scale(.9); transition-duration: .05s; }
+  nav a:hover { translate: 0 -2px; scale: 1.08; text-shadow: 0 0 10px rgba(52,211,153,.7); }
+  .btn:hover { translate: 0 -2px; scale: 1.05; rotate: -1deg; box-shadow: 0 6px 22px rgba(52,211,153,.45); }
+  nav a:active, .btn:active, button:active { scale: .9; }
   .zfx-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 9998; }
   .zfx-p { position: absolute; width: 10px; height: 10px; margin: -5px; border-radius: 2px; will-change: transform, opacity; }
   .zfx-ring { position: absolute; width: 16px; height: 16px; margin: -8px; border-radius: 50%; border: 3px solid #34d399; animation: zfx-ring .45s ease-out forwards; }
   @keyframes zfx-ring { to { transform: scale(4.5); opacity: 0; border-width: 1px; } }
   .zfx-mute { position: fixed; left: 12px; bottom: 12px; z-index: 9999; width: 40px; height: 40px; border-radius: 50%; border: 2px solid #2e2a5c;
     background: #1c1840; color: #34d399; font: 18px/1 system-ui, sans-serif; cursor: pointer; padding: 0; opacity: .75; }
-  .zfx-mute:hover { opacity: 1; transform: scale(1.12) rotate(-8deg); }
+  .zfx-mute:hover { opacity: 1; scale: 1.12; rotate: -8deg; }
   .zfx-mute.off { color: #a7a3c7; }
-  @media (prefers-reduced-motion: reduce) { nav a:hover, .btn:hover, .zfx-mute:hover { transform: none; } }`;
+  @media (prefers-reduced-motion: reduce) { nav a:hover, .btn:hover, .zfx-mute:hover { translate: none; scale: none; rotate: none; } }`;
   document.head.appendChild(st);
 
   // ---------- sound (tiny WebAudio synth, no files) ----------
